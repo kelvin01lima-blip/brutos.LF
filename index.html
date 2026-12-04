@@ -153,7 +153,6 @@
 
     .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; }
 
-    /* Seletor Principal de Área: Brutos vs Banhadas */
     .area-switcher {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -191,7 +190,6 @@
     }
 
     .area-card.active .area-title { color: var(--gold-bright); }
-
     .area-desc { font-size: 0.78rem; color: var(--ink-secondary); margin-top: 2px; }
 
     .area-pill {
@@ -228,7 +226,7 @@
       margin-bottom: 12px;
     }
 
-    .search-input, .select-control, .mini-select {
+    .search-input, .select-control {
       background: var(--bg-void);
       border: 1px solid var(--line);
       color: var(--ink-primary);
@@ -243,14 +241,7 @@
     .search-input { flex: 2; min-width: 210px; }
     .select-control { min-width: 165px; }
 
-    .mini-select {
-      width: 100%;
-      padding: 7px 9px;
-      font-size: 0.78rem;
-      border-radius: 7px;
-    }
-
-    .search-input:focus, .select-control:focus, .mini-select:focus, .form-group input:focus, .form-group select:focus {
+    .search-input:focus, .select-control:focus, .form-group input:focus, .form-group select:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(229, 154, 36, 0.14);
     }
@@ -366,6 +357,22 @@
 
     .card:hover .media-frame img { transform: scale(1.04); }
 
+    .variant-badge {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background: rgba(11, 13, 16, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .variant-badge.gold { border-color: var(--line-strong); color: var(--gold-bright); }
+    .variant-badge.silver { border-color: rgba(203, 213, 225, 0.45); color: var(--silver); }
+
     .zoom-pill {
       position: absolute;
       right: 10px;
@@ -426,7 +433,7 @@
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .metal-switch {
@@ -435,13 +442,17 @@
       gap: 5px;
     }
 
+    .metal-switch.single {
+      grid-template-columns: 1fr;
+    }
+
     .metal-btn {
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-radius: 6px;
       border: 1px solid var(--line);
       background: var(--bg-void);
       color: var(--ink-secondary);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -456,6 +467,14 @@
       background: var(--silver-dim);
       border-color: rgba(203, 213, 225, 0.45);
       color: var(--silver);
+    }
+
+    .banho-spec {
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .price-row {
@@ -493,7 +512,6 @@
     }
 
     .qty-stepper button:hover { background: var(--gold-dim); color: var(--gold-bright); }
-
     .qty-stepper span { min-width: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; }
 
     .admin-panel {
@@ -580,27 +598,47 @@
       outline: none;
     }
 
-    .finishes-admin-grid {
+    .variant-admin-card {
       background: var(--bg-elevated);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 14px;
-      margin-top: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .finishes-admin-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--gold-bright);
+    .variant-admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .variant-admin-title {
+      font-size: 0.82rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
 
-    #previewImg {
-      width: 110px;
-      height: 110px;
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-void);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink-primary);
+    }
+
+    .thumb-preview {
+      width: 96px;
+      height: 96px;
       object-fit: cover;
       border-radius: var(--radius-sm);
       border: 1px solid var(--line-strong);
@@ -674,7 +712,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--line-strong);
       border-radius: var(--radius-lg);
-      max-width: 500px;
+      max-width: 540px;
       width: 100%;
       padding: 22px;
       max-height: 90vh;
@@ -769,15 +807,10 @@
       <div class="form-grid">
         <div class="form-group">
           <label>Área da Peça</label>
-          <select id="prodLinha" onchange="toggleAdminFinishes('cad')">
-            <option value="Banhada">Banhadas (Dourado e Prata)</option>
+          <select id="prodLinha" onchange="atualizarFormCadastro()">
+            <option value="Banhada">Banhadas (Dourado / Prata)</option>
             <option value="Bruto">Brutos</option>
           </select>
-        </div>
-        <div class="form-group">
-          <label>Foto da Peça</label>
-          <input type="file" id="prodFoto" accept="image/*" capture="environment" onchange="processarImagem(this, 'previewImg', 'cad')">
-          <img id="previewImg" alt="Prévia">
         </div>
         <div class="form-group">
           <label>Tipo da Peça</label>
@@ -793,12 +826,8 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Descrição</label>
+          <label>Descrição do Modelo</label>
           <input type="text" id="prodDesc" placeholder="Ex: Pulseira malha groumet">
-        </div>
-        <div class="form-group">
-          <label>Preço Base / Padrão (R$)</label>
-          <input type="number" id="prodPreco" step="0.01" placeholder="Ex: 59.90" oninput="sugerirAcabamentos('cad')">
         </div>
         <div class="form-group">
           <label>Quantidade em Estoque</label>
@@ -806,28 +835,80 @@
         </div>
       </div>
 
-      <div id="cadFinishesBox" class="finishes-admin-grid">
-        <div class="finishes-admin-title">Preços por Acabamento (Opcional — se deixar em branco, usa o preço base ou -R$ 10 no prata)</div>
+      <!-- BLOCO BRUTO -->
+      <div id="cadBlocoBruto" class="variant-admin-card hidden">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--gold-bright);">Configuração Bruto</span>
+        </div>
         <div class="form-grid">
           <div class="form-group">
-            <label>1ml + cataforético (R$)</label>
-            <input type="number" id="cad_1ml" step="0.01" placeholder="Padrão">
+            <label>Foto da Peça Bruta</label>
+            <input type="file" id="prodFotoBruto" accept="image/*" capture="environment" onchange="processarImagem(this, 'prevBruto', 'cadMain')">
+            <img id="prevBruto" class="thumb-preview" alt="Prévia Bruto">
           </div>
           <div class="form-group">
-            <label>3ml + cataforético (R$)</label>
-            <input type="number" id="cad_3ml" step="0.01" placeholder="Padrão">
+            <label>Preço Bruto (R$)</label>
+            <input type="number" id="prodPrecoBruto" step="0.01" placeholder="Ex: 19.90">
           </div>
-          <div class="form-group">
-            <label>5ml + cataforético (R$)</label>
-            <input type="number" id="cad_5ml" step="0.01" placeholder="Padrão">
+        </div>
+      </div>
+
+      <!-- BLOCO BANHADA: DOURADO + PRATA OPCIONAL -->
+      <div id="cadBlocoBanhada">
+        <div class="variant-admin-card">
+          <div class="variant-admin-header">
+            <span class="variant-admin-title" style="color: var(--gold-bright);">1. Versão Dourado</span>
+            <label class="check-pill">
+              <input type="checkbox" id="cadTemDourado" checked onchange="toggleVarianteFields('cad', 'Dourado')">
+              Disponível no Dourado
+            </label>
           </div>
-          <div class="form-group">
-            <label>Prata 30 (R$)</label>
-            <input type="number" id="cad_prata30" step="0.01" placeholder="Base - R$ 10">
+          <div id="cadDouradoFields" class="form-grid">
+            <div class="form-group">
+              <label>Foto Dourado</label>
+              <input type="file" id="prodFotoDourado" accept="image/*" capture="environment" onchange="processarImagem(this, 'prevDourado', 'cadMain')">
+              <img id="prevDourado" class="thumb-preview" alt="Prévia Dourado">
+            </div>
+            <div class="form-group">
+              <label>Banho Dourado desta Peça</label>
+              <select id="cadBanhoDourado">
+                <option value="1ml + cataforético">1ml + cataforético</option>
+                <option value="3ml + cataforético">3ml + cataforético</option>
+                <option value="5ml + cataforético">5ml + cataforético</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preço Dourado (R$)</label>
+              <input type="number" id="prodPrecoDourado" step="0.01" placeholder="Ex: 59.90" oninput="sugerirPrecoPrata('cad')">
+            </div>
           </div>
-          <div class="form-group">
-            <label>Prata 50 (R$)</label>
-            <input type="number" id="cad_prata50" step="0.01" placeholder="Base - R$ 10">
+        </div>
+
+        <div class="variant-admin-card">
+          <div class="variant-admin-header">
+            <span class="variant-admin-title" style="color: var(--silver);">2. Versão Prata (Junta no mesmo modelo)</span>
+            <label class="check-pill">
+              <input type="checkbox" id="cadTemPrata" onchange="toggleVarianteFields('cad', 'Prata')">
+              Tem versão Prata também
+            </label>
+          </div>
+          <div id="cadPrataFields" class="form-grid hidden">
+            <div class="form-group">
+              <label>Foto Prata</label>
+              <input type="file" id="prodFotoPrata" accept="image/*" capture="environment" onchange="processarImagem(this, 'prevPrata', 'cadPrata')">
+              <img id="prevPrata" class="thumb-preview" alt="Prévia Prata">
+            </div>
+            <div class="form-group">
+              <label>Banho Prata desta Peça</label>
+              <select id="cadBanhoPrata">
+                <option value="Prata 30">Prata 30</option>
+                <option value="Prata 50">Prata 50</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preço Prata (R$)</label>
+              <input type="number" id="prodPrecoPrata" step="0.01" placeholder="R$ 10 a menos que o dourado">
+            </div>
           </div>
         </div>
       </div>
@@ -840,12 +921,12 @@
     </div>
   </div>
 
-  <!-- ÁREA PRINCIPAL: BRUTOS vs BANHADAS -->
+  <!-- ÁREA PRINCIPAL: BANHADAS vs BRUTOS -->
   <div class="area-switcher">
     <button id="btnAreaBanhada" class="area-card active" onclick="selecionarArea('Banhada')">
       <div>
         <div class="area-title">Banhadas</div>
-        <div class="area-desc">Dourado (1ml, 3ml, 5ml + cataforético) e Prata (30 e 50)</div>
+        <div class="area-desc">Escolha o modelo e alterne entre Dourado e Prata</div>
       </div>
       <span id="countBanhadas" class="area-pill mono">0</span>
     </button>
@@ -891,10 +972,10 @@
     </div>
 
     <div id="banhadasFinishFilter" class="finish-filter-row">
-      <span class="finish-label">Banho:</span>
-      <button class="chip active" data-metal="" onclick="selecionarFiltroMetal(this, '')">Todos</button>
-      <button class="chip" data-metal="Dourado" onclick="selecionarFiltroMetal(this, 'Dourado')">Dourado (1ml / 3ml / 5ml)</button>
-      <button class="chip silver-chip" data-metal="Prata" onclick="selecionarFiltroMetal(this, 'Prata')">Prata (30 / 50)</button>
+      <span class="finish-label">Ver em:</span>
+      <button class="chip active" data-metal="" onclick="selecionarFiltroMetal(this, '')">Todos os Modelos</button>
+      <button class="chip" data-metal="Dourado" onclick="selecionarFiltroMetal(this, 'Dourado')">Com Dourado</button>
+      <button class="chip silver-chip" data-metal="Prata" onclick="selecionarFiltroMetal(this, 'Prata')">Com Prata</button>
     </div>
   </div>
 
@@ -954,6 +1035,7 @@
   </div>
 </div>
 
+<!-- MODAL EDITAR PEÇA -->
 <div id="modalEditar" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
@@ -961,66 +1043,108 @@
       <button class="close-btn" onclick="closeModal('modalEditar')">&times;</button>
     </div>
     <input type="hidden" id="editCodigo">
-    <div class="form-group">
-      <label>Área da Peça</label>
-      <select id="editLinha" onchange="toggleAdminFinishes('edit')">
-        <option value="Banhada">Banhadas (Dourado e Prata)</option>
-        <option value="Bruto">Brutos</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Trocar Foto (Opcional)</label>
-      <input type="file" accept="image/*" capture="environment" onchange="processarImagem(this, 'editPreviewImg', 'edit')">
-      <img id="editPreviewImg" style="width: 110px; height: 110px; object-fit: cover; border-radius: 8px; margin-top: 6px;">
-    </div>
-    <div class="form-group">
-      <label>Tipo</label>
-      <select id="editTipo">
-        <option value="Brinco">Brinco</option>
-        <option value="Colar">Colar</option>
-        <option value="Pulseira">Pulseira</option>
-        <option value="Anel">Anel</option>
-        <option value="Conjunto">Conjunto</option>
-        <option value="Tornozeleira">Tornozeleira</option>
-        <option value="Pingente">Pingente</option>
-        <option value="Outros">Outros</option>
-      </select>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Área da Peça</label>
+        <select id="editLinha" onchange="atualizarFormEdicao()">
+          <option value="Banhada">Banhadas (Dourado / Prata)</option>
+          <option value="Bruto">Brutos</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tipo</label>
+        <select id="editTipo">
+          <option value="Brinco">Brinco</option>
+          <option value="Colar">Colar</option>
+          <option value="Pulseira">Pulseira</option>
+          <option value="Anel">Anel</option>
+          <option value="Conjunto">Conjunto</option>
+          <option value="Tornozeleira">Tornozeleira</option>
+          <option value="Pingente">Pingente</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
     </div>
     <div class="form-group">
       <label>Descrição</label>
       <input type="text" id="editDesc">
     </div>
     <div class="form-group">
-      <label>Preço Base / Padrão (R$)</label>
-      <input type="number" id="editPreco" step="0.01">
-    </div>
-    <div class="form-group">
       <label>Quantidade em Estoque</label>
       <input type="number" id="editQtd" min="0">
     </div>
 
-    <div id="editFinishesBox" class="finishes-admin-grid">
-      <div class="finishes-admin-title">Preços por Acabamento</div>
-      <div class="form-grid">
-        <div class="form-group">
-          <label>1ml + cataforético (R$)</label>
-          <input type="number" id="edit_1ml" step="0.01">
+    <div id="editBlocoBruto" class="variant-admin-card hidden">
+      <div class="form-group">
+        <label>Trocar Foto Bruto</label>
+        <input type="file" accept="image/*" capture="environment" onchange="processarImagem(this, 'editPrevBruto', 'editMain')">
+        <img id="editPrevBruto" class="thumb-preview">
+      </div>
+      <div class="form-group">
+        <label>Preço Bruto (R$)</label>
+        <input type="number" id="editPrecoBruto" step="0.01">
+      </div>
+    </div>
+
+    <div id="editBlocoBanhada">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--gold-bright);">Versão Dourado</span>
+          <label class="check-pill">
+            <input type="checkbox" id="editTemDourado" onchange="toggleVarianteFields('edit', 'Dourado')">
+            Ativo
+          </label>
         </div>
-        <div class="form-group">
-          <label>3ml + cataforético (R$)</label>
-          <input type="number" id="edit_3ml" step="0.01">
+        <div id="editDouradoFields">
+          <div class="form-group">
+            <label>Foto Dourado</label>
+            <input type="file" accept="image/*" capture="environment" onchange="processarImagem(this, 'editPrevDourado', 'editMain')">
+            <img id="editPrevDourado" class="thumb-preview">
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Banho Dourado</label>
+              <select id="editBanhoDourado">
+                <option value="1ml + cataforético">1ml + cataforético</option>
+                <option value="3ml + cataforético">3ml + cataforético</option>
+                <option value="5ml + cataforético">5ml + cataforético</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preço Dourado (R$)</label>
+              <input type="number" id="editPrecoDourado" step="0.01">
+            </div>
+          </div>
         </div>
-        <div class="form-group">
-          <label>5ml + cataforético (R$)</label>
-          <input type="number" id="edit_5ml" step="0.01">
+      </div>
+
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--silver);">Versão Prata</span>
+          <label class="check-pill">
+            <input type="checkbox" id="editTemPrata" onchange="toggleVarianteFields('edit', 'Prata')">
+            Ativo
+          </label>
         </div>
-        <div class="form-group">
-          <label>Prata 30 (R$)</label>
-          <input type="number" id="edit_prata30" step="0.01">
-        </div>
-        <div class="form-group">
-          <label>Prata 50 (R$)</label>
-          <input type="number" id="edit_prata50" step="0.01">
+        <div id="editPrataFields">
+          <div class="form-group">
+            <label>Foto Prata</label>
+            <input type="file" accept="image/*" capture="environment" onchange="processarImagem(this, 'editPrevPrata', 'editPrata')">
+            <img id="editPrevPrata" class="thumb-preview">
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Banho Prata</label>
+              <select id="editBanhoPrata">
+                <option value="Prata 30">Prata 30</option>
+                <option value="Prata 50">Prata 50</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preço Prata (R$)</label>
+              <input type="number" id="editPrecoPrata" step="0.01">
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1047,6 +1171,7 @@
   </div>
 </div>
 
+<!-- MODAL INSPECIONAR PEÇA COM TROCA DE FOTO DOURADO / PRATA -->
 <div id="modalFoto" class="modal-backdrop" onclick="closeModal('modalFoto')">
   <div class="modal" style="max-width: 560px;" onclick="event.stopPropagation()">
     <div class="modal-header">
@@ -1056,11 +1181,14 @@
       </div>
       <button class="close-btn" onclick="closeModal('modalFoto')">&times;</button>
     </div>
-    <img id="fotoAmpliada" style="width: 100%; max-height: 58vh; object-fit: contain; border-radius: 12px; background: #090b0e; margin-bottom: 14px;">
+
+    <div id="inspecMetalBar" class="metal-switch" style="margin-bottom: 12px;"></div>
+
+    <img id="fotoAmpliada" style="width: 100%; max-height: 55vh; object-fit: contain; border-radius: 12px; background: #090b0e; margin-bottom: 14px;">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
       <div>
         <p id="inspecDesc" style="font-size: 0.96rem; font-weight: 600;"></p>
-        <p id="inspecAcab" style="font-size: 0.8rem; color: var(--ink-secondary); margin-top: 2px;"></p>
+        <p id="inspecAcab" style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 3px;"></p>
         <p class="mono" id="inspecPreco" style="font-size: 1.2rem; font-weight: 700; color: var(--gold-bright); margin-top: 4px;"></p>
       </div>
       <button id="inspecBtnAdd" class="btn btn-gold btn-sm">+ Adicionar ao Pedido</button>
@@ -1071,28 +1199,20 @@
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
 
-  const OPCOES_DOURADO = [
-    '1ml + cataforético',
-    '3ml + cataforético',
-    '5ml + cataforético'
-  ];
-
-  const OPCOES_PRATA = [
-    'Prata 30',
-    'Prata 50'
-  ];
-
   let produtos = [];
   let carrinho = [];
   let isAdmin = false;
   let clienteLogado = JSON.parse(localStorage.getItem('clienteCatalogo') || 'null');
   let cliAuthMode = 'login';
-  let base64Cadastro = '';
-  let base64Edicao = '';
+
+  let b64CadMain = '';
+  let b64CadPrata = '';
+  let b64EditMain = '';
+  let b64EditPrata = '';
 
   let areaAtiva = 'Banhada';
   let filtroMetalAtivo = '';
-  let selecaoPorCard = {};
+  let metalSelecionadoPorCard = {};
 
   window.onload = () => {
     atualizarHeaderUsuario();
@@ -1104,11 +1224,72 @@
     document.getElementById('loaderText').innerText = txt;
     document.getElementById('loader').style.display = 'flex';
   }
-  function hideLoader() {
-    document.getElementById('loader').style.display = 'none';
-  }
+  function hideLoader() { document.getElementById('loader').style.display = 'none'; }
   function openModal(id) { document.getElementById(id).style.display = 'flex'; }
   function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+  function normalizarConfig(p) {
+    const c = p.config || {};
+    const temDourado = c.temDourado !== undefined ? Boolean(c.temDourado) : true;
+    const temPrata = Boolean(c.temPrata);
+    const precoDourado = Number(c.precoDourado ?? p.preco ?? 0);
+    const precoPrata = Number(c.precoPrata ?? Math.max(0, precoDourado - 10));
+    return {
+      temDourado,
+      banhoDourado: c.banhoDourado || '1ml + cataforético',
+      precoDourado,
+      temPrata,
+      banhoPrata: c.banhoPrata || 'Prata 30',
+      precoPrata
+    };
+  }
+
+  function getMetalAtivoCard(p) {
+    const cfg = normalizarConfig(p);
+    let atual = metalSelecionadoPorCard[p.codigo];
+    if (!atual) {
+      if (filtroMetalAtivo === 'Prata' && cfg.temPrata) atual = 'Prata';
+      else if (cfg.temDourado) atual = 'Dourado';
+      else if (cfg.temPrata) atual = 'Prata';
+      else atual = 'Dourado';
+      metalSelecionadoPorCard[p.codigo] = atual;
+    }
+    if (atual === 'Prata' && !cfg.temPrata) atual = 'Dourado';
+    if (atual === 'Dourado' && !cfg.temDourado && cfg.temPrata) atual = 'Prata';
+    return atual;
+  }
+
+  function trocarMetalCard(codigo, metal) {
+    metalSelecionadoPorCard[codigo] = metal;
+    renderProdutos();
+  }
+
+  function getDadosVariante(p, metal) {
+    const linhaProd = p.linha || 'Banhada';
+    if (linhaProd === 'Bruto') {
+      return {
+        foto: p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/9aa4b2?text=Sem+Foto',
+        preco: Number(p.preco || 0),
+        rotulo: 'Bruto',
+        banho: 'Peça Bruta'
+      };
+    }
+    const cfg = normalizarConfig(p);
+    if (metal === 'Prata' && cfg.temPrata) {
+      return {
+        foto: p.fotoPrataUrl || p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/cbd5e1?text=Prata',
+        preco: cfg.precoPrata,
+        rotulo: `Prata — ${cfg.banhoPrata}`,
+        banho: cfg.banhoPrata
+      };
+    }
+    return {
+      foto: p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/f5b041?text=Dourado',
+      preco: cfg.precoDourado,
+      rotulo: `Dourado — ${cfg.banhoDourado}`,
+      banho: cfg.banhoDourado
+    };
+  }
 
   function selecionarArea(area) {
     areaAtiva = area;
@@ -1131,77 +1312,39 @@
     filtroMetalAtivo = metal;
     document.querySelectorAll('#banhadasFinishFilter .chip').forEach(c => c.classList.remove('active'));
     btn.classList.add('active');
-    renderProdutos();
-  }
-
-  function getSelecaoCard(prod) {
-    if (!selecaoPorCard[prod.codigo]) {
-      const metalInicial = filtroMetalAtivo === 'Prata' ? 'Prata' : 'Dourado';
-      const banhoInicial = metalInicial === 'Prata' ? OPCOES_PRATA[0] : OPCOES_DOURADO[0];
-      selecaoPorCard[prod.codigo] = { metal: metalInicial, banho: banhoInicial };
+    if (metal === 'Prata' || metal === 'Dourado') {
+      produtos.forEach(p => {
+        const cfg = normalizarConfig(p);
+        if (metal === 'Prata' && cfg.temPrata) metalSelecionadoPorCard[p.codigo] = 'Prata';
+        if (metal === 'Dourado' && cfg.temDourado) metalSelecionadoPorCard[p.codigo] = 'Dourado';
+      });
     }
-    return selecaoPorCard[prod.codigo];
-  }
-
-  function setMetalCard(codigo, metal) {
-    const prod = produtos.find(p => p.codigo === codigo);
-    if (!prod) return;
-    const sel = getSelecaoCard(prod);
-    sel.metal = metal;
-    sel.banho = metal === 'Prata' ? OPCOES_PRATA[0] : OPCOES_DOURADO[0];
     renderProdutos();
   }
 
-  function setBanhoCard(codigo, banho) {
-    const prod = produtos.find(p => p.codigo === codigo);
-    if (!prod) return;
-    const sel = getSelecaoCard(prod);
-    sel.banho = banho;
-    renderProdutos();
+  function atualizarFormCadastro() {
+    const linha = document.getElementById('prodLinha').value;
+    document.getElementById('cadBlocoBruto').classList.toggle('hidden', linha !== 'Bruto');
+    document.getElementById('cadBlocoBanhada').classList.toggle('hidden', linha !== 'Banhada');
   }
 
-  function getPrecoPeca(prod, sel) {
-    const base = Number(prod.preco) || 0;
-    if ((prod.linha || 'Banhada') === 'Bruto') return base;
-    const ac = prod.acabamentos || {};
-    if (sel.metal === 'Dourado') {
-      if (sel.banho === '1ml + cataforético' && ac.dourado1ml) return Number(ac.dourado1ml);
-      if (sel.banho === '3ml + cataforético' && ac.dourado3ml) return Number(ac.dourado3ml);
-      if (sel.banho === '5ml + cataforético' && ac.dourado5ml) return Number(ac.dourado5ml);
-      return base;
-    } else {
-      if (sel.banho === 'Prata 30' && ac.prata30) return Number(ac.prata30);
-      if (sel.banho === 'Prata 50' && ac.prata50) return Number(ac.prata50);
-      return Math.max(0, base - 10);
+  function atualizarFormEdicao() {
+    const linha = document.getElementById('editLinha').value;
+    document.getElementById('editBlocoBruto').classList.toggle('hidden', linha !== 'Bruto');
+    document.getElementById('editBlocoBanhada').classList.toggle('hidden', linha !== 'Banhada');
+  }
+
+  function toggleVarianteFields(prefix, metal) {
+    const checked = document.getElementById(prefix + 'Tem' + metal).checked;
+    document.getElementById(prefix + metal + 'Fields').classList.toggle('hidden', !checked);
+  }
+
+  function sugerirPrecoPrata(prefix) {
+    const dourado = parseFloat(document.getElementById(prefix === 'cad' ? 'prodPrecoDourado' : 'editPrecoDourado').value);
+    const inputPrata = document.getElementById(prefix === 'cad' ? 'prodPrecoPrata' : 'editPrecoPrata');
+    if (!isNaN(dourado) && !inputPrata.value) {
+      inputPrata.placeholder = 'Sugerido: ' + Math.max(0, dourado - 10).toFixed(2);
     }
-  }
-
-  function toggleAdminFinishes(prefix) {
-    const linha = document.getElementById(prefix === 'cad' ? 'prodLinha' : 'editLinha').value;
-    const box = document.getElementById(prefix === 'cad' ? 'cadFinishesBox' : 'editFinishesBox');
-    box.classList.toggle('hidden', linha !== 'Banhada');
-  }
-
-  function sugerirAcabamentos(prefix) {
-    if (prefix !== 'cad') return;
-    const base = parseFloat(document.getElementById('prodPreco').value);
-    if (isNaN(base)) return;
-    document.getElementById('cad_prata30').placeholder = 'Sugerido: ' + Math.max(0, base - 10).toFixed(2);
-    document.getElementById('cad_prata50').placeholder = 'Sugerido: ' + Math.max(0, base - 10).toFixed(2);
-  }
-
-  function lerAcabamentosForm(prefix) {
-    const val = (id) => {
-      const v = document.getElementById(id).value;
-      return v !== '' ? Number(v) : null;
-    };
-    return {
-      dourado1ml: val(prefix + '_1ml'),
-      dourado3ml: val(prefix + '_3ml'),
-      dourado5ml: val(prefix + '_5ml'),
-      prata30: val(prefix + '_prata30'),
-      prata50: val(prefix + '_prata50')
-    };
   }
 
   function setDensidade(modo) {
@@ -1261,8 +1404,10 @@
         const prev = document.getElementById(previewId);
         prev.src = compressed;
         prev.style.display = 'block';
-        if (target === 'cad') base64Cadastro = compressed;
-        if (target === 'edit') base64Edicao = compressed;
+        if (target === 'cadMain') b64CadMain = compressed;
+        if (target === 'cadPrata') b64CadPrata = compressed;
+        if (target === 'editMain') b64EditMain = compressed;
+        if (target === 'editPrata') b64EditPrata = compressed;
       };
       img.src = e.target.result;
     };
@@ -1286,8 +1431,8 @@
     hideLoader();
   }
 
-  function chaveCarrinho(codigo, rotuloAcab) {
-    return codigo + '::' + rotuloAcab;
+  function chaveCarrinho(codigo, rotulo) {
+    return codigo + '::' + rotulo;
   }
 
   function getQtdNoCarrinho(chave) {
@@ -1308,10 +1453,17 @@
 
     const filtrados = produtos.filter(p => {
       const linhaProd = p.linha || 'Banhada';
-      const matchArea = linhaProd === areaAtiva;
+      if (linhaProd !== areaAtiva) return false;
       const matchBusca = p.codigo.toLowerCase().includes(busca) || p.descricao.toLowerCase().includes(busca);
       const matchTipo = tipo === '' || p.tipo === tipo;
-      return matchArea && matchBusca && matchTipo;
+      if (!matchBusca || !matchTipo) return false;
+
+      if (areaAtiva === 'Banhada' && filtroMetalAtivo) {
+        const cfg = normalizarConfig(p);
+        if (filtroMetalAtivo === 'Dourado' && !cfg.temDourado) return false;
+        if (filtroMetalAtivo === 'Prata' && !cfg.temPrata) return false;
+      }
+      return true;
     });
 
     document.getElementById('catalogCounter').innerText =
@@ -1324,21 +1476,24 @@
 
     filtrados.forEach(p => {
       const semEstoque = p.quantidade <= 0;
-      const imgSrc = p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/9aa4b2?text=Sem+Foto';
       const linhaProd = p.linha || 'Banhada';
-      const sel = getSelecaoCard(p);
-      const precoAtual = getPrecoPeca(p, sel);
-      const rotuloAcab = linhaProd === 'Bruto' ? 'Bruto' : `${sel.metal} — ${sel.banho}`;
-      const chave = chaveCarrinho(p.codigo, rotuloAcab);
+      const cfg = normalizarConfig(p);
+      const metalAtivo = getMetalAtivoCard(p);
+      const varAtual = getDadosVariante(p, metalAtivo);
+      const chave = chaveCarrinho(p.codigo, varAtual.rotulo);
       const qtdCart = getQtdNoCarrinho(chave);
 
-      const opcoesBanho = sel.metal === 'Prata' ? OPCOES_PRATA : OPCOES_DOURADO;
+      const temAmbos = cfg.temDourado && cfg.temPrata;
 
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML = `
         <div class="media-frame" onclick="inspecionarPeca('${p.codigo}')">
-          <img src="${imgSrc}" alt="${p.codigo}">
+          <img src="${varAtual.foto}" alt="${p.codigo}">
+          ${linhaProd === 'Banhada'
+            ? `<span class="variant-badge ${metalAtivo === 'Prata' ? 'silver' : 'gold'}">${metalAtivo}</span>`
+            : `<span class="variant-badge gold">Bruto</span>`
+          }
           <span class="zoom-pill">Ver foto</span>
         </div>
         <div class="card-body">
@@ -1353,18 +1508,19 @@
           <div>
             ${linhaProd === 'Banhada' ? `
               <div class="plating-box">
-                <div class="metal-switch">
-                  <button type="button" class="metal-btn ${sel.metal === 'Dourado' ? 'active-gold' : ''}" onclick="setMetalCard('${p.codigo}', 'Dourado')">Dourado</button>
-                  <button type="button" class="metal-btn ${sel.metal === 'Prata' ? 'active-silver' : ''}" onclick="setMetalCard('${p.codigo}', 'Prata')">Prata</button>
+                <div class="metal-switch ${temAmbos ? '' : 'single'}">
+                  ${cfg.temDourado ? `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Dourado')">Dourado</button>` : ''}
+                  ${cfg.temPrata ? `<button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Prata')">Prata</button>` : ''}
                 </div>
-                <select class="mini-select" onchange="setBanhoCard('${p.codigo}', this.value)">
-                  ${opcoesBanho.map(op => `<option value="${op}" ${sel.banho === op ? 'selected' : ''}>${op}</option>`).join('')}
-                </select>
+                <div class="banho-spec">
+                  <span>Banho:</span>
+                  <strong style="color: var(--ink-primary);">${varAtual.banho}</strong>
+                </div>
               </div>
             ` : ''}
 
             <div class="price-row">
-              <span class="price mono">R$ ${precoAtual.toFixed(2).replace('.', ',')}</span>
+              <span class="price mono">R$ ${varAtual.preco.toFixed(2).replace('.', ',')}</span>
               <span class="avail ${semEstoque ? 'out' : ''}">
                 ${isAdmin ? `${p.quantidade} em estoque` : (semEstoque ? 'Esgotado' : 'Disponível')}
               </span>
@@ -1399,17 +1555,28 @@
     const p = produtos.find(item => item.codigo === codigo);
     if (!p) return;
     const linhaProd = p.linha || 'Banhada';
-    const sel = getSelecaoCard(p);
-    const precoAtual = getPrecoPeca(p, sel);
-    const rotuloAcab = linhaProd === 'Bruto' ? 'Linha Brutos' : `Banhada — ${sel.metal} (${sel.banho})`;
+    const cfg = normalizarConfig(p);
+    const metalAtivo = getMetalAtivoCard(p);
+    const varAtual = getDadosVariante(p, metalAtivo);
 
-    const imgSrc = p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/9aa4b2?text=Sem+Foto';
     document.getElementById('inspecCodigo').innerText = p.codigo;
     document.getElementById('inspecTipo').innerText = p.tipo;
-    document.getElementById('fotoAmpliada').src = imgSrc;
+    document.getElementById('fotoAmpliada').src = varAtual.foto;
     document.getElementById('inspecDesc').innerText = p.descricao;
-    document.getElementById('inspecAcab').innerText = rotuloAcab;
-    document.getElementById('inspecPreco').innerText = 'R$ ' + precoAtual.toFixed(2).replace('.', ',');
+    document.getElementById('inspecAcab').innerText = linhaProd === 'Bruto' ? 'Peça Bruta' : varAtual.rotulo;
+    document.getElementById('inspecPreco').innerText = 'R$ ' + varAtual.preco.toFixed(2).replace('.', ',');
+
+    const metalBar = document.getElementById('inspecMetalBar');
+    if (linhaProd === 'Banhada' && cfg.temDourado && cfg.temPrata) {
+      metalBar.classList.remove('hidden');
+      metalBar.innerHTML = `
+        <button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Dourado'); inspecionarPeca('${p.codigo}');">Ver Dourado (${cfg.banhoDourado})</button>
+        <button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Prata'); inspecionarPeca('${p.codigo}');">Ver Prata (${cfg.banhoPrata})</button>
+      `;
+    } else {
+      metalBar.classList.add('hidden');
+      metalBar.innerHTML = '';
+    }
 
     const btnAdd = document.getElementById('inspecBtnAdd');
     if (isAdmin || p.quantidade <= 0) {
@@ -1470,34 +1637,75 @@
     const linha = document.getElementById('prodLinha').value;
     const tipo = document.getElementById('prodTipo').value;
     const descricao = document.getElementById('prodDesc').value.trim();
-    const preco = document.getElementById('prodPreco').value;
     const quantidade = document.getElementById('prodQtd').value;
-    const acabamentos = linha === 'Banhada' ? lerAcabamentosForm('cad') : {};
 
-    if (!descricao || !preco) return alert('Preencha a descrição e o preço.');
+    if (!descricao) return alert('Preencha a descrição da peça.');
 
-    showLoader('Salvando peça e enviando foto...');
+    let precoPrincipal = 0;
+    let config = {};
+    let fotoPrataEnviar = '';
+
+    if (linha === 'Bruto') {
+      precoPrincipal = parseFloat(document.getElementById('prodPrecoBruto').value);
+      if (isNaN(precoPrincipal)) return alert('Preencha o preço da peça bruta.');
+    } else {
+      const temDourado = document.getElementById('cadTemDourado').checked;
+      const temPrata = document.getElementById('cadTemPrata').checked;
+      if (!temDourado && !temPrata) return alert('Marque pelo menos Dourado ou Prata.');
+
+      const banhoDourado = document.getElementById('cadBanhoDourado').value;
+      const precoDourado = parseFloat(document.getElementById('prodPrecoDourado').value);
+      const banhoPrata = document.getElementById('cadBanhoPrata').value;
+      let precoPrata = parseFloat(document.getElementById('prodPrecoPrata').value);
+
+      if (temDourado && isNaN(precoDourado)) return alert('Preencha o preço do Dourado.');
+      if (temPrata && isNaN(precoPrata)) {
+        if (!isNaN(precoDourado)) precoPrata = Math.max(0, precoDourado - 10);
+        else return alert('Preencha o preço do Prata.');
+      }
+
+      precoPrincipal = temDourado ? precoDourado : precoPrata;
+      fotoPrataEnviar = temPrata ? b64CadPrata : '';
+      config = {
+        temDourado,
+        banhoDourado,
+        precoDourado: isNaN(precoDourado) ? precoPrata : precoDourado,
+        temPrata,
+        banhoPrata,
+        precoPrata: isNaN(precoPrata) ? Math.max(0, precoDourado - 10) : precoPrata
+      };
+    }
+
+    showLoader('Salvando peça e enviando fotos...');
     try {
       const res = await fetch(API_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: 'addProduto',
-          linha, tipo, descricao, preco, quantidade, acabamentos,
-          fotoBase64: base64Cadastro
+          linha, tipo, descricao,
+          preco: precoPrincipal,
+          quantidade,
+          config,
+          fotoBase64: b64CadMain,
+          fotoPrataBase64: fotoPrataEnviar
         })
       });
       const data = await res.json();
       if (data.status === 'ok') {
         alert('Peça cadastrada com o código: ' + data.codigo);
         document.getElementById('prodDesc').value = '';
-        document.getElementById('prodPreco').value = '';
+        document.getElementById('prodPrecoBruto').value = '';
+        document.getElementById('prodPrecoDourado').value = '';
+        document.getElementById('prodPrecoPrata').value = '';
         document.getElementById('prodQtd').value = '1';
-        document.getElementById('prodFoto').value = '';
-        document.getElementById('previewImg').style.display = 'none';
-        ['cad_1ml', 'cad_3ml', 'cad_5ml', 'cad_prata30', 'cad_prata50'].forEach(id => {
-          document.getElementById(id).value = '';
-        });
-        base64Cadastro = '';
+        ['prodFotoBruto', 'prodFotoDourado', 'prodFotoPrata'].forEach(id => { document.getElementById(id).value = ''; });
+        ['prevBruto', 'prevDourado', 'prevPrata'].forEach(id => { document.getElementById(id).style.display = 'none'; });
+        document.getElementById('cadTemDourado').checked = true;
+        document.getElementById('cadTemPrata').checked = false;
+        toggleVarianteFields('cad', 'Dourado');
+        toggleVarianteFields('cad', 'Prata');
+        b64CadMain = '';
+        b64CadPrata = '';
         selecionarArea(linha);
         await carregarProdutos();
       } else {
@@ -1512,28 +1720,44 @@
   function abrirEdicao(codigo) {
     const p = produtos.find(item => item.codigo === codigo);
     if (!p) return;
-    base64Edicao = '';
+    b64EditMain = '';
+    b64EditPrata = '';
     const linhaProd = p.linha || 'Banhada';
-    const ac = p.acabamentos || {};
+    const cfg = normalizarConfig(p);
 
     document.getElementById('editCodigo').value = p.codigo;
     document.getElementById('editCodigoLabel').innerText = p.codigo;
     document.getElementById('editLinha').value = linhaProd;
     document.getElementById('editTipo').value = p.tipo;
     document.getElementById('editDesc').value = p.descricao;
-    document.getElementById('editPreco').value = p.preco;
     document.getElementById('editQtd').value = p.quantidade;
+    atualizarFormEdicao();
 
-    document.getElementById('edit_1ml').value = ac.dourado1ml ?? '';
-    document.getElementById('edit_3ml').value = ac.dourado3ml ?? '';
-    document.getElementById('edit_5ml').value = ac.dourado5ml ?? '';
-    document.getElementById('edit_prata30').value = ac.prata30 ?? '';
-    document.getElementById('edit_prata50').value = ac.prata50 ?? '';
-    toggleAdminFinishes('edit');
+    if (linhaProd === 'Bruto') {
+      document.getElementById('editPrecoBruto').value = p.preco;
+      const prevB = document.getElementById('editPrevBruto');
+      prevB.src = p.fotoUrl || '';
+      prevB.style.display = p.fotoUrl ? 'block' : 'none';
+    } else {
+      document.getElementById('editTemDourado').checked = cfg.temDourado;
+      document.getElementById('editBanhoDourado').value = cfg.banhoDourado;
+      document.getElementById('editPrecoDourado').value = cfg.precoDourado;
+      toggleVarianteFields('edit', 'Dourado');
 
-    const prev = document.getElementById('editPreviewImg');
-    prev.src = p.fotoUrl || '';
-    prev.style.display = p.fotoUrl ? 'block' : 'none';
+      document.getElementById('editTemPrata').checked = cfg.temPrata;
+      document.getElementById('editBanhoPrata').value = cfg.banhoPrata;
+      document.getElementById('editPrecoPrata').value = cfg.precoPrata;
+      toggleVarianteFields('edit', 'Prata');
+
+      const prevD = document.getElementById('editPrevDourado');
+      prevD.src = p.fotoUrl || '';
+      prevD.style.display = p.fotoUrl ? 'block' : 'none';
+
+      const prevP = document.getElementById('editPrevPrata');
+      prevP.src = p.fotoPrataUrl || '';
+      prevP.style.display = p.fotoPrataUrl ? 'block' : 'none';
+    }
+
     openModal('modalEditar');
   }
 
@@ -1542,9 +1766,28 @@
     const linha = document.getElementById('editLinha').value;
     const tipo = document.getElementById('editTipo').value;
     const descricao = document.getElementById('editDesc').value.trim();
-    const preco = document.getElementById('editPreco').value;
     const quantidade = document.getElementById('editQtd').value;
-    const acabamentos = linha === 'Banhada' ? lerAcabamentosForm('edit') : {};
+
+    let precoPrincipal = 0;
+    let config = {};
+    let removerFotoPrata = false;
+
+    if (linha === 'Bruto') {
+      precoPrincipal = parseFloat(document.getElementById('editPrecoBruto').value) || 0;
+    } else {
+      const temDourado = document.getElementById('editTemDourado').checked;
+      const temPrata = document.getElementById('editTemPrata').checked;
+      if (!temDourado && !temPrata) return alert('Marque pelo menos Dourado ou Prata.');
+
+      const banhoDourado = document.getElementById('editBanhoDourado').value;
+      const precoDourado = parseFloat(document.getElementById('editPrecoDourado').value) || 0;
+      const banhoPrata = document.getElementById('editBanhoPrata').value;
+      const precoPrata = parseFloat(document.getElementById('editPrecoPrata').value) || Math.max(0, precoDourado - 10);
+
+      precoPrincipal = temDourado ? precoDourado : precoPrata;
+      removerFotoPrata = !temPrata;
+      config = { temDourado, banhoDourado, precoDourado, temPrata, banhoPrata, precoPrata };
+    }
 
     showLoader('Atualizando peça...');
     try {
@@ -1552,8 +1795,13 @@
         method: 'POST',
         body: JSON.stringify({
           action: 'editProduto',
-          codigo, linha, tipo, descricao, preco, quantidade, acabamentos,
-          fotoBase64: base64Edicao
+          codigo, linha, tipo, descricao,
+          preco: precoPrincipal,
+          quantidade,
+          config,
+          fotoBase64: b64EditMain,
+          fotoPrataBase64: b64EditPrata,
+          removerFotoPrata
         })
       });
       const data = await res.json();
@@ -1712,11 +1960,9 @@
     const prod = produtos.find(p => p.codigo === codigo);
     if (!prod || prod.quantidade <= 0) return;
 
-    const linhaProd = prod.linha || 'Banhada';
-    const sel = getSelecaoCard(prod);
-    const precoAtual = getPrecoPeca(prod, sel);
-    const rotuloAcab = linhaProd === 'Bruto' ? 'Bruto' : `${sel.metal} — ${sel.banho}`;
-    const chave = chaveCarrinho(prod.codigo, rotuloAcab);
+    const metalAtivo = getMetalAtivoCard(prod);
+    const varAtual = getDadosVariante(prod, metalAtivo);
+    const chave = chaveCarrinho(prod.codigo, varAtual.rotulo);
 
     const existente = carrinho.find(item => item.chave === chave);
     if (existente) {
@@ -1730,8 +1976,8 @@
         chave: chave,
         codigo: prod.codigo,
         descricao: prod.descricao,
-        acabamento: rotuloAcab,
-        preco: precoAtual,
+        acabamento: varAtual.rotulo,
+        preco: varAtual.preco,
         qtd: 1
       });
     }
