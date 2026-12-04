@@ -1422,6 +1422,7 @@
     if (logoEl && LOGO_URL) logoEl.src = LOGO_URL;
     atualizarHeaderUsuario();
     atualizarVisibilidadeFiltroMetal();
+    renderProdutos();
     carregarProdutos();
   };
 
@@ -1658,21 +1659,36 @@
     reader.readAsDataURL(file);
   }
 
+  async function fetchComRetry(url, options = {}, tentativas = 2) {
+    let ultimoErro = null;
+    for (let i = 0; i < tentativas; i++) {
+      try {
+        const res = await fetch(url, { cache: 'no-store', ...options });
+        const texto = await res.text();
+        return JSON.parse(texto);
+      } catch (err) {
+        ultimoErro = err;
+        await new Promise(r => setTimeout(r, 450));
+      }
+    }
+    throw ultimoErro;
+  }
+
   async function carregarProdutos() {
     showLoader('Sincronizando catálogo...');
     try {
-      const res = await fetch(API_URL);
-      const data = await res.json();
-      if (data.status === 'ok') {
+      const data = await fetchComRetry(API_URL);
+      if (data.status === 'ok' && Array.isArray(data.produtos)) {
         produtos = data.produtos;
         renderProdutos();
       } else {
         alert('Erro: ' + (data.message || 'Falha ao carregar produtos.'));
       }
     } catch (err) {
-      alert('Erro ao carregar catálogo. Verifique a conexão com o Apps Script.');
+      alert('Não foi possível sincronizar o catálogo agora. Atualize a página (Ctrl + F5) e tente novamente.');
+    } finally {
+      hideLoader();
     }
-    hideLoader();
   }
 
   function chaveCarrinho(codigo, rotulo) {
@@ -1988,7 +2004,7 @@
 
     showLoader('Salvando peça e enviando fotos...');
     try {
-      const res = await fetch(API_URL, {
+      const data = await fetchComRetry(API_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: 'addProduto',
@@ -2000,7 +2016,6 @@
           fotoPrataBase64: fotoPrataEnviar
         })
       });
-      const data = await res.json();
       if (data.status === 'ok') {
         alert('Peça cadastrada com o código: ' + data.codigo);
         document.getElementById('prodDesc').value = '';
@@ -2028,8 +2043,9 @@
       }
     } catch (e) {
       alert('Erro ao conectar com o Google Drive.');
+    } finally {
+      hideLoader();
     }
-    hideLoader();
   }
 
   function abrirEdicao(codigo) {
@@ -2134,7 +2150,7 @@
 
     showLoader('Atualizando peça...');
     try {
-      const res = await fetch(API_URL, {
+      const data = await fetchComRetry(API_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: 'editProduto',
@@ -2147,7 +2163,6 @@
           removerFotoPrata
         })
       });
-      const data = await res.json();
       if (data.status === 'ok') {
         closeModal('modalEditar');
         await carregarProdutos();
@@ -2156,8 +2171,9 @@
       }
     } catch (e) {
       alert('Erro ao atualizar.');
+    } finally {
+      hideLoader();
     }
-    hideLoader();
   }
 
   async function excluirProdutoPorCodigo(codigo, fecharModalEdicao) {
@@ -2165,11 +2181,10 @@
     if (!confirm('Excluir a peça ' + codigo + ' do catálogo?')) return;
     showLoader('Excluindo peça...');
     try {
-      const res = await fetch(API_URL, {
+      const data = await fetchComRetry(API_URL, {
         method: 'POST',
         body: JSON.stringify({ action: 'deleteProduto', codigo })
       });
-      const data = await res.json();
       if (data.status === 'ok') {
         if (fecharModalEdicao) closeModal('modalEditar');
         await carregarProdutos();
@@ -2178,19 +2193,19 @@
       }
     } catch (e) {
       alert('Erro ao excluir.');
+    } finally {
+      hideLoader();
     }
-    hideLoader();
   }
 
   async function carregarPedidos() {
     const div = document.getElementById('listaPedidos');
     div.innerHTML = '<p style="color: var(--ink-secondary); font-size: 1.05rem;">Buscando pedidos...</p>';
     try {
-      const res = await fetch(API_URL, {
+      const data = await fetchComRetry(API_URL, {
         method: 'POST',
         body: JSON.stringify({ action: 'getPedidos' })
       });
-      const data = await res.json();
       if (data.status === 'ok') {
         if (data.pedidos.length === 0) {
           div.innerHTML = '<p style="color: var(--ink-secondary); font-size: 1.05rem;">Nenhum pedido recebido ainda.</p>';
@@ -2226,17 +2241,16 @@
   async function mudarStatusPedido(idPedido, novoStatus) {
     showLoader('Atualizando pedido...');
     try {
-      const res = await fetch(API_URL, {
+      const data = await fetchComRetry(API_URL, {
         method: 'POST',
         body: JSON.stringify({ action: 'updatePedido', idPedido, novoStatus })
       });
-      const data = await res.json();
       if (data.status === 'ok') {
         await carregarPedidos();
         await carregarProdutos();
       }
     } catch (e) { alert('Erro ao atualizar pedido.'); }
-    hideLoader();
+    finally { hideLoader(); }
   }
 
   function toggleCliAuth(mode) {
@@ -2257,11 +2271,10 @@
     showLoader(cliAuthMode === 'login' ? 'Entrando...' : 'Cadastrando...');
     try {
       const action = cliAuthMode === 'login' ? 'loginCliente' : 'registerCliente';
-      const res = await fetch(API_URL, {
+      const data = await fetchComRetry(API_URL, {
         method: 'POST',
         body: JSON.stringify({ action, nome, senha, whatsapp })
       });
-      const data = await res.json();
       if (data.status === 'ok') {
         clienteLogado = { nome: data.nome || nome, whatsapp: data.whatsapp || whatsapp };
         localStorage.setItem('clienteCatalogo', JSON.stringify(clienteLogado));
@@ -2272,8 +2285,9 @@
       }
     } catch (e) {
       alert('Erro de conexão.');
+    } finally {
+      hideLoader();
     }
-    hideLoader();
   }
 
   function atualizarHeaderUsuario() {
@@ -2371,7 +2385,7 @@
     const total = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
     showLoader('Enviando seu pedido...');
     try {
-      const res = await fetch(API_URL, {
+      const data = await fetchComRetry(API_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: 'addPedido',
@@ -2381,7 +2395,6 @@
           total: total
         })
       });
-      const data = await res.json();
       if (data.status === 'ok') {
         alert('Pedido ' + data.idPedido + ' enviado com sucesso!');
         carrinho = [];
@@ -2392,8 +2405,9 @@
       }
     } catch (e) {
       alert('Erro de conexão ao enviar pedido.');
+    } finally {
+      hideLoader();
     }
-    hideLoader();
   }
 </script>
 </body>
