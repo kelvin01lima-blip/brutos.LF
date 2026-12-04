@@ -1601,7 +1601,7 @@
     const emPromo = cfg.promoAtiva && cfg.promoPreco !== null && !isNaN(cfg.promoPreco) && cfg.promoPreco > 0;
     return {
       foto: p.fotoUrl || 'https://via.placeholder.com/400x400/F2ECE3/8F6720?text=Dourado',
-      preco: emPromo ? precoPromo : precoBase,
+      preco: emPromo ? cfg.promoPreco : precoBase,
       precoAntigo: emPromo ? precoBase : null,
       emPromo,
       promoTag: cfg.promoTag,
