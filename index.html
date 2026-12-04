@@ -1424,11 +1424,13 @@
   const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
   const LOGO_URL = 'logo-lf.jpg.jfif';
   const CACHE_KEY = 'lf_joias_produtos_cache_v1';
+  const ADMIN_SESSION_KEY = 'lf_joias_admin_sessao_v1';
+  const CLIENT_SESSION_KEY = 'clienteCatalogo';
 
   let produtos = [];
   let carrinho = [];
   let isAdmin = false;
-  let clienteLogado = JSON.parse(localStorage.getItem('clienteCatalogo') || 'null');
+  let clienteLogado = null;
   let cliAuthMode = 'login';
 
   let b64CadMain = '';
@@ -1439,6 +1441,35 @@
   let areaAtiva = 'Banhada';
   let filtroMetalAtivo = '';
   let metalSelecionadoPorCard = {};
+
+  function restaurarSessoes() {
+    try {
+      const adminSalvo = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+      if (adminSalvo && adminSalvo.logado === true) {
+        isAdmin = true;
+      }
+    } catch (_) {}
+
+    try {
+      const cliSalvo = JSON.parse(localStorage.getItem(CLIENT_SESSION_KEY) || 'null');
+      if (cliSalvo && cliSalvo.nome) {
+        clienteLogado = cliSalvo;
+      }
+    } catch (_) {}
+
+    if (isAdmin) {
+      document.getElementById('adminPanel').classList.remove('hidden');
+      document.getElementById('btnDiretoria').classList.add('hidden');
+      document.getElementById('btnClienteAuth').classList.add('hidden');
+      document.getElementById('btnLogout').classList.remove('hidden');
+      document.getElementById('userGreeting').innerText = 'Diretoria';
+      document.getElementById('cartBar').classList.add('hidden');
+    } else {
+      document.getElementById('adminPanel').classList.add('hidden');
+      document.getElementById('btnDiretoria').classList.remove('hidden');
+      atualizarHeaderUsuario();
+    }
+  }
 
   window.addEventListener('DOMContentLoaded', () => {
     const logoEl = document.getElementById('brandLogoImg');
@@ -1451,7 +1482,7 @@
       }
     } catch (_) {}
 
-    atualizarHeaderUsuario();
+    restaurarSessoes();
     atualizarVisibilidadeFiltroMetal();
     renderProdutos();
     carregarProdutos(false);
@@ -1702,15 +1733,60 @@
     reader.readAsDataURL(file);
   }
 
+  function buscarViaJsonp(timeoutMs = 7000) {
+    return new Promise((resolve, reject) => {
+      const cbName = 'lfCatalogoCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const script = document.createElement('script');
+      let finalizado = false;
+
+      const timer = setTimeout(() => {
+        if (!finalizado) {
+          finalizado = true;
+          limpar();
+          reject(new Error('Timeout JSONP'));
+        }
+      }, timeoutMs);
+
+      function limpar() {
+        clearTimeout(timer);
+        if (script.parentNode) script.parentNode.removeChild(script);
+        try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+      }
+
+      window[cbName] = (payload) => {
+        if (!finalizado) {
+          finalizado = true;
+          limpar();
+          resolve(payload);
+        }
+      };
+
+      const sep = API_URL.includes('?') ? '&' : '?';
+      script.src = `${API_URL}${sep}callback=${encodeURIComponent(cbName)}&_t=${Date.now()}`;
+      script.onerror = () => {
+        if (!finalizado) {
+          finalizado = true;
+          limpar();
+          reject(new Error('Erro script JSONP'));
+        }
+      };
+      document.body.appendChild(script);
+    });
+  }
+
   async function pedirApi(payload = null) {
     if (!payload) {
       const sep = API_URL.includes('?') ? '&' : '?';
-      const res = await fetch(`${API_URL}${sep}_t=${Date.now()}`, {
-        method: 'GET',
-        redirect: 'follow'
-      });
-      const texto = await res.text();
-      return JSON.parse(texto);
+      try {
+        const res = await fetch(`${API_URL}${sep}_t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const texto = await res.text();
+        return JSON.parse(texto);
+      } catch (_) {
+        return await buscarViaJsonp();
+      }
     }
 
     const res = await fetch(API_URL, {
@@ -1722,7 +1798,7 @@
     return JSON.parse(texto);
   }
 
-  async function carregarProdutos(mostrarAlertaErro = true) {
+  async function carregarProdutos(mostrarAlertaErro = false) {
     showLoader('Sincronizando catálogo...');
     try {
       const data = await pedirApi(null);
@@ -1732,13 +1808,13 @@
         setSyncBanner('');
         renderProdutos();
       } else {
-        setSyncBanner('Não foi possível ler os itens do catálogo agora. Clique para tentar novamente.');
+        setSyncBanner('Não foi possível sincronizar o catálogo agora. Clique em "Sincronizar Agora" para tentar novamente.');
         if (mostrarAlertaErro) {
-          alert('Erro: ' + (data && data.message ? data.message : 'Falha ao carregar produtos.'));
+          alert('Não foi possível sincronizar o catálogo agora. Tente novamente.');
         }
       }
     } catch (err) {
-      setSyncBanner('Sincronização em espera. Clique em "Sincronizar Agora" para atualizar os dados da planilha.');
+      setSyncBanner('Não foi possível sincronizar o catálogo agora. Clique em "Sincronizar Agora" para tentar novamente.');
       if (mostrarAlertaErro) {
         alert('Não foi possível sincronizar o catálogo agora. Tente novamente.');
       }
@@ -1976,13 +2052,9 @@
     const pass = document.getElementById('adminPass').value.trim();
     if (user === 'Diretoria' && pass === '123456') {
       isAdmin = true;
+      try { localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ logado: true })); } catch (_) {}
       closeModal('modalLoginAdmin');
-      document.getElementById('adminPanel').classList.remove('hidden');
-      document.getElementById('btnDiretoria').classList.add('hidden');
-      document.getElementById('btnClienteAuth').classList.add('hidden');
-      document.getElementById('btnLogout').classList.remove('hidden');
-      document.getElementById('userGreeting').innerText = 'Diretoria';
-      document.getElementById('cartBar').classList.add('hidden');
+      restaurarSessoes();
       renderProdutos();
     } else {
       alert('Login ou senha da Diretoria incorretos.');
@@ -2315,7 +2387,7 @@
       const data = await pedirApi({ action, nome, senha, whatsapp });
       if (data.status === 'ok') {
         clienteLogado = { nome: data.nome || nome, whatsapp: data.whatsapp || whatsapp };
-        localStorage.setItem('clienteCatalogo', JSON.stringify(clienteLogado));
+        try { localStorage.setItem(CLIENT_SESSION_KEY, JSON.stringify(clienteLogado)); } catch (_) {}
         closeModal('modalCliente');
         atualizarHeaderUsuario();
       } else {
@@ -2344,10 +2416,11 @@
   function logout() {
     isAdmin = false;
     clienteLogado = null;
-    localStorage.removeItem('clienteCatalogo');
-    document.getElementById('adminPanel').classList.add('hidden');
-    document.getElementById('btnDiretoria').classList.remove('hidden');
-    atualizarHeaderUsuario();
+    try {
+      localStorage.removeItem(ADMIN_SESSION_KEY);
+      localStorage.removeItem(CLIENT_SESSION_KEY);
+    } catch (_) {}
+    restaurarSessoes();
     renderProdutos();
   }
 
