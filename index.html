@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>LF Joias — Lima Fracaroli Joias</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,6 +199,20 @@
     .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 7px; }
 
     .container { max-width: 1220px; margin: 24px auto; padding: 0 18px; }
+
+    .sync-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-soft);
+    }
 
     .promo-showcase {
       background: linear-gradient(135deg, rgba(181, 137, 56, 0.10), rgba(255, 255, 255, 0.96) 45%, rgba(181, 137, 56, 0.06));
@@ -934,6 +951,11 @@
 
 <div class="container">
 
+  <div id="syncBanner" class="sync-banner hidden">
+    <span id="syncBannerText" style="font-size: 1.02rem; color: var(--ink-primary); font-weight: 600;"></span>
+    <button class="btn btn-gold btn-sm" onclick="carregarProdutos(true)">Sincronizar Agora</button>
+  </div>
+
   <div id="adminPanel" class="admin-panel hidden">
     <div class="admin-header">
       <h2>Painel da Diretoria</h2>
@@ -1401,6 +1423,7 @@
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
   const LOGO_URL = 'logo-lf.jpg.jfif';
+  const CACHE_KEY = 'lf_joias_produtos_cache_v1';
 
   let produtos = [];
   let carrinho = [];
@@ -1417,14 +1440,34 @@
   let filtroMetalAtivo = '';
   let metalSelecionadoPorCard = {};
 
-  window.onload = () => {
+  window.addEventListener('DOMContentLoaded', () => {
     const logoEl = document.getElementById('brandLogoImg');
     if (logoEl && LOGO_URL) logoEl.src = LOGO_URL;
+
+    try {
+      const salvo = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (Array.isArray(salvo) && salvo.length > 0) {
+        produtos = salvo;
+      }
+    } catch (_) {}
+
     atualizarHeaderUsuario();
     atualizarVisibilidadeFiltroMetal();
     renderProdutos();
-    carregarProdutos();
-  };
+    carregarProdutos(false);
+  });
+
+  function setSyncBanner(msg) {
+    const banner = document.getElementById('syncBanner');
+    const text = document.getElementById('syncBannerText');
+    if (!msg) {
+      banner.classList.add('hidden');
+      text.innerText = '';
+      return;
+    }
+    text.innerText = msg;
+    banner.classList.remove('hidden');
+  }
 
   function showLoader(txt = 'Carregando...') {
     document.getElementById('loaderText').innerText = txt;
@@ -1659,37 +1702,46 @@
     reader.readAsDataURL(file);
   }
 
-  async function fetchComRetry(url, options = {}, tentativas = 2) {
-    let ultimoErro = null;
-    for (let i = 0; i < tentativas; i++) {
-      try {
-        const opts = { ...options };
-        if (opts.method === 'POST') {
-          opts.headers = { 'Content-Type': 'text/plain;charset=utf-8', ...(opts.headers || {}) };
-        }
-        const res = await fetch(url, opts);
-        const texto = await res.text();
-        return JSON.parse(texto);
-      } catch (err) {
-        ultimoErro = err;
-        await new Promise(r => setTimeout(r, 400));
-      }
+  async function pedirApi(payload = null) {
+    if (!payload) {
+      const sep = API_URL.includes('?') ? '&' : '?';
+      const res = await fetch(`${API_URL}${sep}_t=${Date.now()}`, {
+        method: 'GET',
+        redirect: 'follow'
+      });
+      const texto = await res.text();
+      return JSON.parse(texto);
     }
-    throw ultimoErro;
+
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      body: JSON.stringify(payload)
+    });
+    const texto = await res.text();
+    return JSON.parse(texto);
   }
 
-  async function carregarProdutos() {
+  async function carregarProdutos(mostrarAlertaErro = true) {
     showLoader('Sincronizando catálogo...');
     try {
-      const data = await fetchComRetry(API_URL);
-      if (data.status === 'ok' && Array.isArray(data.produtos)) {
+      const data = await pedirApi(null);
+      if (data && data.status === 'ok' && Array.isArray(data.produtos)) {
         produtos = data.produtos;
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(produtos)); } catch (_) {}
+        setSyncBanner('');
         renderProdutos();
       } else {
-        alert('Erro: ' + (data.message || 'Falha ao carregar produtos.'));
+        setSyncBanner('Não foi possível ler os itens do catálogo agora. Clique para tentar novamente.');
+        if (mostrarAlertaErro) {
+          alert('Erro: ' + (data && data.message ? data.message : 'Falha ao carregar produtos.'));
+        }
       }
     } catch (err) {
-      alert('Não foi possível sincronizar o catálogo agora. Atualize a página (Ctrl + F5) e tente novamente.');
+      setSyncBanner('Sincronização em espera. Clique em "Sincronizar Agora" para atualizar os dados da planilha.');
+      if (mostrarAlertaErro) {
+        alert('Não foi possível sincronizar o catálogo agora. Tente novamente.');
+      }
     } finally {
       hideLoader();
     }
@@ -2008,17 +2060,14 @@
 
     showLoader('Salvando peça e enviando fotos...');
     try {
-      const data = await fetchComRetry(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'addProduto',
-          linha, tipo, descricao,
-          preco: precoPrincipal,
-          quantidade,
-          config,
-          fotoBase64: b64CadMain,
-          fotoPrataBase64: fotoPrataEnviar
-        })
+      const data = await pedirApi({
+        action: 'addProduto',
+        linha, tipo, descricao,
+        preco: precoPrincipal,
+        quantidade,
+        config,
+        fotoBase64: b64CadMain,
+        fotoPrataBase64: fotoPrataEnviar
       });
       if (data.status === 'ok') {
         alert('Peça cadastrada com o código: ' + data.codigo);
@@ -2041,7 +2090,7 @@
         b64CadMain = '';
         b64CadPrata = '';
         selecionarArea(linha);
-        await carregarProdutos();
+        await carregarProdutos(true);
       } else {
         alert('Erro: ' + data.message);
       }
@@ -2154,22 +2203,19 @@
 
     showLoader('Atualizando peça...');
     try {
-      const data = await fetchComRetry(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'editProduto',
-          codigo, linha, tipo, descricao,
-          preco: precoPrincipal,
-          quantidade,
-          config,
-          fotoBase64: b64EditMain,
-          fotoPrataBase64: b64EditPrata,
-          removerFotoPrata
-        })
+      const data = await pedirApi({
+        action: 'editProduto',
+        codigo, linha, tipo, descricao,
+        preco: precoPrincipal,
+        quantidade,
+        config,
+        fotoBase64: b64EditMain,
+        fotoPrataBase64: b64EditPrata,
+        removerFotoPrata
       });
       if (data.status === 'ok') {
         closeModal('modalEditar');
-        await carregarProdutos();
+        await carregarProdutos(true);
       } else {
         alert('Erro: ' + data.message);
       }
@@ -2185,13 +2231,10 @@
     if (!confirm('Excluir a peça ' + codigo + ' do catálogo?')) return;
     showLoader('Excluindo peça...');
     try {
-      const data = await fetchComRetry(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'deleteProduto', codigo })
-      });
+      const data = await pedirApi({ action: 'deleteProduto', codigo });
       if (data.status === 'ok') {
         if (fecharModalEdicao) closeModal('modalEditar');
-        await carregarProdutos();
+        await carregarProdutos(true);
       } else {
         alert('Erro: ' + (data.message || 'Falha ao excluir.'));
       }
@@ -2206,10 +2249,7 @@
     const div = document.getElementById('listaPedidos');
     div.innerHTML = '<p style="color: var(--ink-secondary); font-size: 1.05rem;">Buscando pedidos...</p>';
     try {
-      const data = await fetchComRetry(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'getPedidos' })
-      });
+      const data = await pedirApi({ action: 'getPedidos' });
       if (data.status === 'ok') {
         if (data.pedidos.length === 0) {
           div.innerHTML = '<p style="color: var(--ink-secondary); font-size: 1.05rem;">Nenhum pedido recebido ainda.</p>';
@@ -2245,13 +2285,10 @@
   async function mudarStatusPedido(idPedido, novoStatus) {
     showLoader('Atualizando pedido...');
     try {
-      const data = await fetchComRetry(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'updatePedido', idPedido, novoStatus })
-      });
+      const data = await pedirApi({ action: 'updatePedido', idPedido, novoStatus });
       if (data.status === 'ok') {
         await carregarPedidos();
-        await carregarProdutos();
+        await carregarProdutos(true);
       }
     } catch (e) { alert('Erro ao atualizar pedido.'); }
     finally { hideLoader(); }
@@ -2275,10 +2312,7 @@
     showLoader(cliAuthMode === 'login' ? 'Entrando...' : 'Cadastrando...');
     try {
       const action = cliAuthMode === 'login' ? 'loginCliente' : 'registerCliente';
-      const data = await fetchComRetry(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action, nome, senha, whatsapp })
-      });
+      const data = await pedirApi({ action, nome, senha, whatsapp });
       if (data.status === 'ok') {
         clienteLogado = { nome: data.nome || nome, whatsapp: data.whatsapp || whatsapp };
         localStorage.setItem('clienteCatalogo', JSON.stringify(clienteLogado));
@@ -2389,15 +2423,12 @@
     const total = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
     showLoader('Enviando seu pedido...');
     try {
-      const data = await fetchComRetry(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'addPedido',
-          cliente: clienteLogado.nome,
-          whatsapp: clienteLogado.whatsapp,
-          itens: carrinho,
-          total: total
-        })
+      const data = await pedirApi({
+        action: 'addPedido',
+        cliente: clienteLogado.nome,
+        whatsapp: clienteLogado.whatsapp,
+        itens: carrinho,
+        total: total
       });
       if (data.status === 'ok') {
         alert('Pedido ' + data.idPedido + ' enviado com sucesso!');
