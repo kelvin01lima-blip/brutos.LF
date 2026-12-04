@@ -12,13 +12,15 @@
       --bg-void: #0b0d10;
       --bg-surface: #12161c;
       --bg-elevated: #191e26;
-      --bg-glass: rgba(18, 22, 28, 0.86);
+      --bg-glass: rgba(18, 22, 28, 0.88);
       --ink-primary: #f4f6f8;
       --ink-secondary: #9aa4b2;
       --ink-muted: #697382;
       --gold: #e59a24;
       --gold-bright: #f5b041;
       --gold-dim: rgba(229, 154, 36, 0.14);
+      --silver: #cbd5e1;
+      --silver-dim: rgba(203, 213, 225, 0.14);
       --line: rgba(255, 255, 255, 0.09);
       --line-strong: rgba(229, 154, 36, 0.42);
       --success: #22c55e;
@@ -28,11 +30,7 @@
       --radius-lg: 20px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
@@ -46,10 +44,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-    }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
     header {
       position: sticky;
@@ -67,11 +62,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-mark {
       width: 36px;
@@ -85,7 +76,6 @@
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 0.9rem;
-      letter-spacing: 0.04em;
     }
 
     header h1 {
@@ -94,7 +84,6 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--ink-primary);
     }
 
     .brand-sub {
@@ -105,12 +94,7 @@
       text-transform: uppercase;
     }
 
-    .header-actions {
-      display: flex;
-      gap: 9px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .header-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
 
     .btn {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -127,9 +111,7 @@
       gap: 6px;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
 
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
@@ -137,10 +119,7 @@
       box-shadow: 0 4px 18px rgba(229, 154, 36, 0.25);
     }
 
-    .btn-gold:hover {
-      box-shadow: 0 6px 24px rgba(229, 154, 36, 0.38);
-      filter: brightness(1.04);
-    }
+    .btn-gold:hover { box-shadow: 0 6px 24px rgba(229, 154, 36, 0.38); filter: brightness(1.04); }
 
     .btn-ghost {
       background: rgba(255, 255, 255, 0.03);
@@ -148,10 +127,7 @@
       color: var(--ink-primary);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--line-strong);
-      background: rgba(229, 154, 36, 0.08);
-    }
+    .btn-ghost:hover { border-color: var(--line-strong); background: rgba(229, 154, 36, 0.08); }
 
     .btn-surface {
       background: var(--bg-elevated);
@@ -159,9 +135,7 @@
       color: var(--ink-primary);
     }
 
-    .btn-surface:hover {
-      border-color: var(--line-strong);
-    }
+    .btn-surface:hover { border-color: var(--line-strong); }
 
     .btn-success {
       background: rgba(34, 197, 94, 0.16);
@@ -175,16 +149,66 @@
       color: #fca5a5;
     }
 
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      border-radius: 7px;
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 7px; }
+
+    .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; }
+
+    /* Seletor Principal de Área: Brutos vs Banhadas */
+    .area-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .container {
-      max-width: 1220px;
-      margin: 24px auto;
-      padding: 0 18px;
+    .area-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .area-card:hover { border-color: rgba(255, 255, 255, 0.22); }
+
+    .area-card.active {
+      border-color: var(--line-strong);
+      background: linear-gradient(135deg, rgba(229, 154, 36, 0.12), var(--bg-surface));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .area-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .area-card.active .area-title { color: var(--gold-bright); }
+
+    .area-desc { font-size: 0.78rem; color: var(--ink-secondary); margin-top: 2px; }
+
+    .area-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-void);
+      border: 1px solid var(--line);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .area-card.active .area-pill {
+      background: var(--gold-dim);
+      border-color: var(--line-strong);
+      color: var(--gold-bright);
     }
 
     .control-deck {
@@ -201,10 +225,10 @@
       gap: 10px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .search-input, .select-control {
+    .search-input, .select-control, .mini-select {
       background: var(--bg-void);
       border: 1px solid var(--line);
       color: var(--ink-primary);
@@ -216,16 +240,17 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .search-input {
-      flex: 2;
-      min-width: 210px;
+    .search-input { flex: 2; min-width: 210px; }
+    .select-control { min-width: 165px; }
+
+    .mini-select {
+      width: 100%;
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      border-radius: 7px;
     }
 
-    .select-control {
-      min-width: 165px;
-    }
-
-    .search-input:focus, .select-control:focus, .form-group input:focus, .form-group select:focus {
+    .search-input:focus, .select-control:focus, .mini-select:focus, .form-group input:focus, .form-group select:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(229, 154, 36, 0.14);
     }
@@ -248,19 +273,34 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.16s ease;
     }
 
-    .density-btn.active {
-      background: var(--gold-dim);
-      color: var(--gold-bright);
-    }
+    .density-btn.active { background: var(--gold-dim); color: var(--gold-bright); }
 
     .chip-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
+    }
+
+    .finish-filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .finish-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-right: 4px;
     }
 
     .chip {
@@ -275,31 +315,20 @@
       transition: 0.18s ease;
     }
 
-    .chip:hover {
-      color: var(--ink-primary);
-      border-color: rgba(255, 255, 255, 0.24);
-    }
+    .chip:hover { color: var(--ink-primary); border-color: rgba(255, 255, 255, 0.24); }
+    .chip.active { background: var(--gold-dim); border-color: var(--line-strong); color: var(--gold-bright); }
+    .chip.silver-chip.active { background: var(--silver-dim); border-color: rgba(203, 213, 225, 0.45); color: var(--silver); }
 
-    .chip.active {
-      background: var(--gold-dim);
-      border-color: var(--line-strong);
-      color: var(--gold-bright);
-    }
-
-    .catalog-meta {
-      margin-left: auto;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-    }
+    .catalog-meta { margin-left: auto; font-size: 0.78rem; color: var(--ink-muted); }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 18px;
     }
 
     .grid.compact {
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
       gap: 14px;
     }
 
@@ -327,10 +356,6 @@
       cursor: pointer;
     }
 
-    .grid.compact .media-frame {
-      aspect-ratio: 4 / 4;
-    }
-
     .media-frame img {
       width: 100%;
       height: 100%;
@@ -339,9 +364,7 @@
       transition: transform 0.35s ease;
     }
 
-    .card:hover .media-frame img {
-      transform: scale(1.04);
-    }
+    .card:hover .media-frame img { transform: scale(1.04); }
 
     .zoom-pill {
       position: absolute;
@@ -355,13 +378,6 @@
       font-weight: 600;
       padding: 5px 9px;
       border-radius: 999px;
-      opacity: 0.92;
-      transition: border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .card:hover .zoom-pill {
-      border-color: var(--line-strong);
-      color: var(--gold-bright);
     }
 
     .card-body {
@@ -399,15 +415,47 @@
       color: var(--ink-secondary);
     }
 
-    .desc {
-      font-size: 0.92rem;
-      line-height: 1.4;
-      color: var(--ink-primary);
+    .desc { font-size: 0.92rem; line-height: 1.4; color: var(--ink-primary); cursor: pointer; }
+    .desc:hover { color: var(--gold-bright); }
+
+    .plating-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 9px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .metal-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .metal-btn {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg-void);
+      color: var(--ink-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .desc:hover {
+    .metal-btn.active-gold {
+      background: var(--gold-dim);
+      border-color: var(--line-strong);
       color: var(--gold-bright);
+    }
+
+    .metal-btn.active-silver {
+      background: var(--silver-dim);
+      border-color: rgba(203, 213, 225, 0.45);
+      color: var(--silver);
     }
 
     .price-row {
@@ -418,27 +466,11 @@
       margin-bottom: 10px;
     }
 
-    .price {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
+    .price { font-size: 1.18rem; font-weight: 700; color: var(--ink-primary); }
+    .avail { font-size: 0.74rem; font-weight: 600; color: var(--success); }
+    .avail.out { color: var(--danger); }
 
-    .avail {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--success);
-    }
-
-    .avail.out {
-      color: var(--danger);
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-    }
+    .card-actions { display: flex; gap: 7px; align-items: center; }
 
     .qty-stepper {
       display: inline-flex;
@@ -460,17 +492,9 @@
       cursor: pointer;
     }
 
-    .qty-stepper button:hover {
-      background: var(--gold-dim);
-      color: var(--gold-bright);
-    }
+    .qty-stepper button:hover { background: var(--gold-dim); color: var(--gold-bright); }
 
-    .qty-stepper span {
-      min-width: 24px;
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
+    .qty-stepper span { min-width: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; }
 
     .admin-panel {
       background: var(--bg-surface);
@@ -525,30 +549,20 @@
       font-weight: 600;
       font-size: 0.84rem;
       cursor: pointer;
-      transition: 0.16s ease;
     }
 
-    .tab-btn.active {
-      background: var(--gold-dim);
-      border-color: var(--line-strong);
-      color: var(--gold-bright);
-    }
+    .tab-btn.active { background: var(--gold-dim); border-color: var(--line-strong); color: var(--gold-bright); }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 
     .form-group label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--ink-secondary);
       text-transform: uppercase;
@@ -566,9 +580,27 @@
       outline: none;
     }
 
+    .finishes-admin-grid {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .finishes-admin-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
     #previewImg {
-      width: 120px;
-      height: 120px;
+      width: 110px;
+      height: 110px;
       object-fit: cover;
       border-radius: var(--radius-sm);
       border: 1px solid var(--line-strong);
@@ -620,7 +652,6 @@
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
 
     .status-Pendente { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
@@ -643,7 +674,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--line-strong);
       border-radius: var(--radius-lg);
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
       padding: 22px;
       max-height: 90vh;
@@ -660,10 +691,7 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .modal-header h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.05rem;
-    }
+    .modal-header h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; }
 
     .close-btn {
       background: var(--bg-elevated);
@@ -674,11 +702,6 @@
       border-radius: 8px;
       font-size: 1.2rem;
       cursor: pointer;
-    }
-
-    .close-btn:hover {
-      color: var(--ink-primary);
-      border-color: var(--line-strong);
     }
 
     #loader {
@@ -718,7 +741,7 @@
     <div class="brand-mark">LF</div>
     <div>
       <h1>Catálogo Brutos.LF</h1>
-      <span class="brand-sub">Curadoria &amp; Pedidos</span>
+      <span class="brand-sub">Brutos &amp; Banhadas</span>
     </div>
   </div>
   <div class="header-actions">
@@ -745,6 +768,13 @@
     <div id="tabCadastro">
       <div class="form-grid">
         <div class="form-group">
+          <label>Área da Peça</label>
+          <select id="prodLinha" onchange="toggleAdminFinishes('cad')">
+            <option value="Banhada">Banhadas (Dourado e Prata)</option>
+            <option value="Bruto">Brutos</option>
+          </select>
+        </div>
+        <div class="form-group">
           <label>Foto da Peça</label>
           <input type="file" id="prodFoto" accept="image/*" capture="environment" onchange="processarImagem(this, 'previewImg', 'cad')">
           <img id="previewImg" alt="Prévia">
@@ -767,20 +797,65 @@
           <input type="text" id="prodDesc" placeholder="Ex: Pulseira malha groumet">
         </div>
         <div class="form-group">
-          <label>Preço (R$)</label>
-          <input type="number" id="prodPreco" step="0.01" placeholder="Ex: 59.90">
+          <label>Preço Base / Padrão (R$)</label>
+          <input type="number" id="prodPreco" step="0.01" placeholder="Ex: 59.90" oninput="sugerirAcabamentos('cad')">
         </div>
         <div class="form-group">
           <label>Quantidade em Estoque</label>
           <input type="number" id="prodQtd" value="1" min="0">
         </div>
       </div>
-      <button class="btn btn-gold" style="margin-top: 8px;" onclick="salvarNovoProduto()">Salvar e Gerar Código Automático</button>
+
+      <div id="cadFinishesBox" class="finishes-admin-grid">
+        <div class="finishes-admin-title">Preços por Acabamento (Opcional — se deixar em branco, usa o preço base ou -R$ 10 no prata)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>1ml + cataforético (R$)</label>
+            <input type="number" id="cad_1ml" step="0.01" placeholder="Padrão">
+          </div>
+          <div class="form-group">
+            <label>3ml + cataforético (R$)</label>
+            <input type="number" id="cad_3ml" step="0.01" placeholder="Padrão">
+          </div>
+          <div class="form-group">
+            <label>5ml + cataforético (R$)</label>
+            <input type="number" id="cad_5ml" step="0.01" placeholder="Padrão">
+          </div>
+          <div class="form-group">
+            <label>Prata 30 (R$)</label>
+            <input type="number" id="cad_prata30" step="0.01" placeholder="Base - R$ 10">
+          </div>
+          <div class="form-group">
+            <label>Prata 50 (R$)</label>
+            <input type="number" id="cad_prata50" step="0.01" placeholder="Base - R$ 10">
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-gold" onclick="salvarNovoProduto()">Salvar e Gerar Código Automático</button>
     </div>
 
     <div id="tabPedidos" class="hidden">
       <div id="listaPedidos"><p style="color: var(--ink-secondary);">Carregando pedidos...</p></div>
     </div>
+  </div>
+
+  <!-- ÁREA PRINCIPAL: BRUTOS vs BANHADAS -->
+  <div class="area-switcher">
+    <button id="btnAreaBanhada" class="area-card active" onclick="selecionarArea('Banhada')">
+      <div>
+        <div class="area-title">Banhadas</div>
+        <div class="area-desc">Dourado (1ml, 3ml, 5ml + cataforético) e Prata (30 e 50)</div>
+      </div>
+      <span id="countBanhadas" class="area-pill mono">0</span>
+    </button>
+    <button id="btnAreaBruto" class="area-card" onclick="selecionarArea('Bruto')">
+      <div>
+        <div class="area-title">Brutos</div>
+        <div class="area-desc">Área exclusiva para peças brutas</div>
+      </div>
+      <span id="countBrutos" class="area-pill mono">0</span>
+    </button>
   </div>
 
   <div class="control-deck">
@@ -797,7 +872,7 @@
         <option value="Pingente">Pingente</option>
         <option value="Outros">Outros</option>
       </select>
-      <div class="density-toggle" title="Modo de visualização">
+      <div class="density-toggle">
         <button id="btnGridAmpla" class="density-btn active" onclick="setDensidade('ampla')">Vitrine</button>
         <button id="btnGridCompacta" class="density-btn" onclick="setDensidade('compacta')">Compacta</button>
       </div>
@@ -813,6 +888,13 @@
       <button class="chip" data-tipo="Tornozeleira" onclick="selecionarChip(this, 'Tornozeleira')">Tornozeleira</button>
       <button class="chip" data-tipo="Pingente" onclick="selecionarChip(this, 'Pingente')">Pingente</button>
       <span id="catalogCounter" class="catalog-meta mono">0 peças</span>
+    </div>
+
+    <div id="banhadasFinishFilter" class="finish-filter-row">
+      <span class="finish-label">Banho:</span>
+      <button class="chip active" data-metal="" onclick="selecionarFiltroMetal(this, '')">Todos</button>
+      <button class="chip" data-metal="Dourado" onclick="selecionarFiltroMetal(this, 'Dourado')">Dourado (1ml / 3ml / 5ml)</button>
+      <button class="chip silver-chip" data-metal="Prata" onclick="selecionarFiltroMetal(this, 'Prata')">Prata (30 / 50)</button>
     </div>
   </div>
 
@@ -880,6 +962,13 @@
     </div>
     <input type="hidden" id="editCodigo">
     <div class="form-group">
+      <label>Área da Peça</label>
+      <select id="editLinha" onchange="toggleAdminFinishes('edit')">
+        <option value="Banhada">Banhadas (Dourado e Prata)</option>
+        <option value="Bruto">Brutos</option>
+      </select>
+    </div>
+    <div class="form-group">
       <label>Trocar Foto (Opcional)</label>
       <input type="file" accept="image/*" capture="environment" onchange="processarImagem(this, 'editPreviewImg', 'edit')">
       <img id="editPreviewImg" style="width: 110px; height: 110px; object-fit: cover; border-radius: 8px; margin-top: 6px;">
@@ -902,13 +991,40 @@
       <input type="text" id="editDesc">
     </div>
     <div class="form-group">
-      <label>Preço (R$)</label>
+      <label>Preço Base / Padrão (R$)</label>
       <input type="number" id="editPreco" step="0.01">
     </div>
     <div class="form-group">
       <label>Quantidade em Estoque</label>
       <input type="number" id="editQtd" min="0">
     </div>
+
+    <div id="editFinishesBox" class="finishes-admin-grid">
+      <div class="finishes-admin-title">Preços por Acabamento</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>1ml + cataforético (R$)</label>
+          <input type="number" id="edit_1ml" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>3ml + cataforético (R$)</label>
+          <input type="number" id="edit_3ml" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>5ml + cataforético (R$)</label>
+          <input type="number" id="edit_5ml" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Prata 30 (R$)</label>
+          <input type="number" id="edit_prata30" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Prata 50 (R$)</label>
+          <input type="number" id="edit_prata50" step="0.01">
+        </div>
+      </div>
+    </div>
+
     <div style="display: flex; gap: 10px; margin-top: 14px;">
       <button class="btn btn-success" style="flex: 1;" onclick="salvarEdicao()">Salvar Alterações</button>
       <button class="btn btn-danger" onclick="excluirProdutoPorCodigo(document.getElementById('editCodigo').value, true)">Excluir</button>
@@ -944,6 +1060,7 @@
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
       <div>
         <p id="inspecDesc" style="font-size: 0.96rem; font-weight: 600;"></p>
+        <p id="inspecAcab" style="font-size: 0.8rem; color: var(--ink-secondary); margin-top: 2px;"></p>
         <p class="mono" id="inspecPreco" style="font-size: 1.2rem; font-weight: 700; color: var(--gold-bright); margin-top: 4px;"></p>
       </div>
       <button id="inspecBtnAdd" class="btn btn-gold btn-sm">+ Adicionar ao Pedido</button>
@@ -954,6 +1071,17 @@
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
 
+  const OPCOES_DOURADO = [
+    '1ml + cataforético',
+    '3ml + cataforético',
+    '5ml + cataforético'
+  ];
+
+  const OPCOES_PRATA = [
+    'Prata 30',
+    'Prata 50'
+  ];
+
   let produtos = [];
   let carrinho = [];
   let isAdmin = false;
@@ -962,8 +1090,13 @@
   let base64Cadastro = '';
   let base64Edicao = '';
 
+  let areaAtiva = 'Banhada';
+  let filtroMetalAtivo = '';
+  let selecaoPorCard = {};
+
   window.onload = () => {
     atualizarHeaderUsuario();
+    atualizarVisibilidadeFiltroMetal();
     carregarProdutos();
   };
 
@@ -976,6 +1109,100 @@
   }
   function openModal(id) { document.getElementById(id).style.display = 'flex'; }
   function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+  function selecionarArea(area) {
+    areaAtiva = area;
+    document.getElementById('btnAreaBanhada').classList.toggle('active', area === 'Banhada');
+    document.getElementById('btnAreaBruto').classList.toggle('active', area === 'Bruto');
+    if (area === 'Bruto') filtroMetalAtivo = '';
+    atualizarVisibilidadeFiltroMetal();
+    renderProdutos();
+  }
+
+  function atualizarVisibilidadeFiltroMetal() {
+    const row = document.getElementById('banhadasFinishFilter');
+    row.classList.toggle('hidden', areaAtiva !== 'Banhada');
+    if (areaAtiva !== 'Banhada') {
+      document.querySelectorAll('#banhadasFinishFilter .chip').forEach(c => c.classList.toggle('active', c.dataset.metal === ''));
+    }
+  }
+
+  function selecionarFiltroMetal(btn, metal) {
+    filtroMetalAtivo = metal;
+    document.querySelectorAll('#banhadasFinishFilter .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderProdutos();
+  }
+
+  function getSelecaoCard(prod) {
+    if (!selecaoPorCard[prod.codigo]) {
+      const metalInicial = filtroMetalAtivo === 'Prata' ? 'Prata' : 'Dourado';
+      const banhoInicial = metalInicial === 'Prata' ? OPCOES_PRATA[0] : OPCOES_DOURADO[0];
+      selecaoPorCard[prod.codigo] = { metal: metalInicial, banho: banhoInicial };
+    }
+    return selecaoPorCard[prod.codigo];
+  }
+
+  function setMetalCard(codigo, metal) {
+    const prod = produtos.find(p => p.codigo === codigo);
+    if (!prod) return;
+    const sel = getSelecaoCard(prod);
+    sel.metal = metal;
+    sel.banho = metal === 'Prata' ? OPCOES_PRATA[0] : OPCOES_DOURADO[0];
+    renderProdutos();
+  }
+
+  function setBanhoCard(codigo, banho) {
+    const prod = produtos.find(p => p.codigo === codigo);
+    if (!prod) return;
+    const sel = getSelecaoCard(prod);
+    sel.banho = banho;
+    renderProdutos();
+  }
+
+  function getPrecoPeca(prod, sel) {
+    const base = Number(prod.preco) || 0;
+    if ((prod.linha || 'Banhada') === 'Bruto') return base;
+    const ac = prod.acabamentos || {};
+    if (sel.metal === 'Dourado') {
+      if (sel.banho === '1ml + cataforético' && ac.dourado1ml) return Number(ac.dourado1ml);
+      if (sel.banho === '3ml + cataforético' && ac.dourado3ml) return Number(ac.dourado3ml);
+      if (sel.banho === '5ml + cataforético' && ac.dourado5ml) return Number(ac.dourado5ml);
+      return base;
+    } else {
+      if (sel.banho === 'Prata 30' && ac.prata30) return Number(ac.prata30);
+      if (sel.banho === 'Prata 50' && ac.prata50) return Number(ac.prata50);
+      return Math.max(0, base - 10);
+    }
+  }
+
+  function toggleAdminFinishes(prefix) {
+    const linha = document.getElementById(prefix === 'cad' ? 'prodLinha' : 'editLinha').value;
+    const box = document.getElementById(prefix === 'cad' ? 'cadFinishesBox' : 'editFinishesBox');
+    box.classList.toggle('hidden', linha !== 'Banhada');
+  }
+
+  function sugerirAcabamentos(prefix) {
+    if (prefix !== 'cad') return;
+    const base = parseFloat(document.getElementById('prodPreco').value);
+    if (isNaN(base)) return;
+    document.getElementById('cad_prata30').placeholder = 'Sugerido: ' + Math.max(0, base - 10).toFixed(2);
+    document.getElementById('cad_prata50').placeholder = 'Sugerido: ' + Math.max(0, base - 10).toFixed(2);
+  }
+
+  function lerAcabamentosForm(prefix) {
+    const val = (id) => {
+      const v = document.getElementById(id).value;
+      return v !== '' ? Number(v) : null;
+    };
+    return {
+      dourado1ml: val(prefix + '_1ml'),
+      dourado3ml: val(prefix + '_3ml'),
+      dourado5ml: val(prefix + '_5ml'),
+      prata30: val(prefix + '_prata30'),
+      prata50: val(prefix + '_prata50')
+    };
+  }
 
   function setDensidade(modo) {
     const grid = document.getElementById('gridProdutos');
@@ -1059,8 +1286,12 @@
     hideLoader();
   }
 
-  function getQtdNoCarrinho(codigo) {
-    const found = carrinho.find(i => i.codigo === codigo);
+  function chaveCarrinho(codigo, rotuloAcab) {
+    return codigo + '::' + rotuloAcab;
+  }
+
+  function getQtdNoCarrinho(chave) {
+    const found = carrinho.find(i => i.chave === chave);
     return found ? found.qtd : 0;
   }
 
@@ -1070,24 +1301,38 @@
     const tipo = document.getElementById('filtroTipo').value;
     grid.innerHTML = '';
 
+    const totalBanhadas = produtos.filter(p => (p.linha || 'Banhada') === 'Banhada').length;
+    const totalBrutos = produtos.filter(p => (p.linha || 'Banhada') === 'Bruto').length;
+    document.getElementById('countBanhadas').innerText = totalBanhadas;
+    document.getElementById('countBrutos').innerText = totalBrutos;
+
     const filtrados = produtos.filter(p => {
+      const linhaProd = p.linha || 'Banhada';
+      const matchArea = linhaProd === areaAtiva;
       const matchBusca = p.codigo.toLowerCase().includes(busca) || p.descricao.toLowerCase().includes(busca);
       const matchTipo = tipo === '' || p.tipo === tipo;
-      return matchBusca && matchTipo;
+      return matchArea && matchBusca && matchTipo;
     });
 
     document.getElementById('catalogCounter').innerText =
       filtrados.length === 1 ? '1 peça' : `${filtrados.length} peças`;
 
     if (filtrados.length === 0) {
-      grid.innerHTML = '<p style="color: var(--ink-secondary); grid-column: 1 / -1; text-align: center; padding: 36px;">Nenhuma peça encontrada com esse filtro.</p>';
+      grid.innerHTML = `<p style="color: var(--ink-secondary); grid-column: 1 / -1; text-align: center; padding: 36px;">Nenhuma peça em ${areaAtiva === 'Bruto' ? 'Brutos' : 'Banhadas'} com esse filtro.</p>`;
       return;
     }
 
     filtrados.forEach(p => {
       const semEstoque = p.quantidade <= 0;
       const imgSrc = p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/9aa4b2?text=Sem+Foto';
-      const qtdCart = getQtdNoCarrinho(p.codigo);
+      const linhaProd = p.linha || 'Banhada';
+      const sel = getSelecaoCard(p);
+      const precoAtual = getPrecoPeca(p, sel);
+      const rotuloAcab = linhaProd === 'Bruto' ? 'Bruto' : `${sel.metal} — ${sel.banho}`;
+      const chave = chaveCarrinho(p.codigo, rotuloAcab);
+      const qtdCart = getQtdNoCarrinho(chave);
+
+      const opcoesBanho = sel.metal === 'Prata' ? OPCOES_PRATA : OPCOES_DOURADO;
 
       const card = document.createElement('div');
       card.className = 'card';
@@ -1104,13 +1349,27 @@
             </div>
             <div class="desc" onclick="inspecionarPeca('${p.codigo}')">${p.descricao}</div>
           </div>
+
           <div>
+            ${linhaProd === 'Banhada' ? `
+              <div class="plating-box">
+                <div class="metal-switch">
+                  <button type="button" class="metal-btn ${sel.metal === 'Dourado' ? 'active-gold' : ''}" onclick="setMetalCard('${p.codigo}', 'Dourado')">Dourado</button>
+                  <button type="button" class="metal-btn ${sel.metal === 'Prata' ? 'active-silver' : ''}" onclick="setMetalCard('${p.codigo}', 'Prata')">Prata</button>
+                </div>
+                <select class="mini-select" onchange="setBanhoCard('${p.codigo}', this.value)">
+                  ${opcoesBanho.map(op => `<option value="${op}" ${sel.banho === op ? 'selected' : ''}>${op}</option>`).join('')}
+                </select>
+              </div>
+            ` : ''}
+
             <div class="price-row">
-              <span class="price mono">R$ ${p.preco.toFixed(2).replace('.', ',')}</span>
+              <span class="price mono">R$ ${precoAtual.toFixed(2).replace('.', ',')}</span>
               <span class="avail ${semEstoque ? 'out' : ''}">
                 ${isAdmin ? `${p.quantidade} em estoque` : (semEstoque ? 'Esgotado' : 'Disponível')}
               </span>
             </div>
+
             ${isAdmin
               ? `<div class="card-actions">
                   <button class="btn btn-surface btn-sm" style="flex: 1;" onclick="abrirEdicao('${p.codigo}')">Editar</button>
@@ -1121,9 +1380,9 @@
                 : qtdCart > 0
                   ? `<div class="card-actions">
                       <div class="qty-stepper">
-                        <button onclick="alterarQtdCard('${p.codigo}', -1)">−</button>
+                        <button onclick="alterarQtdCard('${chave}', -1)">−</button>
                         <span class="mono">${qtdCart}</span>
-                        <button onclick="alterarQtdCard('${p.codigo}', 1)">+</button>
+                        <button onclick="alterarQtdCard('${chave}', 1)">+</button>
                       </div>
                       <button class="btn btn-gold btn-sm" style="flex: 1;" onclick="openModal('modalCarrinho')">No Pedido</button>
                      </div>`
@@ -1139,12 +1398,18 @@
   function inspecionarPeca(codigo) {
     const p = produtos.find(item => item.codigo === codigo);
     if (!p) return;
+    const linhaProd = p.linha || 'Banhada';
+    const sel = getSelecaoCard(p);
+    const precoAtual = getPrecoPeca(p, sel);
+    const rotuloAcab = linhaProd === 'Bruto' ? 'Linha Brutos' : `Banhada — ${sel.metal} (${sel.banho})`;
+
     const imgSrc = p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/9aa4b2?text=Sem+Foto';
     document.getElementById('inspecCodigo').innerText = p.codigo;
     document.getElementById('inspecTipo').innerText = p.tipo;
     document.getElementById('fotoAmpliada').src = imgSrc;
     document.getElementById('inspecDesc').innerText = p.descricao;
-    document.getElementById('inspecPreco').innerText = 'R$ ' + p.preco.toFixed(2).replace('.', ',');
+    document.getElementById('inspecAcab').innerText = rotuloAcab;
+    document.getElementById('inspecPreco').innerText = 'R$ ' + precoAtual.toFixed(2).replace('.', ',');
 
     const btnAdd = document.getElementById('inspecBtnAdd');
     if (isAdmin || p.quantidade <= 0) {
@@ -1159,14 +1424,14 @@
     openModal('modalFoto');
   }
 
-  function alterarQtdCard(codigo, delta) {
-    const prod = produtos.find(p => p.codigo === codigo);
-    const item = carrinho.find(i => i.codigo === codigo);
-    if (!prod || !item) return;
+  function alterarQtdCard(chave, delta) {
+    const item = carrinho.find(i => i.chave === chave);
+    if (!item) return;
+    const prod = produtos.find(p => p.codigo === item.codigo);
     const novaQtd = item.qtd + delta;
     if (novaQtd <= 0) {
-      carrinho = carrinho.filter(i => i.codigo !== codigo);
-    } else if (novaQtd <= prod.quantidade) {
+      carrinho = carrinho.filter(i => i.chave !== chave);
+    } else if (!prod || novaQtd <= prod.quantidade) {
       item.qtd = novaQtd;
     } else {
       return alert('Limite de estoque atingido para esta peça.');
@@ -1202,10 +1467,12 @@
   }
 
   async function salvarNovoProduto() {
+    const linha = document.getElementById('prodLinha').value;
     const tipo = document.getElementById('prodTipo').value;
     const descricao = document.getElementById('prodDesc').value.trim();
     const preco = document.getElementById('prodPreco').value;
     const quantidade = document.getElementById('prodQtd').value;
+    const acabamentos = linha === 'Banhada' ? lerAcabamentosForm('cad') : {};
 
     if (!descricao || !preco) return alert('Preencha a descrição e o preço.');
 
@@ -1215,7 +1482,7 @@
         method: 'POST',
         body: JSON.stringify({
           action: 'addProduto',
-          tipo, descricao, preco, quantidade,
+          linha, tipo, descricao, preco, quantidade, acabamentos,
           fotoBase64: base64Cadastro
         })
       });
@@ -1227,7 +1494,11 @@
         document.getElementById('prodQtd').value = '1';
         document.getElementById('prodFoto').value = '';
         document.getElementById('previewImg').style.display = 'none';
+        ['cad_1ml', 'cad_3ml', 'cad_5ml', 'cad_prata30', 'cad_prata50'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
         base64Cadastro = '';
+        selecionarArea(linha);
         await carregarProdutos();
       } else {
         alert('Erro: ' + data.message);
@@ -1242,12 +1513,24 @@
     const p = produtos.find(item => item.codigo === codigo);
     if (!p) return;
     base64Edicao = '';
+    const linhaProd = p.linha || 'Banhada';
+    const ac = p.acabamentos || {};
+
     document.getElementById('editCodigo').value = p.codigo;
     document.getElementById('editCodigoLabel').innerText = p.codigo;
+    document.getElementById('editLinha').value = linhaProd;
     document.getElementById('editTipo').value = p.tipo;
     document.getElementById('editDesc').value = p.descricao;
     document.getElementById('editPreco').value = p.preco;
     document.getElementById('editQtd').value = p.quantidade;
+
+    document.getElementById('edit_1ml').value = ac.dourado1ml ?? '';
+    document.getElementById('edit_3ml').value = ac.dourado3ml ?? '';
+    document.getElementById('edit_5ml').value = ac.dourado5ml ?? '';
+    document.getElementById('edit_prata30').value = ac.prata30 ?? '';
+    document.getElementById('edit_prata50').value = ac.prata50 ?? '';
+    toggleAdminFinishes('edit');
+
     const prev = document.getElementById('editPreviewImg');
     prev.src = p.fotoUrl || '';
     prev.style.display = p.fotoUrl ? 'block' : 'none';
@@ -1256,10 +1539,12 @@
 
   async function salvarEdicao() {
     const codigo = document.getElementById('editCodigo').value;
+    const linha = document.getElementById('editLinha').value;
     const tipo = document.getElementById('editTipo').value;
     const descricao = document.getElementById('editDesc').value.trim();
     const preco = document.getElementById('editPreco').value;
     const quantidade = document.getElementById('editQtd').value;
+    const acabamentos = linha === 'Banhada' ? lerAcabamentosForm('edit') : {};
 
     showLoader('Atualizando peça...');
     try {
@@ -1267,7 +1552,7 @@
         method: 'POST',
         body: JSON.stringify({
           action: 'editProduto',
-          codigo, tipo, descricao, preco, quantidade,
+          codigo, linha, tipo, descricao, preco, quantidade, acabamentos,
           fotoBase64: base64Edicao
         })
       });
@@ -1330,7 +1615,7 @@
               Data: ${ped.data} | WhatsApp: ${ped.whatsapp || 'Não informado'}
             </div>
             <ul style="font-size: 0.88rem; margin-left: 18px; margin-bottom: 10px; color: var(--ink-primary);">
-              ${ped.itens.map(i => `<li><strong class="mono">${i.codigo}</strong> — ${i.descricao} (${i.qtd}x R$ ${Number(i.preco).toFixed(2)})</li>`).join('')}
+              ${ped.itens.map(i => `<li><strong class="mono">${i.codigo}</strong> — ${i.descricao} <span style="color: var(--gold-bright);">[${i.acabamento || 'Padrão'}]</span> (${i.qtd}x R$ ${Number(i.preco).toFixed(2)})</li>`).join('')}
             </ul>
             <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; flex-wrap: wrap; gap: 8px;">
               <strong class="mono">Total: R$ ${ped.total.toFixed(2).replace('.', ',')}</strong>
@@ -1427,7 +1712,13 @@
     const prod = produtos.find(p => p.codigo === codigo);
     if (!prod || prod.quantidade <= 0) return;
 
-    const existente = carrinho.find(item => item.codigo === codigo);
+    const linhaProd = prod.linha || 'Banhada';
+    const sel = getSelecaoCard(prod);
+    const precoAtual = getPrecoPeca(prod, sel);
+    const rotuloAcab = linhaProd === 'Bruto' ? 'Bruto' : `${sel.metal} — ${sel.banho}`;
+    const chave = chaveCarrinho(prod.codigo, rotuloAcab);
+
+    const existente = carrinho.find(item => item.chave === chave);
     if (existente) {
       if (existente.qtd < prod.quantidade) {
         existente.qtd++;
@@ -1435,14 +1726,21 @@
         return alert('Quantidade máxima disponível atingida.');
       }
     } else {
-      carrinho.push({ codigo: prod.codigo, descricao: prod.descricao, preco: prod.preco, qtd: 1 });
+      carrinho.push({
+        chave: chave,
+        codigo: prod.codigo,
+        descricao: prod.descricao,
+        acabamento: rotuloAcab,
+        preco: precoAtual,
+        qtd: 1
+      });
     }
     atualizarCarrinhoUI();
     renderProdutos();
   }
 
-  function removerCarrinho(codigo) {
-    carrinho = carrinho.filter(item => item.codigo !== codigo);
+  function removerCarrinho(chave) {
+    carrinho = carrinho.filter(item => item.chave !== chave);
     atualizarCarrinhoUI();
     renderProdutos();
   }
@@ -1466,9 +1764,9 @@
       <div class="cart-item">
         <div>
           <strong class="mono" style="color: var(--gold-bright);">${item.codigo}</strong> — ${item.descricao}<br>
-          <small class="mono" style="color: var(--ink-secondary);">${item.qtd}x R$ ${item.preco.toFixed(2).replace('.', ',')}</small>
+          <small style="color: var(--ink-secondary);">${item.acabamento} • <span class="mono">${item.qtd}x R$ ${item.preco.toFixed(2).replace('.', ',')}</span></small>
         </div>
-        <button class="btn btn-danger btn-sm" onclick="removerCarrinho('${item.codigo}')">Remover</button>
+        <button class="btn btn-danger btn-sm" onclick="removerCarrinho('${item.chave}')">Remover</button>
       </div>
     `).join('');
   }
