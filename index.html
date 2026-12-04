@@ -1751,4 +1751,356 @@
         ['prevBruto', 'prevDourado', 'prevPrata'].forEach(id => { document.getElementById(id).style.display = 'none'; });
         document.getElementById('cadTemDourado').checked = true;
         document.getElementById('cadTemPrata').checked = false;
-        toggleVarianteFields('cad', 'Dour
+        toggleVarianteFields('cad', 'Dourado');
+        toggleVarianteFields('cad', 'Prata');
+        b64CadMain = '';
+        b64CadPrata = '';
+        selecionarArea(linha);
+        await carregarProdutos();
+      } else {
+        alert('Erro: ' + data.message);
+      }
+    } catch (e) {
+      alert('Erro ao conectar com o Google Drive.');
+    }
+    hideLoader();
+  }
+
+  function abrirEdicao(codigo) {
+    const p = produtos.find(item => item.codigo === codigo);
+    if (!p) return;
+    b64EditMain = '';
+    b64EditPrata = '';
+    const linhaProd = p.linha || 'Banhada';
+    const cfg = normalizarConfig(p);
+
+    document.getElementById('editCodigo').value = p.codigo;
+    document.getElementById('editCodigoLabel').innerText = p.codigo;
+    document.getElementById('editLinha').value = linhaProd;
+    document.getElementById('editTipo').value = p.tipo;
+    document.getElementById('editDesc').value = p.descricao;
+    document.getElementById('editQtd').value = p.quantidade;
+    atualizarFormEdicao();
+
+    if (linhaProd === 'Bruto') {
+      document.getElementById('editPrecoBruto').value = p.preco;
+      const prevB = document.getElementById('editPrevBruto');
+      prevB.src = p.fotoUrl || '';
+      prevB.style.display = p.fotoUrl ? 'block' : 'none';
+    } else {
+      document.getElementById('editTemDourado').checked = cfg.temDourado;
+      document.getElementById('editBanhoDourado').value = cfg.banhoDourado;
+      document.getElementById('editPrecoDourado').value = cfg.precoDourado;
+      toggleVarianteFields('edit', 'Dourado');
+
+      document.getElementById('editTemPrata').checked = cfg.temPrata;
+      document.getElementById('editBanhoPrata').value = cfg.banhoPrata;
+      document.getElementById('editPrecoPrata').value = cfg.precoPrata;
+      toggleVarianteFields('edit', 'Prata');
+
+      const prevD = document.getElementById('editPrevDourado');
+      prevD.src = p.fotoUrl || '';
+      prevD.style.display = p.fotoUrl ? 'block' : 'none';
+
+      const prevP = document.getElementById('editPrevPrata');
+      prevP.src = p.fotoPrataUrl || '';
+      prevP.style.display = p.fotoPrataUrl ? 'block' : 'none';
+    }
+
+    openModal('modalEditar');
+  }
+
+  async function salvarEdicao() {
+    const codigo = document.getElementById('editCodigo').value;
+    const linha = document.getElementById('editLinha').value;
+    const tipo = document.getElementById('editTipo').value;
+    const descricao = document.getElementById('editDesc').value.trim();
+    const quantidade = document.getElementById('editQtd').value;
+
+    let precoPrincipal = 0;
+    let config = {};
+    let removerFotoPrata = false;
+
+    if (linha === 'Bruto') {
+      precoPrincipal = parseFloat(document.getElementById('editPrecoBruto').value) || 0;
+    } else {
+      const temDourado = document.getElementById('editTemDourado').checked;
+      const temPrata = document.getElementById('editTemPrata').checked;
+      if (!temDourado && !temPrata) return alert('Marque pelo menos Dourado ou Prata.');
+
+      const banhoDourado = document.getElementById('editBanhoDourado').value;
+      const precoDourado = parseFloat(document.getElementById('editPrecoDourado').value) || 0;
+      const banhoPrata = document.getElementById('editBanhoPrata').value;
+      const precoPrata = parseFloat(document.getElementById('editPrecoPrata').value) || Math.max(0, precoDourado - 10);
+
+      precoPrincipal = temDourado ? precoDourado : precoPrata;
+      removerFotoPrata = !temPrata;
+      config = { temDourado, banhoDourado, precoDourado, temPrata, banhoPrata, precoPrata };
+    }
+
+    showLoader('Atualizando peça...');
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'editProduto',
+          codigo, linha, tipo, descricao,
+          preco: precoPrincipal,
+          quantidade,
+          config,
+          fotoBase64: b64EditMain,
+          fotoPrataBase64: b64EditPrata,
+          removerFotoPrata
+        })
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        closeModal('modalEditar');
+        await carregarProdutos();
+      } else {
+        alert('Erro: ' + data.message);
+      }
+    } catch (e) {
+      alert('Erro ao atualizar.');
+    }
+    hideLoader();
+  }
+
+  async function excluirProdutoPorCodigo(codigo, fecharModalEdicao) {
+    if (!codigo) return;
+    if (!confirm('Excluir a peça ' + codigo + ' do catálogo?')) return;
+    showLoader('Excluindo peça...');
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'deleteProduto', codigo })
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        if (fecharModalEdicao) closeModal('modalEditar');
+        await carregarProdutos();
+      } else {
+        alert('Erro: ' + (data.message || 'Falha ao excluir.'));
+      }
+    } catch (e) {
+      alert('Erro ao excluir.');
+    }
+    hideLoader();
+  }
+
+  async function carregarPedidos() {
+    const div = document.getElementById('listaPedidos');
+    div.innerHTML = '<p style="color: var(--ink-secondary);">Buscando pedidos...</p>';
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'getPedidos' })
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        if (data.pedidos.length === 0) {
+          div.innerHTML = '<p style="color: var(--ink-secondary);">Nenhum pedido recebido ainda.</p>';
+          return;
+        }
+        div.innerHTML = data.pedidos.map(ped => `
+          <div class="pedido-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <strong><span class="mono" style="color: var(--gold-dark);">${ped.idPedido}</span> — ${ped.cliente}</strong>
+              <span class="status-badge status-${ped.status}">${ped.status}</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 8px;">
+              Data: ${ped.data} | WhatsApp: ${ped.whatsapp || 'Não informado'}
+            </div>
+            <ul style="font-size: 0.88rem; margin-left: 18px; margin-bottom: 10px; color: var(--ink-primary);">
+              ${ped.itens.map(i => `<li><strong class="mono">${i.codigo}</strong> — ${i.descricao} <span style="color: var(--gold-dark);">[${i.acabamento || 'Padrão'}]</span> (${i.qtd}x R$ ${Number(i.preco).toFixed(2)})</li>`).join('')}
+            </ul>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; flex-wrap: wrap; gap: 8px;">
+              <strong class="mono">Total: R$ ${ped.total.toFixed(2).replace('.', ',')}</strong>
+              <div style="display: flex; gap: 6px;">
+                ${ped.status === 'Pendente' ? `<button class="btn btn-gold btn-sm" onclick="mudarStatusPedido('${ped.idPedido}', 'Aceito')">Aceitar e Baixar Estoque</button>` : ''}
+                ${ped.status === 'Aceito' ? `<button class="btn btn-success btn-sm" onclick="mudarStatusPedido('${ped.idPedido}', 'Separado')">Marcar como Separado</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    } catch (e) {
+      div.innerHTML = '<p style="color: var(--danger);">Erro ao carregar pedidos.</p>';
+    }
+  }
+
+  async function mudarStatusPedido(idPedido, novoStatus) {
+    showLoader('Atualizando pedido...');
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'updatePedido', idPedido, novoStatus })
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        await carregarPedidos();
+        await carregarProdutos();
+      }
+    } catch (e) { alert('Erro ao atualizar pedido.'); }
+    hideLoader();
+  }
+
+  function toggleCliAuth(mode) {
+    cliAuthMode = mode;
+    document.getElementById('tabBtnLoginCli').classList.toggle('active', mode === 'login');
+    document.getElementById('tabBtnRegCli').classList.toggle('active', mode === 'reg');
+    document.getElementById('groupCliWhats').classList.toggle('hidden', mode === 'login');
+    document.getElementById('btnSubmitCli').innerText = mode === 'login' ? 'Entrar' : 'Cadastrar e Entrar';
+  }
+
+  async function authCliente() {
+    const nome = document.getElementById('cliNome').value.trim();
+    const senha = document.getElementById('cliSenha').value.trim();
+    const whatsapp = document.getElementById('cliWhats').value.trim();
+
+    if (!nome || !senha) return alert('Preencha nome e senha.');
+
+    showLoader(cliAuthMode === 'login' ? 'Entrando...' : 'Cadastrando...');
+    try {
+      const action = cliAuthMode === 'login' ? 'loginCliente' : 'registerCliente';
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action, nome, senha, whatsapp })
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        clienteLogado = { nome: data.nome || nome, whatsapp: data.whatsapp || whatsapp };
+        localStorage.setItem('clienteCatalogo', JSON.stringify(clienteLogado));
+        closeModal('modalCliente');
+        atualizarHeaderUsuario();
+      } else {
+        alert(data.message);
+      }
+    } catch (e) {
+      alert('Erro de conexão.');
+    }
+    hideLoader();
+  }
+
+  function atualizarHeaderUsuario() {
+    if (isAdmin) return;
+    if (clienteLogado) {
+      document.getElementById('userGreeting').innerText = 'Olá, ' + clienteLogado.nome;
+      document.getElementById('btnClienteAuth').classList.add('hidden');
+      document.getElementById('btnLogout').classList.remove('hidden');
+    } else {
+      document.getElementById('userGreeting').innerText = '';
+      document.getElementById('btnClienteAuth').classList.remove('hidden');
+      document.getElementById('btnLogout').classList.add('hidden');
+    }
+  }
+
+  function logout() {
+    isAdmin = false;
+    clienteLogado = null;
+    localStorage.removeItem('clienteCatalogo');
+    document.getElementById('adminPanel').classList.add('hidden');
+    document.getElementById('btnDiretoria').classList.remove('hidden');
+    atualizarHeaderUsuario();
+    renderProdutos();
+  }
+
+  function adicionarCarrinho(codigo) {
+    const prod = produtos.find(p => p.codigo === codigo);
+    if (!prod || prod.quantidade <= 0) return;
+
+    const metalAtivo = getMetalAtivoCard(prod);
+    const varAtual = getDadosVariante(prod, metalAtivo);
+    const chave = chaveCarrinho(prod.codigo, varAtual.rotulo);
+
+    const existente = carrinho.find(item => item.chave === chave);
+    if (existente) {
+      if (existente.qtd < prod.quantidade) {
+        existente.qtd++;
+      } else {
+        return alert('Quantidade máxima disponível atingida.');
+      }
+    } else {
+      carrinho.push({
+        chave: chave,
+        codigo: prod.codigo,
+        descricao: prod.descricao,
+        acabamento: varAtual.rotulo,
+        preco: varAtual.preco,
+        qtd: 1
+      });
+    }
+    atualizarCarrinhoUI();
+    renderProdutos();
+  }
+
+  function removerCarrinho(chave) {
+    carrinho = carrinho.filter(item => item.chave !== chave);
+    atualizarCarrinhoUI();
+    renderProdutos();
+  }
+
+  function atualizarCarrinhoUI() {
+    const bar = document.getElementById('cartBar');
+    if (carrinho.length === 0 || isAdmin) {
+      bar.classList.add('hidden');
+      closeModal('modalCarrinho');
+      return;
+    }
+    bar.classList.remove('hidden');
+    const totalItens = carrinho.reduce((acc, i) => acc + i.qtd, 0);
+    const totalValor = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
+
+    document.getElementById('cartCount').innerText = totalItens + (totalItens === 1 ? ' item' : ' itens');
+    document.getElementById('cartTotal').innerText = 'R$ ' + totalValor.toFixed(2).replace('.', ',');
+    document.getElementById('modalCartTotal').innerText = 'R$ ' + totalValor.toFixed(2).replace('.', ',');
+
+    document.getElementById('cartItemsList').innerHTML = carrinho.map(item => `
+      <div class="cart-item">
+        <div>
+          <strong class="mono" style="color: var(--gold-dark);">${item.codigo}</strong> — ${item.descricao}<br>
+          <small style="color: var(--ink-secondary);">${item.acabamento} • <span class="mono">${item.qtd}x R$ ${item.preco.toFixed(2).replace('.', ',')}</span></small>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="removerCarrinho('${item.chave}')">Remover</button>
+      </div>
+    `).join('');
+  }
+
+  async function enviarPedido() {
+    if (!clienteLogado) {
+      closeModal('modalCarrinho');
+      alert('Faça seu cadastro rápido com Nome e Senha para enviar o pedido.');
+      openModal('modalCliente');
+      return;
+    }
+
+    const total = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
+    showLoader('Enviando seu pedido...');
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'addPedido',
+          cliente: clienteLogado.nome,
+          whatsapp: clienteLogado.whatsapp,
+          itens: carrinho,
+          total: total
+        })
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        alert('Pedido ' + data.idPedido + ' enviado com sucesso!');
+        carrinho = [];
+        atualizarCarrinhoUI();
+        renderProdutos();
+      } else {
+        alert('Erro ao enviar pedido.');
+      }
+    } catch (e) {
+      alert('Erro de conexão ao enviar pedido.');
+    }
+    hideLoader();
+  }
+</script>
+</body>
+</html>
