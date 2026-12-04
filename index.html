@@ -51,7 +51,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Header Futurista / Joalheria */
     header {
       position: sticky;
       top: 0;
@@ -113,7 +112,6 @@
       flex-wrap: wrap;
     }
 
-    /* Botões */
     .btn {
       font-family: 'Plus Jakarta Sans', sans-serif;
       padding: 9px 15px;
@@ -189,7 +187,6 @@
       padding: 0 18px;
     }
 
-    /* Faixa de Busca, Filtros e Cliques de Visualização */
     .control-deck {
       background: var(--bg-surface);
       border: 1px solid var(--line);
@@ -295,7 +292,6 @@
       color: var(--ink-muted);
     }
 
-    /* Vitrine de Joias */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
@@ -476,7 +472,6 @@
       font-weight: 700;
     }
 
-    /* Painel Diretoria */
     .admin-panel {
       background: var(--bg-surface);
       border: 1px solid var(--line-strong);
@@ -581,7 +576,6 @@
       display: none;
     }
 
-    /* Barra Flutuante do Pedido */
     .cart-bar {
       position: fixed;
       left: 18px;
@@ -633,7 +627,6 @@
     .status-Aceito { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
     .status-Separado { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
 
-    /* Modais */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -835,7 +828,6 @@
   <button class="btn btn-gold btn-sm" onclick="openModal('modalCarrinho')">Revisar Pedido</button>
 </div>
 
-<!-- MODAL LOGIN DIRETORIA -->
 <div id="modalLoginAdmin" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
@@ -854,7 +846,6 @@
   </div>
 </div>
 
-<!-- MODAL CLIENTE -->
 <div id="modalCliente" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
@@ -881,7 +872,6 @@
   </div>
 </div>
 
-<!-- MODAL EDITAR PRODUTO -->
 <div id="modalEditar" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
@@ -921,12 +911,11 @@
     </div>
     <div style="display: flex; gap: 10px; margin-top: 14px;">
       <button class="btn btn-success" style="flex: 1;" onclick="salvarEdicao()">Salvar Alterações</button>
-      <button class="btn btn-danger" onclick="excluirProduto()">Excluir</button>
+      <button class="btn btn-danger" onclick="excluirProdutoPorCodigo(document.getElementById('editCodigo').value, true)">Excluir</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL CARRINHO -->
 <div id="modalCarrinho" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
@@ -942,7 +931,6 @@
   </div>
 </div>
 
-<!-- MODAL INSPEÇÃO DE FOTO E DETALHES -->
 <div id="modalFoto" class="modal-backdrop" onclick="closeModal('modalFoto')">
   <div class="modal" style="max-width: 560px;" onclick="event.stopPropagation()">
     <div class="modal-header">
@@ -1062,6 +1050,8 @@
       if (data.status === 'ok') {
         produtos = data.produtos;
         renderProdutos();
+      } else {
+        alert('Erro: ' + (data.message || 'Falha ao carregar produtos.'));
       }
     } catch (err) {
       alert('Erro ao carregar catálogo. Verifique a conexão com o Apps Script.');
@@ -1122,7 +1112,10 @@
               </span>
             </div>
             ${isAdmin
-              ? `<button class="btn btn-surface btn-sm" style="width: 100%;" onclick="abrirEdicao('${p.codigo}')">Editar Peça</button>`
+              ? `<div class="card-actions">
+                  <button class="btn btn-surface btn-sm" style="flex: 1;" onclick="abrirEdicao('${p.codigo}')">Editar</button>
+                  <button class="btn btn-danger btn-sm" onclick="excluirProdutoPorCodigo('${p.codigo}', false)">Excluir</button>
+                 </div>`
               : semEstoque
                 ? `<button class="btn btn-ghost btn-sm" style="width: 100%; opacity: 0.45; cursor: not-allowed;" disabled>Indisponível</button>`
                 : qtdCart > 0
@@ -1291,10 +1284,10 @@
     hideLoader();
   }
 
-  async function excluirProduto() {
-    const codigo = document.getElementById('editCodigo').value;
-    if (!confirm('Tem certeza que deseja excluir a peça ' + codigo + '?')) return;
-    showLoader('Excluindo...');
+  async function excluirProdutoPorCodigo(codigo, fecharModalEdicao) {
+    if (!codigo) return;
+    if (!confirm('Excluir a peça ' + codigo + ' do catálogo?')) return;
+    showLoader('Excluindo peça...');
     try {
       const res = await fetch(API_URL, {
         method: 'POST',
@@ -1302,10 +1295,14 @@
       });
       const data = await res.json();
       if (data.status === 'ok') {
-        closeModal('modalEditar');
+        if (fecharModalEdicao) closeModal('modalEditar');
         await carregarProdutos();
+      } else {
+        alert('Erro: ' + (data.message || 'Falha ao excluir.'));
       }
-    } catch (e) { alert('Erro ao excluir.'); }
+    } catch (e) {
+      alert('Erro ao excluir.');
+    }
     hideLoader();
   }
 
