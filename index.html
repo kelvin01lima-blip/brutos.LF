@@ -6,23 +6,23 @@
   <title>LF Joias — Lima Fracaroli Joias</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-ivory: #FAF7F2;
       --bg-linen: #F2ECE3;
       --bg-card: #FFFFFF;
-      --bg-glass: rgba(250, 247, 242, 0.90);
+      --bg-glass: rgba(250, 247, 242, 0.92);
       --ink-primary: #1C1917;
-      --ink-secondary: #57534E;
-      --ink-muted: #8C857B;
+      --ink-secondary: #4E4944;
+      --ink-muted: #857E75;
       --gold: #B58938;
-      --gold-dark: #936B23;
-      --gold-tint: rgba(181, 137, 56, 0.12);
+      --gold-dark: #8F6720;
+      --gold-tint: rgba(181, 137, 56, 0.13);
       --silver: #475569;
       --silver-tint: rgba(71, 85, 105, 0.11);
-      --line: rgba(28, 25, 23, 0.10);
-      --line-gold: rgba(181, 137, 56, 0.42);
+      --line: rgba(28, 25, 23, 0.11);
+      --line-gold: rgba(181, 137, 56, 0.44);
       --success: #15803D;
       --success-bg: rgba(21, 128, 61, 0.10);
       --danger: #B91C1C;
@@ -31,25 +31,30 @@
       --radius-md: 14px;
       --radius-lg: 20px;
       --shadow-soft: 0 8px 24px rgba(28, 25, 23, 0.05);
-      --shadow-card: 0 12px 28px rgba(28, 25, 23, 0.08);
+      --shadow-card: 0 14px 30px rgba(28, 25, 23, 0.09);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
-        radial-gradient(circle at 10% 0%, rgba(181, 137, 56, 0.09), transparent 40%),
-        radial-gradient(circle at 90% 8%, rgba(181, 137, 56, 0.05), transparent 45%),
+        radial-gradient(circle at 12% 0%, rgba(181, 137, 56, 0.11), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(181, 137, 56, 0.06), transparent 45%),
         var(--bg-ivory);
       color: var(--ink-primary);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       min-height: 100vh;
-      padding-bottom: 100px;
+      padding-bottom: 105px;
       -webkit-font-smoothing: antialiased;
     }
 
+    .display-title { font-family: 'Cinzel', Georgia, serif; }
     .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    button, input, select, textarea {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
 
     header {
       position: sticky;
@@ -70,19 +75,19 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 14px;
     }
 
     .brand-logo-wrap {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border-radius: 12px;
       background: var(--bg-card);
       border: 1px solid var(--line-gold);
       display: grid;
       place-items: center;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(181, 137, 56, 0.12);
+      box-shadow: 0 4px 14px rgba(181, 137, 56, 0.14);
       flex-shrink: 0;
     }
 
@@ -94,31 +99,32 @@
     }
 
     .brand-fallback {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Cinzel', Georgia, serif;
       font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--gold-dark);
     }
 
     .brand-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.10em;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ink-primary);
-      line-height: 1.05;
+      line-height: 1.1;
     }
 
     .brand-sub {
       display: block;
+      font-family: 'Cinzel', Georgia, serif;
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--gold-dark);
-      letter-spacing: 0.24em;
+      letter-spacing: 0.34em;
       text-transform: uppercase;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .header-actions {
@@ -129,12 +135,12 @@
     }
 
     .btn {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      padding: 9px 15px;
+      padding: 8px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
-      font-weight: 600;
-      font-size: 0.84rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
       cursor: pointer;
       transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       display: inline-flex;
@@ -187,9 +193,53 @@
       color: var(--danger);
     }
 
-    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 7px; }
+    .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 7px; }
 
     .container { max-width: 1220px; margin: 24px auto; padding: 0 18px; }
+
+    .promo-showcase {
+      background: linear-gradient(135deg, rgba(181, 137, 56, 0.10), rgba(255, 255, 255, 0.96) 45%, rgba(181, 137, 56, 0.06));
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .promo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-gold);
+    }
+
+    .promo-kicker {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .promo-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .promo-subtitle {
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
 
     .area-switcher {
       display: grid;
@@ -223,17 +273,17 @@
 
     .area-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.32rem;
+      font-size: 1.48rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       color: var(--ink-primary);
     }
 
     .area-card.active .area-title { color: var(--gold-dark); }
-    .area-desc { font-size: 0.8rem; color: var(--ink-secondary); margin-top: 2px; }
+    .area-desc { font-size: 0.98rem; color: var(--ink-secondary); margin-top: 2px; }
 
     .area-pill {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 11px;
       border-radius: 999px;
@@ -272,8 +322,7 @@
       color: var(--ink-primary);
       border-radius: var(--radius-sm);
       padding: 10px 14px;
-      font-size: 0.9rem;
-      font-family: inherit;
+      font-size: 1.02rem;
       outline: none;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
@@ -300,10 +349,10 @@
       background: transparent;
       border: none;
       color: var(--ink-secondary);
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -331,9 +380,10 @@
     }
 
     .finish-label {
+      font-family: 'Cinzel', Georgia, serif;
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       color: var(--ink-muted);
       font-weight: 700;
       margin-right: 4px;
@@ -343,10 +393,10 @@
       background: var(--bg-ivory);
       border: 1px solid var(--line);
       color: var(--ink-secondary);
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
       transition: 0.18s ease;
     }
@@ -355,7 +405,7 @@
     .chip.active { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
     .chip.silver-chip.active { background: var(--silver-tint); border-color: rgba(71, 85, 105, 0.45); color: var(--silver); }
 
-    .catalog-meta { margin-left: auto; font-size: 0.78rem; color: var(--ink-muted); }
+    .catalog-meta { margin-left: auto; font-size: 0.82rem; color: var(--ink-muted); }
 
     .grid {
       display: grid;
@@ -385,6 +435,11 @@
       box-shadow: var(--shadow-card);
     }
 
+    .card.promo-card {
+      border-color: var(--line-gold);
+      box-shadow: 0 10px 26px rgba(181, 137, 56, 0.12);
+    }
+
     .media-frame {
       position: relative;
       background: var(--bg-linen);
@@ -407,29 +462,37 @@
       position: absolute;
       left: 10px;
       top: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border: 1px solid var(--line);
-      font-size: 0.7rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 4px 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
     .variant-badge.gold { border-color: var(--line-gold); color: var(--gold-dark); }
     .variant-badge.silver { border-color: rgba(71, 85, 105, 0.35); color: var(--silver); }
+    .variant-badge.promo {
+      background: linear-gradient(135deg, #C79A45, var(--gold-dark));
+      color: #FFFFFF;
+      border-color: transparent;
+    }
 
     .zoom-pill {
       position: absolute;
       right: 10px;
       bottom: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       color: var(--ink-primary);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 5px 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
@@ -461,14 +524,22 @@
     }
 
     .cat-tag {
-      font-size: 0.7rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
-    .desc { font-size: 0.93rem; line-height: 1.4; color: var(--ink-primary); font-weight: 500; cursor: pointer; }
+    .desc {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.14rem;
+      line-height: 1.3;
+      color: var(--ink-primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
     .desc:hover { color: var(--gold-dark); }
 
     .plating-box {
@@ -496,7 +567,7 @@
       border: 1px solid var(--line);
       background: var(--bg-card);
       color: var(--ink-secondary);
-      font-size: 0.75rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -514,7 +585,7 @@
     }
 
     .banho-spec {
-      font-size: 0.75rem;
+      font-size: 0.9rem;
       color: var(--ink-secondary);
       display: flex;
       align-items: center;
@@ -527,10 +598,25 @@
       align-items: baseline;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
-    .price { font-size: 1.18rem; font-weight: 700; color: var(--ink-primary); }
-    .avail { font-size: 0.74rem; font-weight: 600; color: var(--success); }
+    .price-stack {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .price-old {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    .price { font-size: 1.16rem; font-weight: 700; color: var(--ink-primary); }
+    .price.promo-price { color: var(--gold-dark); }
+    .avail { font-size: 0.88rem; font-weight: 700; color: var(--success); }
     .avail.out { color: var(--danger); }
 
     .card-actions { display: flex; gap: 7px; align-items: center; }
@@ -550,7 +636,7 @@
       color: var(--ink-primary);
       width: 28px;
       height: 32px;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -577,20 +663,20 @@
     }
 
     .admin-header h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.35rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.15rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.10em;
     }
 
     .live-pill {
-      font-size: 0.75rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--success);
       background: var(--success-bg);
       border: 1px solid rgba(21, 128, 61, 0.28);
-      padding: 5px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
@@ -609,8 +695,8 @@
       color: var(--ink-secondary);
       padding: 8px 15px;
       border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.84rem;
+      font-weight: 700;
+      font-size: 0.94rem;
       cursor: pointer;
     }
 
@@ -625,11 +711,12 @@
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 
     .form-group label {
-      font-size: 0.75rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--ink-secondary);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.10em;
     }
 
     .form-group input, .form-group select {
@@ -638,8 +725,7 @@
       color: var(--ink-primary);
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-family: inherit;
+      font-size: 1rem;
       outline: none;
     }
 
@@ -661,10 +747,11 @@
     }
 
     .variant-admin-title {
-      font-size: 0.82rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.10em;
     }
 
     .check-pill {
@@ -675,8 +762,8 @@
       border: 1px solid var(--line);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
       color: var(--ink-primary);
     }
@@ -699,7 +786,7 @@
       max-width: 900px;
       margin: 0 auto;
       z-index: 150;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--gold);
@@ -732,9 +819,11 @@
     .status-badge {
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
     .status-Pendente { background: rgba(181, 137, 56, 0.16); color: var(--gold-dark); border: 1px solid var(--line-gold); }
@@ -776,7 +865,7 @@
 
     .modal-header h3 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.25rem;
+      font-size: 1.45rem;
       font-weight: 700;
     }
 
@@ -801,7 +890,8 @@
       justify-content: center;
       align-items: center;
       z-index: 300;
-      font-weight: 600;
+      font-size: 1.15rem;
+      font-weight: 700;
       color: var(--ink-primary);
     }
 
@@ -826,7 +916,7 @@
 <header>
   <div class="brand">
     <div class="brand-logo-wrap" title="Lima Fracaroli Joias">
-      <img id="brandLogoImg" src="logo-lf.jpg" alt="Logo LF Joias" class="brand-logo-img" onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');">
+      <img id="brandLogoImg" src="logo-lf.jpg.jfif" alt="Logo LF Joias" class="brand-logo-img" onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');">
       <span id="brandLogoFallback" class="brand-fallback hidden">LF</span>
     </div>
     <div>
@@ -835,7 +925,7 @@
     </div>
   </div>
   <div class="header-actions">
-    <span id="userGreeting" style="font-size: 0.82rem; color: var(--gold-dark); font-weight: 700;"></span>
+    <span id="userGreeting" style="font-size: 1rem; color: var(--gold-dark); font-weight: 700;"></span>
     <button id="btnClienteAuth" class="btn btn-gold btn-sm" onclick="openModal('modalCliente')">Entrar / Cadastrar</button>
     <button id="btnLogout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Sair</button>
     <button id="btnDiretoria" class="btn btn-ghost btn-sm" onclick="openModal('modalLoginAdmin')">Diretoria</button>
@@ -884,6 +974,30 @@
         <div class="form-group">
           <label>Quantidade em Estoque</label>
           <input type="number" id="prodQtd" value="1" min="0">
+        </div>
+      </div>
+
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--gold-dark);">Destaque em Promoção (Aparece no topo para visitantes)</span>
+          <label class="check-pill">
+            <input type="checkbox" id="cadPromoAtiva" onchange="togglePromoFields('cad')">
+            Ativar na Vitrine de Promoções
+          </label>
+        </div>
+        <div id="cadPromoFields" class="form-grid hidden">
+          <div class="form-group">
+            <label>Selo da Promoção</label>
+            <input type="text" id="cadPromoTag" placeholder="Ex: Condição Especial">
+          </div>
+          <div class="form-group">
+            <label>Preço Promocional Principal (R$)</label>
+            <input type="number" id="cadPromoPreco" step="0.01" placeholder="Ex: 44.90">
+          </div>
+          <div class="form-group">
+            <label>Preço Promocional Prata (Opcional)</label>
+            <input type="number" id="cadPromoPrecoPrata" step="0.01" placeholder="Se tiver Prata">
+          </div>
         </div>
       </div>
 
@@ -967,9 +1081,23 @@
     </div>
 
     <div id="tabPedidos" class="hidden">
-      <div id="listaPedidos"><p style="color: var(--ink-secondary);">Carregando pedidos...</p></div>
+      <div id="listaPedidos"><p style="color: var(--ink-secondary); font-size: 1.05rem;">Carregando pedidos...</p></div>
     </div>
   </div>
+
+  <section id="promoShowcase" class="promo-showcase hidden">
+    <div class="promo-head">
+      <div>
+        <div class="promo-kicker">Seleção Especial</div>
+        <h2 class="promo-heading">Promoções em Destaque</h2>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <span class="promo-subtitle">Condições prioritárias para clientes</span>
+        <span id="promoCountBadge" class="area-pill mono">0</span>
+      </div>
+    </div>
+    <div id="gridPromocoes" class="grid"></div>
+  </section>
 
   <div class="area-switcher">
     <button id="btnAreaBanhada" class="area-card active" onclick="selecionarArea('Banhada')">
@@ -1035,7 +1163,7 @@
   <div>
     <span class="mono" style="color: var(--gold-dark); font-weight: 700;" id="cartCount">0 itens</span>
     <span style="color: var(--ink-secondary); margin: 0 6px;">•</span>
-    <span>Total: <strong class="mono" id="cartTotal">R$ 0,00</strong></span>
+    <span style="font-size: 1.05rem;">Total: <strong class="mono" id="cartTotal">R$ 0,00</strong></span>
   </div>
   <button class="btn btn-gold btn-sm" onclick="openModal('modalCarrinho')">Revisar Pedido</button>
 </div>
@@ -1120,6 +1248,30 @@
     <div class="form-group">
       <label>Quantidade em Estoque</label>
       <input type="number" id="editQtd" min="0">
+    </div>
+
+    <div class="variant-admin-card">
+      <div class="variant-admin-header">
+        <span class="variant-admin-title" style="color: var(--gold-dark);">Destaque em Promoção</span>
+        <label class="check-pill">
+          <input type="checkbox" id="editPromoAtiva" onchange="togglePromoFields('edit')">
+          Ativar na Vitrine de Promoções
+        </label>
+      </div>
+      <div id="editPromoFields" class="form-grid hidden">
+        <div class="form-group">
+          <label>Selo da Promoção</label>
+          <input type="text" id="editPromoTag" placeholder="Ex: Condição Especial">
+        </div>
+        <div class="form-group">
+          <label>Preço Promocional Principal (R$)</label>
+          <input type="number" id="editPromoPreco" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Preço Promocional Prata (Opcional)</label>
+          <input type="number" id="editPromoPrecoPrata" step="0.01">
+        </div>
+      </div>
     </div>
 
     <div id="editBlocoBruto" class="variant-admin-card hidden">
@@ -1211,7 +1363,7 @@
       <button class="close-btn" onclick="closeModal('modalCarrinho')">&times;</button>
     </div>
     <div id="cartItemsList"></div>
-    <div style="margin-top: 16px; font-size: 1.12rem; display: flex; justify-content: space-between; align-items: center;">
+    <div style="margin-top: 16px; font-size: 1.2rem; display: flex; justify-content: space-between; align-items: center;">
       <span style="color: var(--ink-secondary);">Total estimado</span>
       <strong class="mono" style="color: var(--gold-dark);" id="modalCartTotal">R$ 0,00</strong>
     </div>
@@ -1234,9 +1386,12 @@
     <img id="fotoAmpliada" style="width: 100%; max-height: 55vh; object-fit: contain; border-radius: 12px; background: var(--bg-linen); margin-bottom: 14px;">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
       <div>
-        <p id="inspecDesc" style="font-size: 0.96rem; font-weight: 600;"></p>
-        <p id="inspecAcab" style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 3px;"></p>
-        <p class="mono" id="inspecPreco" style="font-size: 1.2rem; font-weight: 700; color: var(--gold-dark); margin-top: 4px;"></p>
+        <p id="inspecDesc" style="font-size: 1.18rem; font-weight: 700;"></p>
+        <p id="inspecAcab" style="font-size: 0.96rem; color: var(--ink-secondary); margin-top: 2px;"></p>
+        <div class="price-stack" style="margin-top: 4px;">
+          <span class="mono price-old hidden" id="inspecPrecoAntigo"></span>
+          <strong class="mono" id="inspecPreco" style="font-size: 1.2rem; font-weight: 700; color: var(--gold-dark);"></strong>
+        </div>
       </div>
       <button id="inspecBtnAdd" class="btn btn-gold btn-sm">+ Adicionar ao Pedido</button>
     </div>
@@ -1245,7 +1400,7 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
-  const LOGO_URL = 'logo-lf.jpg';
+  const LOGO_URL = 'logo-lf.jpg.jfif';
 
   let produtos = [];
   let carrinho = [];
@@ -1278,19 +1433,32 @@
   function openModal(id) { document.getElementById(id).style.display = 'flex'; }
   function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
+  function togglePromoFields(prefix) {
+    const checked = document.getElementById(prefix + 'PromoAtiva').checked;
+    document.getElementById(prefix + 'PromoFields').classList.toggle('hidden', !checked);
+  }
+
   function normalizarConfig(p) {
     const c = p.config || {};
     const temDourado = c.temDourado !== undefined ? Boolean(c.temDourado) : true;
     const temPrata = Boolean(c.temPrata);
     const precoDourado = Number(c.precoDourado ?? p.preco ?? 0);
     const precoPrata = Number(c.precoPrata ?? Math.max(0, precoDourado - 10));
+    const promoAtiva = Boolean(c.promoAtiva);
+    const promoTag = (c.promoTag || 'Promoção').trim();
+    const promoPreco = c.promoPreco !== undefined && c.promoPreco !== '' ? Number(c.promoPreco) : null;
+    const promoPrecoPrata = c.promoPrecoPrata !== undefined && c.promoPrecoPrata !== '' ? Number(c.promoPrecoPrata) : null;
     return {
       temDourado,
       banhoDourado: c.banhoDourado || '1ml + cataforético',
       precoDourado,
       temPrata,
       banhoPrata: c.banhoPrata || 'Prata 30',
-      precoPrata
+      precoPrata,
+      promoAtiva,
+      promoTag,
+      promoPreco,
+      promoPrecoPrata
     };
   }
 
@@ -1316,26 +1484,52 @@
 
   function getDadosVariante(p, metal) {
     const linhaProd = p.linha || 'Banhada';
+    const cfg = normalizarConfig(p);
+
     if (linhaProd === 'Bruto') {
+      const precoBase = Number(p.preco || 0);
+      const emPromo = cfg.promoAtiva && cfg.promoPreco !== null && !isNaN(cfg.promoPreco) && cfg.promoPreco > 0;
       return {
         foto: p.fotoUrl || 'https://via.placeholder.com/400x400/F2ECE3/57534E?text=Sem+Foto',
-        preco: Number(p.preco || 0),
+        preco: emPromo ? cfg.promoPreco : precoBase,
+        precoAntigo: emPromo ? precoBase : null,
+        emPromo,
+        promoTag: cfg.promoTag,
         rotulo: 'Bruto',
         banho: 'Peça Bruta'
       };
     }
-    const cfg = normalizarConfig(p);
+
     if (metal === 'Prata' && cfg.temPrata) {
+      const precoBase = cfg.precoPrata;
+      let precoPromo = null;
+      if (cfg.promoAtiva) {
+        if (cfg.promoPrecoPrata !== null && !isNaN(cfg.promoPrecoPrata) && cfg.promoPrecoPrata > 0) {
+          precoPromo = cfg.promoPrecoPrata;
+        } else if (cfg.promoPreco !== null && !isNaN(cfg.promoPreco) && cfg.promoPreco > 0) {
+          precoPromo = Math.max(0, cfg.promoPreco - 10);
+        }
+      }
+      const emPromo = Boolean(precoPromo);
       return {
         foto: p.fotoPrataUrl || p.fotoUrl || 'https://via.placeholder.com/400x400/F2ECE3/475569?text=Prata',
-        preco: cfg.precoPrata,
+        preco: emPromo ? precoPromo : precoBase,
+        precoAntigo: emPromo ? precoBase : null,
+        emPromo,
+        promoTag: cfg.promoTag,
         rotulo: `Prata — ${cfg.banhoPrata}`,
         banho: cfg.banhoPrata
       };
     }
+
+    const precoBase = cfg.precoDourado;
+    const emPromo = cfg.promoAtiva && cfg.promoPreco !== null && !isNaN(cfg.promoPreco) && cfg.promoPreco > 0;
     return {
-      foto: p.fotoUrl || 'https://via.placeholder.com/400x400/F2ECE3/936B23?text=Dourado',
-      preco: cfg.precoDourado,
+      foto: p.fotoUrl || 'https://via.placeholder.com/400x400/F2ECE3/8F6720?text=Dourado',
+      preco: emPromo ? precoPromo : precoBase,
+      precoAntigo: emPromo ? precoBase : null,
+      emPromo,
+      promoTag: cfg.promoTag,
       rotulo: `Dourado — ${cfg.banhoDourado}`,
       banho: cfg.banhoDourado
     };
@@ -1490,7 +1684,114 @@
     return found ? found.qtd : 0;
   }
 
+  function criarCardElemento(p, forcarPromoVisual = false) {
+    const semEstoque = p.quantidade <= 0;
+    const linhaProd = p.linha || 'Banhada';
+    const cfg = normalizarConfig(p);
+    const metalAtivo = getMetalAtivoCard(p);
+    const varAtual = getDadosVariante(p, metalAtivo);
+    const chave = chaveCarrinho(p.codigo, varAtual.rotulo);
+    const qtdCart = getQtdNoCarrinho(chave);
+    const temAmbos = cfg.temDourado && cfg.temPrata;
+    const mostrarSeloPromo = cfg.promoAtiva || forcarPromoVisual;
+
+    const card = document.createElement('div');
+    card.className = 'card' + (mostrarSeloPromo ? ' promo-card' : '');
+    card.innerHTML = `
+      <div class="media-frame" onclick="inspecionarPeca('${p.codigo}')">
+        <img src="${varAtual.foto}" alt="${p.codigo}">
+        ${mostrarSeloPromo
+          ? `<span class="variant-badge promo">${cfg.promoTag}</span>`
+          : (linhaProd === 'Banhada'
+            ? `<span class="variant-badge ${metalAtivo === 'Prata' ? 'silver' : 'gold'}">${metalAtivo}</span>`
+            : `<span class="variant-badge gold">Bruto</span>`)
+        }
+        <span class="zoom-pill">Ver foto</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="meta-top">
+            <span class="code-tag mono">${p.codigo}</span>
+            <span class="cat-tag">${p.tipo}</span>
+          </div>
+          <div class="desc" onclick="inspecionarPeca('${p.codigo}')">${p.descricao}</div>
+        </div>
+
+        <div>
+          ${linhaProd === 'Banhada' ? `
+            <div class="plating-box">
+              <div class="metal-switch ${temAmbos ? '' : 'single'}">
+                ${cfg.temDourado ? `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Dourado')">Dourado</button>` : ''}
+                ${cfg.temPrata ? `<button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Prata')">Prata</button>` : ''}
+              </div>
+              <div class="banho-spec">
+                <span>Banho:</span>
+                <strong style="color: var(--ink-primary);">${varAtual.banho}</strong>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="price-row">
+            <div class="price-stack">
+              ${varAtual.precoAntigo !== null ? `<span class="price-old mono">R$ ${varAtual.precoAntigo.toFixed(2).replace('.', ',')}</span>` : ''}
+              <span class="price mono ${varAtual.emPromo ? 'promo-price' : ''}">R$ ${varAtual.preco.toFixed(2).replace('.', ',')}</span>
+            </div>
+            <span class="avail ${semEstoque ? 'out' : ''}">
+              ${isAdmin ? `${p.quantidade} em estoque` : (semEstoque ? 'Esgotado' : 'Disponível')}
+            </span>
+          </div>
+
+          ${isAdmin
+            ? `<div class="card-actions">
+                <button class="btn btn-surface btn-sm" style="flex: 1;" onclick="abrirEdicao('${p.codigo}')">Editar</button>
+                <button class="btn btn-danger btn-sm" onclick="excluirProdutoPorCodigo('${p.codigo}', false)">Excluir</button>
+               </div>`
+            : semEstoque
+              ? `<button class="btn btn-ghost btn-sm" style="width: 100%; opacity: 0.45; cursor: not-allowed;" disabled>Indisponível</button>`
+              : qtdCart > 0
+                ? `<div class="card-actions">
+                    <div class="qty-stepper">
+                      <button onclick="alterarQtdCard('${chave}', -1)">−</button>
+                      <span class="mono">${qtdCart}</span>
+                      <button onclick="alterarQtdCard('${chave}', 1)">+</button>
+                    </div>
+                    <button class="btn btn-gold btn-sm" style="flex: 1;" onclick="openModal('modalCarrinho')">No Pedido</button>
+                   </div>`
+                : `<button class="btn btn-gold btn-sm" style="width: 100%;" onclick="adicionarCarrinho('${p.codigo}')">+ Adicionar ao Pedido</button>`
+          }
+        </div>
+      </div>
+    `;
+    return card;
+  }
+
+  function renderPromocoes() {
+    const showcase = document.getElementById('promoShowcase');
+    const gridPromo = document.getElementById('gridPromocoes');
+    const countBadge = document.getElementById('promoCountBadge');
+
+    if (isAdmin) {
+      showcase.classList.add('hidden');
+      gridPromo.innerHTML = '';
+      return;
+    }
+
+    const promocionais = produtos.filter(p => normalizarConfig(p).promoAtiva);
+    if (promocionais.length === 0) {
+      showcase.classList.add('hidden');
+      gridPromo.innerHTML = '';
+      return;
+    }
+
+    showcase.classList.remove('hidden');
+    countBadge.innerText = promocionais.length;
+    gridPromo.innerHTML = '';
+    promocionais.forEach(p => gridPromo.appendChild(criarCardElemento(p, true)));
+  }
+
   function renderProdutos() {
+    renderPromocoes();
+
     const grid = document.getElementById('gridProdutos');
     const busca = document.getElementById('buscaInput').value.toLowerCase().trim();
     const tipo = document.getElementById('filtroTipo').value;
@@ -1501,103 +1802,37 @@
     document.getElementById('countBanhadas').innerText = totalBanhadas;
     document.getElementById('countBrutos').innerText = totalBrutos;
 
-    const filtrados = produtos.filter(p => {
-      const linhaProd = p.linha || 'Banhada';
-      if (linhaProd !== areaAtiva) return false;
-      const matchBusca = p.codigo.toLowerCase().includes(busca) || p.descricao.toLowerCase().includes(busca);
-      const matchTipo = tipo === '' || p.tipo === tipo;
-      if (!matchBusca || !matchTipo) return false;
+    const filtrados = produtos
+      .filter(p => {
+        const linhaProd = p.linha || 'Banhada';
+        if (linhaProd !== areaAtiva) return false;
+        const matchBusca = p.codigo.toLowerCase().includes(busca) || p.descricao.toLowerCase().includes(busca);
+        const matchTipo = tipo === '' || p.tipo === tipo;
+        if (!matchBusca || !matchTipo) return false;
 
-      if (areaAtiva === 'Banhada' && filtroMetalAtivo) {
-        const cfg = normalizarConfig(p);
-        if (filtroMetalAtivo === 'Dourado' && !cfg.temDourado) return false;
-        if (filtroMetalAtivo === 'Prata' && !cfg.temPrata) return false;
-      }
-      return true;
-    });
+        if (areaAtiva === 'Banhada' && filtroMetalAtivo) {
+          const cfg = normalizarConfig(p);
+          if (filtroMetalAtivo === 'Dourado' && !cfg.temDourado) return false;
+          if (filtroMetalAtivo === 'Prata' && !cfg.temPrata) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => {
+        if (isAdmin) return 0;
+        const aPromo = normalizarConfig(a).promoAtiva ? 1 : 0;
+        const bPromo = normalizarConfig(b).promoAtiva ? 1 : 0;
+        return bPromo - aPromo;
+      });
 
     document.getElementById('catalogCounter').innerText =
       filtrados.length === 1 ? '1 peça' : `${filtrados.length} peças`;
 
     if (filtrados.length === 0) {
-      grid.innerHTML = `<p style="color: var(--ink-secondary); grid-column: 1 / -1; text-align: center; padding: 36px;">Nenhuma peça em ${areaAtiva === 'Bruto' ? 'Brutos' : 'Banhadas'} com esse filtro.</p>`;
+      grid.innerHTML = `<p style="color: var(--ink-secondary); grid-column: 1 / -1; text-align: center; padding: 36px; font-size: 1.15rem;">Nenhuma peça em ${areaAtiva === 'Bruto' ? 'Brutos' : 'Banhadas'} com esse filtro.</p>`;
       return;
     }
 
-    filtrados.forEach(p => {
-      const semEstoque = p.quantidade <= 0;
-      const linhaProd = p.linha || 'Banhada';
-      const cfg = normalizarConfig(p);
-      const metalAtivo = getMetalAtivoCard(p);
-      const varAtual = getDadosVariante(p, metalAtivo);
-      const chave = chaveCarrinho(p.codigo, varAtual.rotulo);
-      const qtdCart = getQtdNoCarrinho(chave);
-      const temAmbos = cfg.temDourado && cfg.temPrata;
-
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <div class="media-frame" onclick="inspecionarPeca('${p.codigo}')">
-          <img src="${varAtual.foto}" alt="${p.codigo}">
-          ${linhaProd === 'Banhada'
-            ? `<span class="variant-badge ${metalAtivo === 'Prata' ? 'silver' : 'gold'}">${metalAtivo}</span>`
-            : `<span class="variant-badge gold">Bruto</span>`
-          }
-          <span class="zoom-pill">Ver foto</span>
-        </div>
-        <div class="card-body">
-          <div>
-            <div class="meta-top">
-              <span class="code-tag mono">${p.codigo}</span>
-              <span class="cat-tag">${p.tipo}</span>
-            </div>
-            <div class="desc" onclick="inspecionarPeca('${p.codigo}')">${p.descricao}</div>
-          </div>
-
-          <div>
-            ${linhaProd === 'Banhada' ? `
-              <div class="plating-box">
-                <div class="metal-switch ${temAmbos ? '' : 'single'}">
-                  ${cfg.temDourado ? `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Dourado')">Dourado</button>` : ''}
-                  ${cfg.temPrata ? `<button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Prata')">Prata</button>` : ''}
-                </div>
-                <div class="banho-spec">
-                  <span>Banho:</span>
-                  <strong style="color: var(--ink-primary);">${varAtual.banho}</strong>
-                </div>
-              </div>
-            ` : ''}
-
-            <div class="price-row">
-              <span class="price mono">R$ ${varAtual.preco.toFixed(2).replace('.', ',')}</span>
-              <span class="avail ${semEstoque ? 'out' : ''}">
-                ${isAdmin ? `${p.quantidade} em estoque` : (semEstoque ? 'Esgotado' : 'Disponível')}
-              </span>
-            </div>
-
-            ${isAdmin
-              ? `<div class="card-actions">
-                  <button class="btn btn-surface btn-sm" style="flex: 1;" onclick="abrirEdicao('${p.codigo}')">Editar</button>
-                  <button class="btn btn-danger btn-sm" onclick="excluirProdutoPorCodigo('${p.codigo}', false)">Excluir</button>
-                 </div>`
-              : semEstoque
-                ? `<button class="btn btn-ghost btn-sm" style="width: 100%; opacity: 0.45; cursor: not-allowed;" disabled>Indisponível</button>`
-                : qtdCart > 0
-                  ? `<div class="card-actions">
-                      <div class="qty-stepper">
-                        <button onclick="alterarQtdCard('${chave}', -1)">−</button>
-                        <span class="mono">${qtdCart}</span>
-                        <button onclick="alterarQtdCard('${chave}', 1)">+</button>
-                      </div>
-                      <button class="btn btn-gold btn-sm" style="flex: 1;" onclick="openModal('modalCarrinho')">No Pedido</button>
-                     </div>`
-                  : `<button class="btn btn-gold btn-sm" style="width: 100%;" onclick="adicionarCarrinho('${p.codigo}')">+ Adicionar ao Pedido</button>`
-            }
-          </div>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
+    filtrados.forEach(p => grid.appendChild(criarCardElemento(p, false)));
   }
 
   function inspecionarPeca(codigo) {
@@ -1613,6 +1848,14 @@
     document.getElementById('fotoAmpliada').src = varAtual.foto;
     document.getElementById('inspecDesc').innerText = p.descricao;
     document.getElementById('inspecAcab').innerText = linhaProd === 'Bruto' ? 'Peça Bruta' : varAtual.rotulo;
+
+    const precoAntigoEl = document.getElementById('inspecPrecoAntigo');
+    if (varAtual.precoAntigo !== null) {
+      precoAntigoEl.innerText = 'R$ ' + varAtual.precoAntigo.toFixed(2).replace('.', ',');
+      precoAntigoEl.classList.remove('hidden');
+    } else {
+      precoAntigoEl.classList.add('hidden');
+    }
     document.getElementById('inspecPreco').innerText = 'R$ ' + varAtual.preco.toFixed(2).replace('.', ',');
 
     const metalBar = document.getElementById('inspecMetalBar');
@@ -1688,7 +1931,15 @@
     const descricao = document.getElementById('prodDesc').value.trim();
     const quantidade = document.getElementById('prodQtd').value;
 
+    const promoAtiva = document.getElementById('cadPromoAtiva').checked;
+    const promoTag = document.getElementById('cadPromoTag').value.trim() || 'Promoção';
+    const promoPrecoVal = parseFloat(document.getElementById('cadPromoPreco').value);
+    const promoPrecoPrataVal = parseFloat(document.getElementById('cadPromoPrecoPrata').value);
+
     if (!descricao) return alert('Preencha a descrição da peça.');
+    if (promoAtiva && (isNaN(promoPrecoVal) || promoPrecoVal <= 0)) {
+      return alert('Informe o preço promocional principal.');
+    }
 
     let precoPrincipal = 0;
     let config = {};
@@ -1697,6 +1948,12 @@
     if (linha === 'Bruto') {
       precoPrincipal = parseFloat(document.getElementById('prodPrecoBruto').value);
       if (isNaN(precoPrincipal)) return alert('Preencha o preço da peça bruta.');
+      config = {
+        promoAtiva,
+        promoTag,
+        promoPreco: promoAtiva ? promoPrecoVal : null,
+        promoPrecoPrata: null
+      };
     } else {
       const temDourado = document.getElementById('cadTemDourado').checked;
       const temPrata = document.getElementById('cadTemPrata').checked;
@@ -1721,7 +1978,11 @@
         precoDourado: isNaN(precoDourado) ? precoPrata : precoDourado,
         temPrata,
         banhoPrata,
-        precoPrata: isNaN(precoPrata) ? Math.max(0, precoDourado - 10) : precoPrata
+        precoPrata: isNaN(precoPrata) ? Math.max(0, precoDourado - 10) : precoPrata,
+        promoAtiva,
+        promoTag,
+        promoPreco: promoAtiva ? promoPrecoVal : null,
+        promoPrecoPrata: promoAtiva && !isNaN(promoPrecoPrataVal) ? promoPrecoPrataVal : null
       };
     }
 
@@ -1747,6 +2008,11 @@
         document.getElementById('prodPrecoDourado').value = '';
         document.getElementById('prodPrecoPrata').value = '';
         document.getElementById('prodQtd').value = '1';
+        document.getElementById('cadPromoAtiva').checked = false;
+        document.getElementById('cadPromoTag').value = '';
+        document.getElementById('cadPromoPreco').value = '';
+        document.getElementById('cadPromoPrecoPrata').value = '';
+        togglePromoFields('cad');
         ['prodFotoBruto', 'prodFotoDourado', 'prodFotoPrata'].forEach(id => { document.getElementById(id).value = ''; });
         ['prevBruto', 'prevDourado', 'prevPrata'].forEach(id => { document.getElementById(id).style.display = 'none'; });
         document.getElementById('cadTemDourado').checked = true;
@@ -1780,6 +2046,13 @@
     document.getElementById('editTipo').value = p.tipo;
     document.getElementById('editDesc').value = p.descricao;
     document.getElementById('editQtd').value = p.quantidade;
+
+    document.getElementById('editPromoAtiva').checked = cfg.promoAtiva;
+    document.getElementById('editPromoTag').value = cfg.promoAtiva ? cfg.promoTag : '';
+    document.getElementById('editPromoPreco').value = cfg.promoPreco !== null ? cfg.promoPreco : '';
+    document.getElementById('editPromoPrecoPrata').value = cfg.promoPrecoPrata !== null ? cfg.promoPrecoPrata : '';
+    togglePromoFields('edit');
+
     atualizarFormEdicao();
 
     if (linhaProd === 'Bruto') {
@@ -1817,12 +2090,27 @@
     const descricao = document.getElementById('editDesc').value.trim();
     const quantidade = document.getElementById('editQtd').value;
 
+    const promoAtiva = document.getElementById('editPromoAtiva').checked;
+    const promoTag = document.getElementById('editPromoTag').value.trim() || 'Promoção';
+    const promoPrecoVal = parseFloat(document.getElementById('editPromoPreco').value);
+    const promoPrecoPrataVal = parseFloat(document.getElementById('editPromoPrecoPrata').value);
+
+    if (promoAtiva && (isNaN(promoPrecoVal) || promoPrecoVal <= 0)) {
+      return alert('Informe o preço promocional principal.');
+    }
+
     let precoPrincipal = 0;
     let config = {};
     let removerFotoPrata = false;
 
     if (linha === 'Bruto') {
       precoPrincipal = parseFloat(document.getElementById('editPrecoBruto').value) || 0;
+      config = {
+        promoAtiva,
+        promoTag,
+        promoPreco: promoAtiva ? promoPrecoVal : null,
+        promoPrecoPrata: null
+      };
     } else {
       const temDourado = document.getElementById('editTemDourado').checked;
       const temPrata = document.getElementById('editTemPrata').checked;
@@ -1835,7 +2123,13 @@
 
       precoPrincipal = temDourado ? precoDourado : precoPrata;
       removerFotoPrata = !temPrata;
-      config = { temDourado, banhoDourado, precoDourado, temPrata, banhoPrata, precoPrata };
+      config = {
+        temDourado, banhoDourado, precoDourado, temPrata, banhoPrata, precoPrata,
+        promoAtiva,
+        promoTag,
+        promoPreco: promoAtiva ? promoPrecoVal : null,
+        promoPrecoPrata: promoAtiva && !isNaN(promoPrecoPrataVal) ? promoPrecoPrataVal : null
+      };
     }
 
     showLoader('Atualizando peça...');
@@ -1890,7 +2184,7 @@
 
   async function carregarPedidos() {
     const div = document.getElementById('listaPedidos');
-    div.innerHTML = '<p style="color: var(--ink-secondary);">Buscando pedidos...</p>';
+    div.innerHTML = '<p style="color: var(--ink-secondary); font-size: 1.05rem;">Buscando pedidos...</p>';
     try {
       const res = await fetch(API_URL, {
         method: 'POST',
@@ -1899,23 +2193,23 @@
       const data = await res.json();
       if (data.status === 'ok') {
         if (data.pedidos.length === 0) {
-          div.innerHTML = '<p style="color: var(--ink-secondary);">Nenhum pedido recebido ainda.</p>';
+          div.innerHTML = '<p style="color: var(--ink-secondary); font-size: 1.05rem;">Nenhum pedido recebido ainda.</p>';
           return;
         }
         div.innerHTML = data.pedidos.map(ped => `
           <div class="pedido-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <strong><span class="mono" style="color: var(--gold-dark);">${ped.idPedido}</span> — ${ped.cliente}</strong>
+              <strong style="font-size: 1.12rem;"><span class="mono" style="color: var(--gold-dark);">${ped.idPedido}</span> — ${ped.cliente}</strong>
               <span class="status-badge status-${ped.status}">${ped.status}</span>
             </div>
-            <div style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 8px;">
+            <div style="font-size: 0.95rem; color: var(--ink-secondary); margin-bottom: 8px;">
               Data: ${ped.data} | WhatsApp: ${ped.whatsapp || 'Não informado'}
             </div>
-            <ul style="font-size: 0.88rem; margin-left: 18px; margin-bottom: 10px; color: var(--ink-primary);">
+            <ul style="font-size: 1.04rem; margin-left: 18px; margin-bottom: 10px; color: var(--ink-primary);">
               ${ped.itens.map(i => `<li><strong class="mono">${i.codigo}</strong> — ${i.descricao} <span style="color: var(--gold-dark);">[${i.acabamento || 'Padrão'}]</span> (${i.qtd}x R$ ${Number(i.preco).toFixed(2)})</li>`).join('')}
             </ul>
             <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; flex-wrap: wrap; gap: 8px;">
-              <strong class="mono">Total: R$ ${ped.total.toFixed(2).replace('.', ',')}</strong>
+              <strong class="mono" style="font-size: 1.05rem;">Total: R$ ${ped.total.toFixed(2).replace('.', ',')}</strong>
               <div style="display: flex; gap: 6px;">
                 ${ped.status === 'Pendente' ? `<button class="btn btn-gold btn-sm" onclick="mudarStatusPedido('${ped.idPedido}', 'Aceito')">Aceitar e Baixar Estoque</button>` : ''}
                 ${ped.status === 'Aceito' ? `<button class="btn btn-success btn-sm" onclick="mudarStatusPedido('${ped.idPedido}', 'Separado')">Marcar como Separado</button>` : ''}
@@ -1925,7 +2219,7 @@
         `).join('');
       }
     } catch (e) {
-      div.innerHTML = '<p style="color: var(--danger);">Erro ao carregar pedidos.</p>';
+      div.innerHTML = '<p style="color: var(--danger); font-size: 1.05rem;">Erro ao carregar pedidos.</p>';
     }
   }
 
@@ -2058,8 +2352,8 @@
     document.getElementById('cartItemsList').innerHTML = carrinho.map(item => `
       <div class="cart-item">
         <div>
-          <strong class="mono" style="color: var(--gold-dark);">${item.codigo}</strong> — ${item.descricao}<br>
-          <small style="color: var(--ink-secondary);">${item.acabamento} • <span class="mono">${item.qtd}x R$ ${item.preco.toFixed(2).replace('.', ',')}</span></small>
+          <strong class="mono" style="color: var(--gold-dark);">${item.codigo}</strong> — <span style="font-size: 1.08rem; font-weight: 600;">${item.descricao}</span><br>
+          <span style="color: var(--ink-secondary); font-size: 0.96rem;">${item.acabamento} • <span class="mono">${item.qtd}x R$ ${item.preco.toFixed(2).replace('.', ',')}</span></span>
         </div>
         <button class="btn btn-danger btn-sm" onclick="removerCarrinho('${item.chave}')">Remover</button>
       </div>
