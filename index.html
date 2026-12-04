@@ -3,47 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo Brutos.LF</title>
+  <title>LF Joias — Lima Fracaroli Joias</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-void: #0b0d10;
-      --bg-surface: #12161c;
-      --bg-elevated: #191e26;
-      --bg-glass: rgba(18, 22, 28, 0.88);
-      --ink-primary: #f4f6f8;
-      --ink-secondary: #9aa4b2;
-      --ink-muted: #697382;
-      --gold: #e59a24;
-      --gold-bright: #f5b041;
-      --gold-dim: rgba(229, 154, 36, 0.14);
-      --silver: #cbd5e1;
-      --silver-dim: rgba(203, 213, 225, 0.14);
-      --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(229, 154, 36, 0.42);
-      --success: #22c55e;
-      --danger: #ef4444;
+      --bg-ivory: #FAF7F2;
+      --bg-linen: #F2ECE3;
+      --bg-card: #FFFFFF;
+      --bg-glass: rgba(250, 247, 242, 0.90);
+      --ink-primary: #1C1917;
+      --ink-secondary: #57534E;
+      --ink-muted: #8C857B;
+      --gold: #B58938;
+      --gold-dark: #936B23;
+      --gold-tint: rgba(181, 137, 56, 0.12);
+      --silver: #475569;
+      --silver-tint: rgba(71, 85, 105, 0.11);
+      --line: rgba(28, 25, 23, 0.10);
+      --line-gold: rgba(181, 137, 56, 0.42);
+      --success: #15803D;
+      --success-bg: rgba(21, 128, 61, 0.10);
+      --danger: #B91C1C;
+      --danger-bg: rgba(185, 28, 28, 0.10);
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
+      --shadow-soft: 0 8px 24px rgba(28, 25, 23, 0.05);
+      --shadow-card: 0 12px 28px rgba(28, 25, 23, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
-        radial-gradient(circle at 12% 0%, rgba(229, 154, 36, 0.11), transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.04), transparent 42%),
-        var(--bg-void);
+        radial-gradient(circle at 10% 0%, rgba(181, 137, 56, 0.09), transparent 40%),
+        radial-gradient(circle at 90% 8%, rgba(181, 137, 56, 0.05), transparent 45%),
+        var(--bg-ivory);
       color: var(--ink-primary);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
-      padding-bottom: 96px;
+      padding-bottom: 100px;
       -webkit-font-smoothing: antialiased;
     }
 
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
     header {
@@ -54,47 +59,74 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
-      padding: 14px 22px;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--line-strong);
-      background: linear-gradient(135deg, rgba(229, 154, 36, 0.22), rgba(255, 255, 255, 0.03));
-      display: grid;
-      place-items: center;
-      color: var(--gold-bright);
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
     }
 
-    header h1 {
-      font-family: 'Space Grotesk', sans-serif;
+    .brand-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-gold);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(181, 137, 56, 0.12);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-fallback {
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
+      color: var(--ink-primary);
+      line-height: 1.05;
     }
 
     .brand-sub {
       display: block;
-      font-size: 0.7rem;
-      color: var(--ink-secondary);
-      letter-spacing: 0.08em;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 0.24em;
       text-transform: uppercase;
+      margin-top: 3px;
     }
 
-    .header-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+    .header-actions {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
 
     .btn {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -114,108 +146,116 @@
     .btn:active { transform: scale(0.97); }
 
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #0b0d10;
-      box-shadow: 0 4px 18px rgba(229, 154, 36, 0.25);
+      background: linear-gradient(135deg, #C79A45, var(--gold));
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(181, 137, 56, 0.28);
     }
 
-    .btn-gold:hover { box-shadow: 0 6px 24px rgba(229, 154, 36, 0.38); filter: brightness(1.04); }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      box-shadow: 0 6px 18px rgba(181, 137, 56, 0.36);
+    }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--bg-card);
       border-color: var(--line);
       color: var(--ink-primary);
     }
 
-    .btn-ghost:hover { border-color: var(--line-strong); background: rgba(229, 154, 36, 0.08); }
+    .btn-ghost:hover {
+      border-color: var(--line-gold);
+      background: var(--gold-tint);
+    }
 
     .btn-surface {
-      background: var(--bg-elevated);
+      background: var(--bg-linen);
       border-color: var(--line);
       color: var(--ink-primary);
     }
 
-    .btn-surface:hover { border-color: var(--line-strong); }
+    .btn-surface:hover { border-color: var(--line-gold); }
 
     .btn-success {
-      background: rgba(34, 197, 94, 0.16);
-      border-color: rgba(34, 197, 94, 0.45);
-      color: #86efac;
+      background: var(--success-bg);
+      border-color: rgba(21, 128, 61, 0.32);
+      color: var(--success);
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
+      background: var(--danger-bg);
+      border-color: rgba(185, 28, 28, 0.32);
+      color: var(--danger);
     }
 
     .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 7px; }
 
-    .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; }
+    .container { max-width: 1220px; margin: 24px auto; padding: 0 18px; }
 
     .area-switcher {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .area-card {
-      background: var(--bg-surface);
+      background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 15px 18px;
+      padding: 16px 20px;
       cursor: pointer;
       text-align: left;
       transition: 0.2s ease;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: var(--shadow-soft);
     }
 
-    .area-card:hover { border-color: rgba(255, 255, 255, 0.22); }
+    .area-card:hover { border-color: var(--line-gold); }
 
     .area-card.active {
-      border-color: var(--line-strong);
-      background: linear-gradient(135deg, rgba(229, 154, 36, 0.12), var(--bg-surface));
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(181, 137, 56, 0.08), var(--bg-card));
+      box-shadow: var(--shadow-card);
     }
 
     .area-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
       font-weight: 700;
+      letter-spacing: 0.03em;
       color: var(--ink-primary);
     }
 
-    .area-card.active .area-title { color: var(--gold-bright); }
-    .area-desc { font-size: 0.78rem; color: var(--ink-secondary); margin-top: 2px; }
+    .area-card.active .area-title { color: var(--gold-dark); }
+    .area-desc { font-size: 0.8rem; color: var(--ink-secondary); margin-top: 2px; }
 
     .area-pill {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: var(--bg-void);
+      background: var(--bg-linen);
       border: 1px solid var(--line);
       color: var(--ink-secondary);
       white-space: nowrap;
     }
 
     .area-card.active .area-pill {
-      background: var(--gold-dim);
-      border-color: var(--line-strong);
-      color: var(--gold-bright);
+      background: var(--gold-tint);
+      border-color: var(--line-gold);
+      color: var(--gold-dark);
     }
 
     .control-deck {
-      background: var(--bg-surface);
+      background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 16px;
       margin-bottom: 22px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      box-shadow: var(--shadow-soft);
     }
 
     .search-row {
@@ -227,7 +267,7 @@
     }
 
     .search-input, .select-control {
-      background: var(--bg-void);
+      background: var(--bg-ivory);
       border: 1px solid var(--line);
       color: var(--ink-primary);
       border-radius: var(--radius-sm);
@@ -243,12 +283,13 @@
 
     .search-input:focus, .select-control:focus, .form-group input:focus, .form-group select:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(229, 154, 36, 0.14);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(181, 137, 56, 0.14);
     }
 
     .density-toggle {
       display: inline-flex;
-      background: var(--bg-void);
+      background: var(--bg-linen);
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       padding: 3px;
@@ -266,7 +307,11 @@
       cursor: pointer;
     }
 
-    .density-btn.active { background: var(--gold-dim); color: var(--gold-bright); }
+    .density-btn.active {
+      background: var(--bg-card);
+      color: var(--gold-dark);
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.06);
+    }
 
     .chip-bar {
       display: flex;
@@ -280,22 +325,22 @@
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      padding-top: 10px;
-      margin-top: 10px;
+      padding-top: 11px;
+      margin-top: 11px;
       border-top: 1px solid var(--line);
     }
 
     .finish-label {
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
       color: var(--ink-muted);
       font-weight: 700;
       margin-right: 4px;
     }
 
     .chip {
-      background: var(--bg-void);
+      background: var(--bg-ivory);
       border: 1px solid var(--line);
       color: var(--ink-secondary);
       padding: 6px 13px;
@@ -306,9 +351,9 @@
       transition: 0.18s ease;
     }
 
-    .chip:hover { color: var(--ink-primary); border-color: rgba(255, 255, 255, 0.24); }
-    .chip.active { background: var(--gold-dim); border-color: var(--line-strong); color: var(--gold-bright); }
-    .chip.silver-chip.active { background: var(--silver-dim); border-color: rgba(203, 213, 225, 0.45); color: var(--silver); }
+    .chip:hover { color: var(--ink-primary); border-color: var(--line-gold); }
+    .chip.active { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
+    .chip.silver-chip.active { background: var(--silver-tint); border-color: rgba(71, 85, 105, 0.45); color: var(--silver); }
 
     .catalog-meta { margin-left: auto; font-size: 0.78rem; color: var(--ink-muted); }
 
@@ -324,24 +369,25 @@
     }
 
     .card {
-      background: var(--bg-surface);
+      background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: var(--shadow-soft);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
-      border-color: var(--line-strong);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+      border-color: var(--line-gold);
+      box-shadow: var(--shadow-card);
     }
 
     .media-frame {
       position: relative;
-      background: #090b0e;
+      background: var(--bg-linen);
       overflow: hidden;
       aspect-ratio: 1 / 1;
       cursor: pointer;
@@ -361,7 +407,7 @@
       position: absolute;
       left: 10px;
       top: 10px;
-      background: rgba(11, 13, 16, 0.82);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       font-size: 0.7rem;
@@ -370,14 +416,14 @@
       border-radius: 999px;
     }
 
-    .variant-badge.gold { border-color: var(--line-strong); color: var(--gold-bright); }
-    .variant-badge.silver { border-color: rgba(203, 213, 225, 0.45); color: var(--silver); }
+    .variant-badge.gold { border-color: var(--line-gold); color: var(--gold-dark); }
+    .variant-badge.silver { border-color: rgba(71, 85, 105, 0.35); color: var(--silver); }
 
     .zoom-pill {
       position: absolute;
       right: 10px;
       bottom: 10px;
-      background: rgba(11, 13, 16, 0.78);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       color: var(--ink-primary);
@@ -401,32 +447,32 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .code-tag {
-      background: var(--gold-dim);
-      border: 1px solid var(--line-strong);
-      color: var(--gold-bright);
+      background: var(--gold-tint);
+      border: 1px solid var(--line-gold);
+      color: var(--gold-dark);
       padding: 3px 8px;
       border-radius: 6px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
     }
 
     .cat-tag {
       font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--ink-secondary);
+      color: var(--ink-muted);
     }
 
-    .desc { font-size: 0.92rem; line-height: 1.4; color: var(--ink-primary); cursor: pointer; }
-    .desc:hover { color: var(--gold-bright); }
+    .desc { font-size: 0.93rem; line-height: 1.4; color: var(--ink-primary); font-weight: 500; cursor: pointer; }
+    .desc:hover { color: var(--gold-dark); }
 
     .plating-box {
-      background: var(--bg-elevated);
+      background: var(--bg-ivory);
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       padding: 9px;
@@ -442,15 +488,13 @@
       gap: 5px;
     }
 
-    .metal-switch.single {
-      grid-template-columns: 1fr;
-    }
+    .metal-switch.single { grid-template-columns: 1fr; }
 
     .metal-btn {
       padding: 6px 8px;
       border-radius: 6px;
       border: 1px solid var(--line);
-      background: var(--bg-void);
+      background: var(--bg-card);
       color: var(--ink-secondary);
       font-size: 0.75rem;
       font-weight: 700;
@@ -458,14 +502,14 @@
     }
 
     .metal-btn.active-gold {
-      background: var(--gold-dim);
-      border-color: var(--line-strong);
-      color: var(--gold-bright);
+      background: var(--gold-tint);
+      border-color: var(--gold);
+      color: var(--gold-dark);
     }
 
     .metal-btn.active-silver {
-      background: var(--silver-dim);
-      border-color: rgba(203, 213, 225, 0.45);
+      background: var(--silver-tint);
+      border-color: rgba(71, 85, 105, 0.45);
       color: var(--silver);
     }
 
@@ -494,7 +538,7 @@
     .qty-stepper {
       display: inline-flex;
       align-items: center;
-      background: var(--bg-void);
+      background: var(--bg-ivory);
       border: 1px solid var(--line);
       border-radius: 7px;
       overflow: hidden;
@@ -511,16 +555,16 @@
       cursor: pointer;
     }
 
-    .qty-stepper button:hover { background: var(--gold-dim); color: var(--gold-bright); }
+    .qty-stepper button:hover { background: var(--gold-tint); color: var(--gold-dark); }
     .qty-stepper span { min-width: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; }
 
     .admin-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+      border: 1px solid var(--line-gold);
       border-radius: var(--radius-lg);
       padding: 22px;
       margin-bottom: 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow-card);
     }
 
     .admin-header {
@@ -533,18 +577,19 @@
     }
 
     .admin-header h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
     .live-pill {
       font-size: 0.75rem;
       font-weight: 700;
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: var(--success);
+      background: var(--success-bg);
+      border: 1px solid rgba(21, 128, 61, 0.28);
       padding: 5px 11px;
       border-radius: 999px;
     }
@@ -559,7 +604,7 @@
     }
 
     .tab-btn {
-      background: var(--bg-void);
+      background: var(--bg-ivory);
       border: 1px solid var(--line);
       color: var(--ink-secondary);
       padding: 8px 15px;
@@ -569,7 +614,7 @@
       cursor: pointer;
     }
 
-    .tab-btn.active { background: var(--gold-dim); border-color: var(--line-strong); color: var(--gold-bright); }
+    .tab-btn.active { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
 
     .form-grid {
       display: grid;
@@ -580,15 +625,15 @@
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 
     .form-group label {
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       color: var(--ink-secondary);
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
 
     .form-group input, .form-group select {
-      background: var(--bg-void);
+      background: var(--bg-ivory);
       border: 1px solid var(--line);
       color: var(--ink-primary);
       padding: 10px 12px;
@@ -599,7 +644,7 @@
     }
 
     .variant-admin-card {
-      background: var(--bg-elevated);
+      background: var(--bg-ivory);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 14px;
@@ -626,7 +671,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: var(--bg-void);
+      background: var(--bg-card);
       border: 1px solid var(--line);
       padding: 6px 12px;
       border-radius: 999px;
@@ -641,7 +686,7 @@
       height: 96px;
       object-fit: cover;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--line-gold);
       margin-top: 6px;
       display: none;
     }
@@ -654,17 +699,17 @@
       max-width: 900px;
       margin: 0 auto;
       z-index: 150;
-      background: rgba(25, 30, 38, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--gold);
       border-radius: var(--radius-md);
       padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 34px rgba(28, 25, 23, 0.16);
     }
 
     .cart-item {
@@ -677,7 +722,7 @@
     }
 
     .pedido-card {
-      background: var(--bg-elevated);
+      background: var(--bg-ivory);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
       padding: 15px;
@@ -692,15 +737,15 @@
       text-transform: uppercase;
     }
 
-    .status-Pendente { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .status-Aceito { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
-    .status-Separado { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .status-Pendente { background: rgba(181, 137, 56, 0.16); color: var(--gold-dark); border: 1px solid var(--line-gold); }
+    .status-Aceito { background: rgba(37, 99, 235, 0.12); color: #1D4ED8; border: 1px solid rgba(37, 99, 235, 0.30); }
+    .status-Separado { background: var(--success-bg); color: var(--success); border: 1px solid rgba(21, 128, 61, 0.30); }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 10, 0.78);
-      backdrop-filter: blur(6px);
+      background: rgba(28, 25, 23, 0.52);
+      backdrop-filter: blur(5px);
       display: none;
       justify-content: center;
       align-items: center;
@@ -709,15 +754,15 @@
     }
 
     .modal {
-      background: var(--bg-surface);
-      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+      border: 1px solid var(--line-gold);
       border-radius: var(--radius-lg);
       max-width: 540px;
       width: 100%;
       padding: 22px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 54px rgba(28, 25, 23, 0.22);
     }
 
     .modal-header {
@@ -729,10 +774,14 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .modal-header h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; }
+    .modal-header h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
 
     .close-btn {
-      background: var(--bg-elevated);
+      background: var(--bg-ivory);
       border: 1px solid var(--line);
       color: var(--ink-secondary);
       width: 32px;
@@ -745,7 +794,7 @@
     #loader {
       position: fixed;
       inset: 0;
-      background: rgba(11, 13, 16, 0.84);
+      background: rgba(250, 247, 242, 0.86);
       backdrop-filter: blur(6px);
       display: none;
       flex-direction: column;
@@ -759,8 +808,8 @@
     .spinner {
       width: 38px;
       height: 38px;
-      border: 3px solid rgba(255, 255, 255, 0.14);
-      border-top-color: var(--gold-bright);
+      border: 3px solid rgba(181, 137, 56, 0.20);
+      border-top-color: var(--gold);
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
       margin-bottom: 12px;
@@ -776,14 +825,17 @@
 
 <header>
   <div class="brand">
-    <div class="brand-mark">LF</div>
+    <div class="brand-logo-wrap" title="Lima Fracaroli Joias">
+      <img id="brandLogoImg" src="logo-lf.jpg" alt="Logo LF Joias" class="brand-logo-img" onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');">
+      <span id="brandLogoFallback" class="brand-fallback hidden">LF</span>
+    </div>
     <div>
-      <h1>Catálogo Brutos.LF</h1>
-      <span class="brand-sub">Brutos &amp; Banhadas</span>
+      <div class="brand-name">Lima Fracaroli</div>
+      <span class="brand-sub">Joias</span>
     </div>
   </div>
   <div class="header-actions">
-    <span id="userGreeting" style="font-size: 0.82rem; color: var(--gold-bright); font-weight: 600;"></span>
+    <span id="userGreeting" style="font-size: 0.82rem; color: var(--gold-dark); font-weight: 700;"></span>
     <button id="btnClienteAuth" class="btn btn-gold btn-sm" onclick="openModal('modalCliente')">Entrar / Cadastrar</button>
     <button id="btnLogout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Sair</button>
     <button id="btnDiretoria" class="btn btn-ghost btn-sm" onclick="openModal('modalLoginAdmin')">Diretoria</button>
@@ -835,10 +887,9 @@
         </div>
       </div>
 
-      <!-- BLOCO BRUTO -->
       <div id="cadBlocoBruto" class="variant-admin-card hidden">
         <div class="variant-admin-header">
-          <span class="variant-admin-title" style="color: var(--gold-bright);">Configuração Bruto</span>
+          <span class="variant-admin-title" style="color: var(--gold-dark);">Configuração Bruto</span>
         </div>
         <div class="form-grid">
           <div class="form-group">
@@ -853,11 +904,10 @@
         </div>
       </div>
 
-      <!-- BLOCO BANHADA: DOURADO + PRATA OPCIONAL -->
       <div id="cadBlocoBanhada">
         <div class="variant-admin-card">
           <div class="variant-admin-header">
-            <span class="variant-admin-title" style="color: var(--gold-bright);">1. Versão Dourado</span>
+            <span class="variant-admin-title" style="color: var(--gold-dark);">1. Versão Dourado</span>
             <label class="check-pill">
               <input type="checkbox" id="cadTemDourado" checked onchange="toggleVarianteFields('cad', 'Dourado')">
               Disponível no Dourado
@@ -921,7 +971,6 @@
     </div>
   </div>
 
-  <!-- ÁREA PRINCIPAL: BANHADAS vs BRUTOS -->
   <div class="area-switcher">
     <button id="btnAreaBanhada" class="area-card active" onclick="selecionarArea('Banhada')">
       <div>
@@ -984,7 +1033,7 @@
 
 <div id="cartBar" class="cart-bar hidden">
   <div>
-    <span class="mono" style="color: var(--gold-bright); font-weight: 700;" id="cartCount">0 itens</span>
+    <span class="mono" style="color: var(--gold-dark); font-weight: 700;" id="cartCount">0 itens</span>
     <span style="color: var(--ink-secondary); margin: 0 6px;">•</span>
     <span>Total: <strong class="mono" id="cartTotal">R$ 0,00</strong></span>
   </div>
@@ -1035,11 +1084,10 @@
   </div>
 </div>
 
-<!-- MODAL EDITAR PEÇA -->
 <div id="modalEditar" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header">
-      <h3>Editar Peça <span class="mono" style="color: var(--gold-bright);" id="editCodigoLabel"></span></h3>
+      <h3>Editar Peça <span class="mono" style="color: var(--gold-dark);" id="editCodigoLabel"></span></h3>
       <button class="close-btn" onclick="closeModal('modalEditar')">&times;</button>
     </div>
     <input type="hidden" id="editCodigo">
@@ -1089,7 +1137,7 @@
     <div id="editBlocoBanhada">
       <div class="variant-admin-card">
         <div class="variant-admin-header">
-          <span class="variant-admin-title" style="color: var(--gold-bright);">Versão Dourado</span>
+          <span class="variant-admin-title" style="color: var(--gold-dark);">Versão Dourado</span>
           <label class="check-pill">
             <input type="checkbox" id="editTemDourado" onchange="toggleVarianteFields('edit', 'Dourado')">
             Ativo
@@ -1165,13 +1213,12 @@
     <div id="cartItemsList"></div>
     <div style="margin-top: 16px; font-size: 1.12rem; display: flex; justify-content: space-between; align-items: center;">
       <span style="color: var(--ink-secondary);">Total estimado</span>
-      <strong class="mono" style="color: var(--gold-bright);" id="modalCartTotal">R$ 0,00</strong>
+      <strong class="mono" style="color: var(--gold-dark);" id="modalCartTotal">R$ 0,00</strong>
     </div>
     <button class="btn btn-gold" style="width: 100%; margin-top: 16px; padding: 12px;" onclick="enviarPedido()">Confirmar e Enviar Pedido</button>
   </div>
 </div>
 
-<!-- MODAL INSPECIONAR PEÇA COM TROCA DE FOTO DOURADO / PRATA -->
 <div id="modalFoto" class="modal-backdrop" onclick="closeModal('modalFoto')">
   <div class="modal" style="max-width: 560px;" onclick="event.stopPropagation()">
     <div class="modal-header">
@@ -1184,12 +1231,12 @@
 
     <div id="inspecMetalBar" class="metal-switch" style="margin-bottom: 12px;"></div>
 
-    <img id="fotoAmpliada" style="width: 100%; max-height: 55vh; object-fit: contain; border-radius: 12px; background: #090b0e; margin-bottom: 14px;">
+    <img id="fotoAmpliada" style="width: 100%; max-height: 55vh; object-fit: contain; border-radius: 12px; background: var(--bg-linen); margin-bottom: 14px;">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
       <div>
         <p id="inspecDesc" style="font-size: 0.96rem; font-weight: 600;"></p>
         <p id="inspecAcab" style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 3px;"></p>
-        <p class="mono" id="inspecPreco" style="font-size: 1.2rem; font-weight: 700; color: var(--gold-bright); margin-top: 4px;"></p>
+        <p class="mono" id="inspecPreco" style="font-size: 1.2rem; font-weight: 700; color: var(--gold-dark); margin-top: 4px;"></p>
       </div>
       <button id="inspecBtnAdd" class="btn btn-gold btn-sm">+ Adicionar ao Pedido</button>
     </div>
@@ -1198,6 +1245,7 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
+  const LOGO_URL = 'logo-lf.jpg';
 
   let produtos = [];
   let carrinho = [];
@@ -1215,6 +1263,8 @@
   let metalSelecionadoPorCard = {};
 
   window.onload = () => {
+    const logoEl = document.getElementById('brandLogoImg');
+    if (logoEl && LOGO_URL) logoEl.src = LOGO_URL;
     atualizarHeaderUsuario();
     atualizarVisibilidadeFiltroMetal();
     carregarProdutos();
@@ -1268,7 +1318,7 @@
     const linhaProd = p.linha || 'Banhada';
     if (linhaProd === 'Bruto') {
       return {
-        foto: p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/9aa4b2?text=Sem+Foto',
+        foto: p.fotoUrl || 'https://via.placeholder.com/400x400/F2ECE3/57534E?text=Sem+Foto',
         preco: Number(p.preco || 0),
         rotulo: 'Bruto',
         banho: 'Peça Bruta'
@@ -1277,14 +1327,14 @@
     const cfg = normalizarConfig(p);
     if (metal === 'Prata' && cfg.temPrata) {
       return {
-        foto: p.fotoPrataUrl || p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/cbd5e1?text=Prata',
+        foto: p.fotoPrataUrl || p.fotoUrl || 'https://via.placeholder.com/400x400/F2ECE3/475569?text=Prata',
         preco: cfg.precoPrata,
         rotulo: `Prata — ${cfg.banhoPrata}`,
         banho: cfg.banhoPrata
       };
     }
     return {
-      foto: p.fotoUrl || 'https://via.placeholder.com/400x400/12161c/f5b041?text=Dourado',
+      foto: p.fotoUrl || 'https://via.placeholder.com/400x400/F2ECE3/936B23?text=Dourado',
       preco: cfg.precoDourado,
       rotulo: `Dourado — ${cfg.banhoDourado}`,
       banho: cfg.banhoDourado
@@ -1482,7 +1532,6 @@
       const varAtual = getDadosVariante(p, metalAtivo);
       const chave = chaveCarrinho(p.codigo, varAtual.rotulo);
       const qtdCart = getQtdNoCarrinho(chave);
-
       const temAmbos = cfg.temDourado && cfg.temPrata;
 
       const card = document.createElement('div');
@@ -1702,356 +1751,4 @@
         ['prevBruto', 'prevDourado', 'prevPrata'].forEach(id => { document.getElementById(id).style.display = 'none'; });
         document.getElementById('cadTemDourado').checked = true;
         document.getElementById('cadTemPrata').checked = false;
-        toggleVarianteFields('cad', 'Dourado');
-        toggleVarianteFields('cad', 'Prata');
-        b64CadMain = '';
-        b64CadPrata = '';
-        selecionarArea(linha);
-        await carregarProdutos();
-      } else {
-        alert('Erro: ' + data.message);
-      }
-    } catch (e) {
-      alert('Erro ao conectar com o Google Drive.');
-    }
-    hideLoader();
-  }
-
-  function abrirEdicao(codigo) {
-    const p = produtos.find(item => item.codigo === codigo);
-    if (!p) return;
-    b64EditMain = '';
-    b64EditPrata = '';
-    const linhaProd = p.linha || 'Banhada';
-    const cfg = normalizarConfig(p);
-
-    document.getElementById('editCodigo').value = p.codigo;
-    document.getElementById('editCodigoLabel').innerText = p.codigo;
-    document.getElementById('editLinha').value = linhaProd;
-    document.getElementById('editTipo').value = p.tipo;
-    document.getElementById('editDesc').value = p.descricao;
-    document.getElementById('editQtd').value = p.quantidade;
-    atualizarFormEdicao();
-
-    if (linhaProd === 'Bruto') {
-      document.getElementById('editPrecoBruto').value = p.preco;
-      const prevB = document.getElementById('editPrevBruto');
-      prevB.src = p.fotoUrl || '';
-      prevB.style.display = p.fotoUrl ? 'block' : 'none';
-    } else {
-      document.getElementById('editTemDourado').checked = cfg.temDourado;
-      document.getElementById('editBanhoDourado').value = cfg.banhoDourado;
-      document.getElementById('editPrecoDourado').value = cfg.precoDourado;
-      toggleVarianteFields('edit', 'Dourado');
-
-      document.getElementById('editTemPrata').checked = cfg.temPrata;
-      document.getElementById('editBanhoPrata').value = cfg.banhoPrata;
-      document.getElementById('editPrecoPrata').value = cfg.precoPrata;
-      toggleVarianteFields('edit', 'Prata');
-
-      const prevD = document.getElementById('editPrevDourado');
-      prevD.src = p.fotoUrl || '';
-      prevD.style.display = p.fotoUrl ? 'block' : 'none';
-
-      const prevP = document.getElementById('editPrevPrata');
-      prevP.src = p.fotoPrataUrl || '';
-      prevP.style.display = p.fotoPrataUrl ? 'block' : 'none';
-    }
-
-    openModal('modalEditar');
-  }
-
-  async function salvarEdicao() {
-    const codigo = document.getElementById('editCodigo').value;
-    const linha = document.getElementById('editLinha').value;
-    const tipo = document.getElementById('editTipo').value;
-    const descricao = document.getElementById('editDesc').value.trim();
-    const quantidade = document.getElementById('editQtd').value;
-
-    let precoPrincipal = 0;
-    let config = {};
-    let removerFotoPrata = false;
-
-    if (linha === 'Bruto') {
-      precoPrincipal = parseFloat(document.getElementById('editPrecoBruto').value) || 0;
-    } else {
-      const temDourado = document.getElementById('editTemDourado').checked;
-      const temPrata = document.getElementById('editTemPrata').checked;
-      if (!temDourado && !temPrata) return alert('Marque pelo menos Dourado ou Prata.');
-
-      const banhoDourado = document.getElementById('editBanhoDourado').value;
-      const precoDourado = parseFloat(document.getElementById('editPrecoDourado').value) || 0;
-      const banhoPrata = document.getElementById('editBanhoPrata').value;
-      const precoPrata = parseFloat(document.getElementById('editPrecoPrata').value) || Math.max(0, precoDourado - 10);
-
-      precoPrincipal = temDourado ? precoDourado : precoPrata;
-      removerFotoPrata = !temPrata;
-      config = { temDourado, banhoDourado, precoDourado, temPrata, banhoPrata, precoPrata };
-    }
-
-    showLoader('Atualizando peça...');
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'editProduto',
-          codigo, linha, tipo, descricao,
-          preco: precoPrincipal,
-          quantidade,
-          config,
-          fotoBase64: b64EditMain,
-          fotoPrataBase64: b64EditPrata,
-          removerFotoPrata
-        })
-      });
-      const data = await res.json();
-      if (data.status === 'ok') {
-        closeModal('modalEditar');
-        await carregarProdutos();
-      } else {
-        alert('Erro: ' + data.message);
-      }
-    } catch (e) {
-      alert('Erro ao atualizar.');
-    }
-    hideLoader();
-  }
-
-  async function excluirProdutoPorCodigo(codigo, fecharModalEdicao) {
-    if (!codigo) return;
-    if (!confirm('Excluir a peça ' + codigo + ' do catálogo?')) return;
-    showLoader('Excluindo peça...');
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'deleteProduto', codigo })
-      });
-      const data = await res.json();
-      if (data.status === 'ok') {
-        if (fecharModalEdicao) closeModal('modalEditar');
-        await carregarProdutos();
-      } else {
-        alert('Erro: ' + (data.message || 'Falha ao excluir.'));
-      }
-    } catch (e) {
-      alert('Erro ao excluir.');
-    }
-    hideLoader();
-  }
-
-  async function carregarPedidos() {
-    const div = document.getElementById('listaPedidos');
-    div.innerHTML = '<p style="color: var(--ink-secondary);">Buscando pedidos...</p>';
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'getPedidos' })
-      });
-      const data = await res.json();
-      if (data.status === 'ok') {
-        if (data.pedidos.length === 0) {
-          div.innerHTML = '<p style="color: var(--ink-secondary);">Nenhum pedido recebido ainda.</p>';
-          return;
-        }
-        div.innerHTML = data.pedidos.map(ped => `
-          <div class="pedido-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <strong><span class="mono" style="color: var(--gold-bright);">${ped.idPedido}</span> — ${ped.cliente}</strong>
-              <span class="status-badge status-${ped.status}">${ped.status}</span>
-            </div>
-            <div style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 8px;">
-              Data: ${ped.data} | WhatsApp: ${ped.whatsapp || 'Não informado'}
-            </div>
-            <ul style="font-size: 0.88rem; margin-left: 18px; margin-bottom: 10px; color: var(--ink-primary);">
-              ${ped.itens.map(i => `<li><strong class="mono">${i.codigo}</strong> — ${i.descricao} <span style="color: var(--gold-bright);">[${i.acabamento || 'Padrão'}]</span> (${i.qtd}x R$ ${Number(i.preco).toFixed(2)})</li>`).join('')}
-            </ul>
-            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; flex-wrap: wrap; gap: 8px;">
-              <strong class="mono">Total: R$ ${ped.total.toFixed(2).replace('.', ',')}</strong>
-              <div style="display: flex; gap: 6px;">
-                ${ped.status === 'Pendente' ? `<button class="btn btn-gold btn-sm" onclick="mudarStatusPedido('${ped.idPedido}', 'Aceito')">Aceitar e Baixar Estoque</button>` : ''}
-                ${ped.status === 'Aceito' ? `<button class="btn btn-success btn-sm" onclick="mudarStatusPedido('${ped.idPedido}', 'Separado')">Marcar como Separado</button>` : ''}
-              </div>
-            </div>
-          </div>
-        `).join('');
-      }
-    } catch (e) {
-      div.innerHTML = '<p style="color: var(--danger);">Erro ao carregar pedidos.</p>';
-    }
-  }
-
-  async function mudarStatusPedido(idPedido, novoStatus) {
-    showLoader('Atualizando pedido...');
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'updatePedido', idPedido, novoStatus })
-      });
-      const data = await res.json();
-      if (data.status === 'ok') {
-        await carregarPedidos();
-        await carregarProdutos();
-      }
-    } catch (e) { alert('Erro ao atualizar pedido.'); }
-    hideLoader();
-  }
-
-  function toggleCliAuth(mode) {
-    cliAuthMode = mode;
-    document.getElementById('tabBtnLoginCli').classList.toggle('active', mode === 'login');
-    document.getElementById('tabBtnRegCli').classList.toggle('active', mode === 'reg');
-    document.getElementById('groupCliWhats').classList.toggle('hidden', mode === 'login');
-    document.getElementById('btnSubmitCli').innerText = mode === 'login' ? 'Entrar' : 'Cadastrar e Entrar';
-  }
-
-  async function authCliente() {
-    const nome = document.getElementById('cliNome').value.trim();
-    const senha = document.getElementById('cliSenha').value.trim();
-    const whatsapp = document.getElementById('cliWhats').value.trim();
-
-    if (!nome || !senha) return alert('Preencha nome e senha.');
-
-    showLoader(cliAuthMode === 'login' ? 'Entrando...' : 'Cadastrando...');
-    try {
-      const action = cliAuthMode === 'login' ? 'loginCliente' : 'registerCliente';
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action, nome, senha, whatsapp })
-      });
-      const data = await res.json();
-      if (data.status === 'ok') {
-        clienteLogado = { nome: data.nome || nome, whatsapp: data.whatsapp || whatsapp };
-        localStorage.setItem('clienteCatalogo', JSON.stringify(clienteLogado));
-        closeModal('modalCliente');
-        atualizarHeaderUsuario();
-      } else {
-        alert(data.message);
-      }
-    } catch (e) {
-      alert('Erro de conexão.');
-    }
-    hideLoader();
-  }
-
-  function atualizarHeaderUsuario() {
-    if (isAdmin) return;
-    if (clienteLogado) {
-      document.getElementById('userGreeting').innerText = 'Olá, ' + clienteLogado.nome;
-      document.getElementById('btnClienteAuth').classList.add('hidden');
-      document.getElementById('btnLogout').classList.remove('hidden');
-    } else {
-      document.getElementById('userGreeting').innerText = '';
-      document.getElementById('btnClienteAuth').classList.remove('hidden');
-      document.getElementById('btnLogout').classList.add('hidden');
-    }
-  }
-
-  function logout() {
-    isAdmin = false;
-    clienteLogado = null;
-    localStorage.removeItem('clienteCatalogo');
-    document.getElementById('adminPanel').classList.add('hidden');
-    document.getElementById('btnDiretoria').classList.remove('hidden');
-    atualizarHeaderUsuario();
-    renderProdutos();
-  }
-
-  function adicionarCarrinho(codigo) {
-    const prod = produtos.find(p => p.codigo === codigo);
-    if (!prod || prod.quantidade <= 0) return;
-
-    const metalAtivo = getMetalAtivoCard(prod);
-    const varAtual = getDadosVariante(prod, metalAtivo);
-    const chave = chaveCarrinho(prod.codigo, varAtual.rotulo);
-
-    const existente = carrinho.find(item => item.chave === chave);
-    if (existente) {
-      if (existente.qtd < prod.quantidade) {
-        existente.qtd++;
-      } else {
-        return alert('Quantidade máxima disponível atingida.');
-      }
-    } else {
-      carrinho.push({
-        chave: chave,
-        codigo: prod.codigo,
-        descricao: prod.descricao,
-        acabamento: varAtual.rotulo,
-        preco: varAtual.preco,
-        qtd: 1
-      });
-    }
-    atualizarCarrinhoUI();
-    renderProdutos();
-  }
-
-  function removerCarrinho(chave) {
-    carrinho = carrinho.filter(item => item.chave !== chave);
-    atualizarCarrinhoUI();
-    renderProdutos();
-  }
-
-  function atualizarCarrinhoUI() {
-    const bar = document.getElementById('cartBar');
-    if (carrinho.length === 0 || isAdmin) {
-      bar.classList.add('hidden');
-      closeModal('modalCarrinho');
-      return;
-    }
-    bar.classList.remove('hidden');
-    const totalItens = carrinho.reduce((acc, i) => acc + i.qtd, 0);
-    const totalValor = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
-
-    document.getElementById('cartCount').innerText = totalItens + (totalItens === 1 ? ' item' : ' itens');
-    document.getElementById('cartTotal').innerText = 'R$ ' + totalValor.toFixed(2).replace('.', ',');
-    document.getElementById('modalCartTotal').innerText = 'R$ ' + totalValor.toFixed(2).replace('.', ',');
-
-    document.getElementById('cartItemsList').innerHTML = carrinho.map(item => `
-      <div class="cart-item">
-        <div>
-          <strong class="mono" style="color: var(--gold-bright);">${item.codigo}</strong> — ${item.descricao}<br>
-          <small style="color: var(--ink-secondary);">${item.acabamento} • <span class="mono">${item.qtd}x R$ ${item.preco.toFixed(2).replace('.', ',')}</span></small>
-        </div>
-        <button class="btn btn-danger btn-sm" onclick="removerCarrinho('${item.chave}')">Remover</button>
-      </div>
-    `).join('');
-  }
-
-  async function enviarPedido() {
-    if (!clienteLogado) {
-      closeModal('modalCarrinho');
-      alert('Faça seu cadastro rápido com Nome e Senha para enviar o pedido.');
-      openModal('modalCliente');
-      return;
-    }
-
-    const total = carrinho.reduce((acc, i) => acc + (i.preco * i.qtd), 0);
-    showLoader('Enviando seu pedido...');
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'addPedido',
-          cliente: clienteLogado.nome,
-          whatsapp: clienteLogado.whatsapp,
-          itens: carrinho,
-          total: total
-        })
-      });
-      const data = await res.json();
-      if (data.status === 'ok') {
-        alert('Pedido ' + data.idPedido + ' enviado com sucesso!');
-        carrinho = [];
-        atualizarCarrinhoUI();
-        renderProdutos();
-      } else {
-        alert('Erro ao enviar pedido.');
-      }
-    } catch (e) {
-      alert('Erro de conexão ao enviar pedido.');
-    }
-    hideLoader();
-  }
-</script>
-</body>
-</html>
+        toggleVarianteFields('cad', 'Dour
