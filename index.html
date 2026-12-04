@@ -1663,12 +1663,16 @@
     let ultimoErro = null;
     for (let i = 0; i < tentativas; i++) {
       try {
-        const res = await fetch(url, { cache: 'no-store', ...options });
+        const opts = { ...options };
+        if (opts.method === 'POST') {
+          opts.headers = { 'Content-Type': 'text/plain;charset=utf-8', ...(opts.headers || {}) };
+        }
+        const res = await fetch(url, opts);
         const texto = await res.text();
         return JSON.parse(texto);
       } catch (err) {
         ultimoErro = err;
-        await new Promise(r => setTimeout(r, 450));
+        await new Promise(r => setTimeout(r, 400));
       }
     }
     throw ultimoErro;
