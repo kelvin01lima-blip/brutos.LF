@@ -75,7 +75,7 @@
       flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 14px; cursor: pointer; }
 
     .brand-logo-wrap {
       width: 56px;
@@ -159,6 +159,11 @@
     }
 
     .btn-ghost:hover { border-color: var(--line-gold); background: var(--gold-tint); }
+    .btn-ghost.active-tab {
+      border-color: var(--gold);
+      background: var(--gold-tint);
+      color: var(--gold-dark);
+    }
 
     .btn-surface { background: var(--bg-linen); border-color: var(--line); color: var(--ink-primary); }
     .btn-surface:hover { border-color: var(--line-gold); }
@@ -226,6 +231,7 @@
 
     .banner-dot.active { background: var(--gold); width: 22px; }
 
+    /* Carrossel de Promoções abaixo do Banner */
     .promo-showcase {
       background: linear-gradient(135deg, rgba(181, 137, 56, 0.10), rgba(255, 255, 255, 0.96) 45%, rgba(181, 137, 56, 0.06));
       border: 1px solid var(--line-gold);
@@ -238,9 +244,9 @@
     .promo-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 16px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--line-gold);
@@ -255,16 +261,122 @@
       color: var(--gold-dark);
     }
 
-    .promo-heading {
+    .promo-heading-btn {
+      background: transparent;
+      border: none;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.65rem;
+      font-size: 1.72rem;
       font-weight: 700;
       color: var(--ink-primary);
       line-height: 1.1;
       margin-top: 2px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--line-gold);
+      text-underline-offset: 4px;
+      transition: color 0.18s ease;
     }
 
+    .promo-heading-btn:hover { color: var(--gold-dark); }
+
     .promo-subtitle { font-size: 1rem; font-style: italic; color: var(--ink-secondary); }
+
+    .promo-head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .carousel-arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line-gold);
+      background: var(--bg-card);
+      color: var(--gold-dark);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .carousel-arrow-btn:hover { background: var(--gold-tint); }
+    .carousel-arrow-btn:active { transform: scale(0.95); }
+
+    .promo-carousel-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .promo-carousel-track {
+      display: flex;
+      gap: 16px;
+      transition: transform 0.35s ease;
+    }
+
+    .promo-carousel-track .card {
+      flex: 0 0 calc((100% - 48px) / 4);
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .promo-carousel-track .card {
+        flex: 0 0 calc((100% - 16px) / 2);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .promo-carousel-track .card {
+        flex: 0 0 100%;
+      }
+    }
+
+    .promo-carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .promo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dark);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .promo-dot.active {
+      background: var(--gold-dark);
+      width: 20px;
+    }
+
+    /* Página Completa de Promoções */
+    .promocoes-page-header {
+      background: var(--bg-card);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-soft);
+    }
 
     .area-switcher {
       display: grid;
@@ -905,7 +1017,7 @@
 <div id="loader"><div class="spinner"></div><span id="loaderText">Carregando...</span></div>
 
 <header>
-  <div class="brand">
+  <div class="brand" onclick="navegarPagina('vitrine')" title="Ir para a Vitrine">
     <div class="brand-logo-wrap" title="Lima Fracaroli Joias">
       <img id="brandLogoImg" src="logo-lf.jpg.jfif" alt="Logo LF Joias" class="brand-logo-img" onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');">
       <span id="brandLogoFallback" class="brand-fallback hidden">LF</span>
@@ -916,15 +1028,15 @@
     </div>
   </div>
   <div class="header-actions">
+    <button id="btnTabVitrine" type="button" class="btn btn-ghost btn-sm active-tab" onclick="navegarPagina('vitrine')">Vitrine</button>
+    <button id="btnTabPromocoes" type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('promocoes')">Promoções</button>
     <a id="linkInstagram" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm hidden" title="Instagram LF Joias">Instagram</a>
     <span id="userGreeting" style="font-size: 1rem; color: var(--gold-dark); font-weight: 700;"></span>
     <button id="btnClienteAuth" class="btn btn-gold btn-sm" onclick="openModal('modalCliente')">Entrar / Cadastrar</button>
     <button id="btnLogout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Sair</button>
     <button id="btnDiretoria" class="btn btn-ghost btn-sm" onclick="openModal('modalLoginAdmin')">Diretoria</button>
   </div>
-</header>
-
-<div class="container">
+</header><div class="container">
 
   <div id="syncBanner" class="sync-banner hidden">
     <span id="syncBannerText" style="font-size: 1.02rem; color: var(--ink-primary); font-weight: 600;"></span>
@@ -979,10 +1091,10 @@
 
       <div class="variant-admin-card">
         <div class="variant-admin-header">
-          <span class="variant-admin-title" style="color: var(--gold-dark);">Destaque em Promoção (Aparece logo abaixo dos banners)</span>
+          <span class="variant-admin-title" style="color: var(--gold-dark);">Destaque em Promoção (Aparece no carrossel abaixo dos banners e na página Promoções)</span>
           <label class="check-pill">
             <input type="checkbox" id="cadPromoAtiva" onchange="togglePromoFields('cad')">
-            Ativar na Vitrine de Promoções
+            Ativar Promoção
           </label>
         </div>
         <div id="cadPromoFields" class="form-grid hidden">
@@ -1208,83 +1320,117 @@
     </div>
   </div>
 
-  <section id="bannerShowcase" class="banner-showcase hidden">
-    <div id="bannerSlides"></div>
-    <div id="bannerDots" class="banner-dots"></div>
-  </section>
+  <!-- SEÇÃO VITRINE PRINCIPAL -->
+  <div id="paginaVitrine">
+    <section id="bannerShowcase" class="banner-showcase hidden">
+      <div id="bannerSlides"></div>
+      <div id="bannerDots" class="banner-dots"></div>
+    </section>
 
-  <section id="promoShowcase" class="promo-showcase hidden">
-    <div class="promo-head">
-      <div>
-        <div class="promo-kicker">Seleção Especial</div>
-        <h2 class="promo-heading">Promoções em Destaque</h2>
+    <!-- CARROSSEL DE PROMOÇÕES LOGO ABAIXO DO BANNER -->
+    <section id="promoShowcase" class="promo-showcase hidden">
+      <div class="promo-head">
+        <div>
+          <div class="promo-kicker">Seleção Especial</div>
+          <button type="button" id="promoWordBtn" class="promo-heading-btn" onclick="navegarPagina('promocoes')" title="Ver todas as promoções">
+            Promoções
+          </button>
+        </div>
+        <div class="promo-head-right">
+          <span class="promo-subtitle">Setas trocam a peça • Clique no card para ver todas</span>
+          <div class="carousel-nav-group">
+            <button type="button" class="carousel-arrow-btn" onclick="moverCarrosselPromo(-1)" aria-label="Peça promocional anterior">‹</button>
+            <button type="button" class="carousel-arrow-btn" onclick="moverCarrosselPromo(1)" aria-label="Próxima peça promocional">›</button>
+          </div>
+          <span id="promoCountBadge" class="area-pill mono">0</span>
+        </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <span class="promo-subtitle">Condições prioritárias para clientes</span>
-        <span id="promoCountBadge" class="area-pill mono">0</span>
+
+      <div class="promo-carousel-viewport">
+        <div id="gridPromocoes" class="promo-carousel-track"></div>
+      </div>
+
+      <div id="promoCarouselDots" class="promo-carousel-dots"></div>
+    </section>
+
+    <div class="area-switcher">
+      <button id="btnAreaBanhada" class="area-card active" onclick="selecionarArea('Banhada')">
+        <div>
+          <div class="area-title">Banhadas</div>
+          <div class="area-desc">Escolha o modelo e alterne entre Dourado e Prata</div>
+        </div>
+        <span id="countBanhadas" class="area-pill mono">0</span>
+      </button>
+      <button id="btnAreaBruto" class="area-card" onclick="selecionarArea('Bruto')">
+        <div>
+          <div class="area-title">Brutos</div>
+          <div class="area-desc">Área exclusiva para peças brutas</div>
+        </div>
+        <span id="countBrutos" class="area-pill mono">0</span>
+      </button>
+    </div>
+
+    <div class="control-deck">
+      <div class="search-row">
+        <input type="text" id="buscaInput" class="search-input" placeholder="Buscar por código (ex: P-0001) ou descrição..." oninput="renderProdutos()">
+        <select id="filtroTipo" class="select-control" onchange="sincronizarChipComSelect()">
+          <option value="">Todos os Tipos</option>
+          <option value="Brinco">Brinco</option>
+          <option value="Colar">Colar</option>
+          <option value="Pulseira">Pulseira</option>
+          <option value="Anel">Anel</option>
+          <option value="Conjunto">Conjunto</option>
+          <option value="Tornozeleira">Tornozeleira</option>
+          <option value="Pingente">Pingente</option>
+          <option value="Outros">Outros</option>
+        </select>
+        <div class="density-toggle">
+          <button id="btnGridAmpla" class="density-btn active" onclick="setDensidade('ampla')">Vitrine</button>
+          <button id="btnGridCompacta" class="density-btn" onclick="setDensidade('compacta')">Compacta</button>
+        </div>
+      </div>
+
+      <div class="chip-bar" id="chipBar">
+        <button class="chip active" data-tipo="" onclick="selecionarChip(this, '')">Tudo</button>
+        <button class="chip" data-tipo="Brinco" onclick="selecionarChip(this, 'Brinco')">Brinco</button>
+        <button class="chip" data-tipo="Colar" onclick="selecionarChip(this, 'Colar')">Colar</button>
+        <button class="chip" data-tipo="Pulseira" onclick="selecionarChip(this, 'Pulseira')">Pulseira</button>
+        <button class="chip" data-tipo="Anel" onclick="selecionarChip(this, 'Anel')">Anel</button>
+        <button class="chip" data-tipo="Conjunto" onclick="selecionarChip(this, 'Conjunto')">Conjunto</button>
+        <button class="chip" data-tipo="Tornozeleira" onclick="selecionarChip(this, 'Tornozeleira')">Tornozeleira</button>
+        <button class="chip" data-tipo="Pingente" onclick="selecionarChip(this, 'Pingente')">Pingente</button>
+        <span id="catalogCounter" class="catalog-meta mono">0 peças</span>
+      </div>
+
+      <div id="banhadasFinishFilter" class="finish-filter-row">
+        <span class="finish-label">Ver em:</span>
+        <button class="chip active" data-metal="" onclick="selecionarFiltroMetal(this, '')">Todos os Modelos</button>
+        <button class="chip" data-metal="Dourado" onclick="selecionarFiltroMetal(this, 'Dourado')">Com Dourado</button>
+        <button class="chip silver-chip" data-metal="Prata" onclick="selecionarFiltroMetal(this, 'Prata')">Com Prata</button>
       </div>
     </div>
-    <div id="gridPromocoes" class="grid"></div>
-  </section>
 
-  <div class="area-switcher">
-    <button id="btnAreaBanhada" class="area-card active" onclick="selecionarArea('Banhada')">
-      <div>
-        <div class="area-title">Banhadas</div>
-        <div class="area-desc">Escolha o modelo e alterne entre Dourado e Prata</div>
-      </div>
-      <span id="countBanhadas" class="area-pill mono">0</span>
-    </button>
-    <button id="btnAreaBruto" class="area-card" onclick="selecionarArea('Bruto')">
-      <div>
-        <div class="area-title">Brutos</div>
-        <div class="area-desc">Área exclusiva para peças brutas</div>
-      </div>
-      <span id="countBrutos" class="area-pill mono">0</span>
-    </button>
+    <div id="gridProdutos" class="grid"></div>
   </div>
 
-  <div class="control-deck">
-    <div class="search-row">
-      <input type="text" id="buscaInput" class="search-input" placeholder="Buscar por código (ex: P-0001) ou descrição..." oninput="renderProdutos()">
-      <select id="filtroTipo" class="select-control" onchange="sincronizarChipComSelect()">
-        <option value="">Todos os Tipos</option>
-        <option value="Brinco">Brinco</option>
-        <option value="Colar">Colar</option>
-        <option value="Pulseira">Pulseira</option>
-        <option value="Anel">Anel</option>
-        <option value="Conjunto">Conjunto</option>
-        <option value="Tornozeleira">Tornozeleira</option>
-        <option value="Pingente">Pingente</option>
-        <option value="Outros">Outros</option>
-      </select>
-      <div class="density-toggle">
-        <button id="btnGridAmpla" class="density-btn active" onclick="setDensidade('ampla')">Vitrine</button>
-        <button id="btnGridCompacta" class="density-btn" onclick="setDensidade('compacta')">Compacta</button>
+  <!-- PÁGINA DEDICADA DE PROMOÇÕES -->
+  <section id="paginaPromocoes" class="hidden">
+    <div class="promocoes-page-header">
+      <div>
+        <div class="promo-kicker">Condições Especiais LF Joias</div>
+        <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.85rem; font-weight: 700; margin-top: 2px;">
+          Todas as Promoções
+        </h2>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span id="paginaPromoCountBadge" class="area-pill mono">0 peças</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('vitrine')">← Voltar para a Vitrine</button>
       </div>
     </div>
 
-    <div class="chip-bar" id="chipBar">
-      <button class="chip active" data-tipo="" onclick="selecionarChip(this, '')">Tudo</button>
-      <button class="chip" data-tipo="Brinco" onclick="selecionarChip(this, 'Brinco')">Brinco</button>
-      <button class="chip" data-tipo="Colar" onclick="selecionarChip(this, 'Colar')">Colar</button>
-      <button class="chip" data-tipo="Pulseira" onclick="selecionarChip(this, 'Pulseira')">Pulseira</button>
-      <button class="chip" data-tipo="Anel" onclick="selecionarChip(this, 'Anel')">Anel</button>
-      <button class="chip" data-tipo="Conjunto" onclick="selecionarChip(this, 'Conjunto')">Conjunto</button>
-      <button class="chip" data-tipo="Tornozeleira" onclick="selecionarChip(this, 'Tornozeleira')">Tornozeleira</button>
-      <button class="chip" data-tipo="Pingente" onclick="selecionarChip(this, 'Pingente')">Pingente</button>
-      <span id="catalogCounter" class="catalog-meta mono">0 peças</span>
-    </div>
+    <div id="gridPaginaPromocoes" class="grid"></div>
+  </section>
 
-    <div id="banhadasFinishFilter" class="finish-filter-row">
-      <span class="finish-label">Ver em:</span>
-      <button class="chip active" data-metal="" onclick="selecionarFiltroMetal(this, '')">Todos os Modelos</button>
-      <button class="chip" data-metal="Dourado" onclick="selecionarFiltroMetal(this, 'Dourado')">Com Dourado</button>
-      <button class="chip silver-chip" data-metal="Prata" onclick="selecionarFiltroMetal(this, 'Prata')">Com Prata</button>
-    </div>
-  </div>
-
-  <div id="gridProdutos" class="grid"></div>
 </div>
 
 <div id="cartBar" class="cart-bar hidden" onclick="abrirModalCarrinho()">
@@ -1405,7 +1551,7 @@
         <span class="variant-admin-title" style="color: var(--gold-dark);">Destaque em Promoção</span>
         <label class="check-pill">
           <input type="checkbox" id="editPromoAtiva" onchange="togglePromoFields('edit')">
-          Ativar na Vitrine de Promoções
+          Ativar Promoção
         </label>
       </div>
       <div id="editPromoFields" class="form-grid hidden">
@@ -1611,6 +1757,9 @@
   let cliAuthMode = 'login';
   let modoCompletarCadastro = false;
 
+  let paginaAtual = 'vitrine';
+  let promoSlideIndex = 0;
+
   let pedidosCache = [];
   let clientesCache = [];
   let cuponsCache = [];
@@ -1631,6 +1780,18 @@
   let filtroMetalAtivo = '';
   let metalSelecionadoPorCard = {};
   let indiceFotoPorVariante = {};
+
+  function navegarPagina(destino) {
+    paginaAtual = destino === 'promocoes' ? 'promocoes' : 'vitrine';
+    document.getElementById('paginaVitrine').classList.toggle('hidden', paginaAtual !== 'vitrine');
+    document.getElementById('paginaPromocoes').classList.toggle('hidden', paginaAtual !== 'promocoes');
+
+    document.getElementById('btnTabVitrine').classList.toggle('active-tab', paginaAtual === 'vitrine');
+    document.getElementById('btnTabPromocoes').classList.toggle('active-tab', paginaAtual === 'promocoes');
+
+    renderProdutos();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   function restaurarSessoes() {
     try {
@@ -1677,6 +1838,10 @@
     atualizarVisibilidadeFiltroMetal();
     renderProdutos();
     carregarProdutos(false);
+  });
+
+  window.addEventListener('resize', () => {
+    posicionarCarrosselPromo();
   });
 
   function setSyncBanner(msg) {
@@ -2177,7 +2342,7 @@
     return found ? found.qtd : 0;
   }
 
-  function criarCardElemento(p, forcarPromoVisual = false) {
+  function criarCardElemento(p, forcarPromoVisual = false, irParaPromocoesAoClicar = false) {
     const linhaProd = p.linha || 'Banhada';
     const cfg = normalizarConfig(p);
     const metalAtivo = getMetalAtivoCard(p);
@@ -2191,8 +2356,12 @@
 
     const card = document.createElement('div');
     card.className = 'card' + (mostrarSeloPromo ? ' promo-card' : '');
+    if (irParaPromocoesAoClicar) {
+      card.addEventListener('click', () => navegarPagina('promocoes'));
+    }
+
     card.innerHTML = `
-      <div class="media-frame" onclick="inspecionarPeca('${p.codigo}')">
+      <div class="media-frame" onclick="${irParaPromocoesAoClicar ? `event.stopPropagation(); navegarPagina('promocoes');` : `inspecionarPeca('${p.codigo}')`}">
         <img src="${varAtual.foto}" alt="${p.codigo}">
         ${mostrarSeloPromo
           ? `<span class="variant-badge promo">${cfg.promoTag}</span>`
@@ -2207,7 +2376,7 @@
             <button type="button" onclick="mudarFotoCard('${p.codigo}', '${varAtual.metalKey}', 1, event)">›</button>
           </div>
         ` : ''}
-        <span class="zoom-pill">Ver foto</span>
+        <span class="zoom-pill">${irParaPromocoesAoClicar ? 'Ver promoções' : 'Ver foto'}</span>
       </div>
       <div class="card-body">
         <div>
@@ -2215,12 +2384,12 @@
             <span class="code-tag mono">${p.codigo}</span>
             <span class="cat-tag">${p.tipo}</span>
           </div>
-          <div class="desc" onclick="inspecionarPeca('${p.codigo}')">${p.descricao}</div>
+          <div class="desc" onclick="${irParaPromocoesAoClicar ? `event.stopPropagation(); navegarPagina('promocoes');` : `inspecionarPeca('${p.codigo}')`}">${p.descricao}</div>
         </div>
 
         <div>
           ${linhaProd === 'Banhada' ? `
-            <div class="plating-box">
+            <div class="plating-box" onclick="event.stopPropagation()">
               <div class="metal-switch ${temAmbos ? '' : 'single'}">
                 ${cfg.temDourado ? `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Dourado')">Dourado</button>` : ''}
                 ${cfg.temPrata ? `<button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Prata')">Prata</button>` : ''}
@@ -2243,14 +2412,14 @@
           </div>
 
           ${isAdmin
-            ? `<div class="card-actions">
+            ? `<div class="card-actions" onclick="event.stopPropagation()">
                 <button class="btn btn-surface btn-sm" style="flex: 1;" onclick="abrirEdicao('${p.codigo}')">Editar</button>
                 <button class="btn btn-danger btn-sm" onclick="excluirProdutoPorCodigo('${p.codigo}', false)">Excluir</button>
                </div>`
             : semEstoque
               ? `<button class="btn btn-ghost btn-sm" style="width: 100%; opacity: 0.45; cursor: not-allowed;" disabled>Indisponível</button>`
               : qtdCart > 0
-                ? `<div class="card-actions">
+                ? `<div class="card-actions" onclick="event.stopPropagation()">
                     <div class="qty-stepper">
                       <button onclick="alterarQtdCard('${chave}', -1)">−</button>
                       <span class="mono">${qtdCart}</span>
@@ -2258,7 +2427,7 @@
                     </div>
                     <button class="btn btn-gold btn-sm" style="flex: 1;" onclick="abrirModalCarrinho()">Ver Carrinho</button>
                    </div>`
-                : `<button class="btn btn-gold btn-sm" style="width: 100%;" onclick="adicionarCarrinho('${p.codigo}')">+ Adicionar ao Carrinho</button>`
+                : `<button class="btn btn-gold btn-sm" style="width: 100%;" onclick="event.stopPropagation(); adicionarCarrinho('${p.codigo}')">+ Adicionar ao Carrinho</button>`
           }
         </div>
       </div>
@@ -2266,28 +2435,105 @@
     return card;
   }
 
+  function cardsVisiveisNoCarrosselPromo() {
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 4;
+  }
+
+  function maxSlideIndexPromo(totalItens) {
+    const visiveis = cardsVisiveisNoCarrosselPromo();
+    return Math.max(0, totalItens - visiveis);
+  }
+
+  function posicionarCarrosselPromo() {
+    const track = document.getElementById('gridPromocoes');
+    const dotsWrap = document.getElementById('promoCarouselDots');
+    if (!track) return;
+
+    const cards = track.querySelectorAll('.card');
+    if (!cards.length) return;
+
+    const maxIdx = maxSlideIndexPromo(cards.length);
+    if (promoSlideIndex > maxIdx) promoSlideIndex = 0;
+    if (promoSlideIndex < 0) promoSlideIndex = maxIdx;
+
+    const passoPx = cards[0].getBoundingClientRect().width + 16;
+    track.style.transform = `translateX(-${promoSlideIndex * passoPx}px)`;
+
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll('.promo-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === promoSlideIndex);
+      });
+    }
+  }
+
+  function moverCarrosselPromo(delta) {
+    const track = document.getElementById('gridPromocoes');
+    const total = track ? track.querySelectorAll('.card').length : 0;
+    const maxIdx = maxSlideIndexPromo(total);
+    if (maxIdx <= 0) {
+      promoSlideIndex = 0;
+    } else {
+      promoSlideIndex = (promoSlideIndex + delta + (maxIdx + 1)) % (maxIdx + 1);
+    }
+    posicionarCarrosselPromo();
+  }
+
+  function irParaSlidePromo(idx) {
+    promoSlideIndex = idx;
+    posicionarCarrosselPromo();
+  }
+
   function renderPromocoes() {
     const showcase = document.getElementById('promoShowcase');
     const gridPromo = document.getElementById('gridPromocoes');
+    const dotsWrap = document.getElementById('promoCarouselDots');
     const countBadge = document.getElementById('promoCountBadge');
-
-    if (isAdmin) {
-      showcase.classList.add('hidden');
-      gridPromo.innerHTML = '';
-      return;
-    }
+    const gridPaginaPromo = document.getElementById('gridPaginaPromocoes');
+    const paginaCountBadge = document.getElementById('paginaPromoCountBadge');
 
     const promocionais = produtos.filter(p => normalizarConfig(p).promoAtiva);
-    if (promocionais.length === 0) {
+
+    if (paginaCountBadge) {
+      paginaCountBadge.innerText = promocionais.length === 1 ? '1 peça' : `${promocionais.length} peças`;
+    }
+
+    if (gridPaginaPromo) {
+      gridPaginaPromo.innerHTML = '';
+      if (promocionais.length === 0) {
+        gridPaginaPromo.innerHTML = `<p style="color: var(--ink-secondary); grid-column: 1 / -1; text-align: center; padding: 36px; font-size: 1.15rem;">Nenhuma peça em promoção no momento.</p>`;
+      } else {
+        promocionais.forEach(p => gridPaginaPromo.appendChild(criarCardElemento(p, true, false)));
+      }
+    }
+
+    if (isAdmin || promocionais.length === 0) {
       showcase.classList.add('hidden');
       gridPromo.innerHTML = '';
+      if (dotsWrap) dotsWrap.innerHTML = '';
       return;
     }
 
     showcase.classList.remove('hidden');
     countBadge.innerText = promocionais.length;
     gridPromo.innerHTML = '';
-    promocionais.forEach(p => gridPromo.appendChild(criarCardElemento(p, true)));
+    promocionais.forEach(p => gridPromo.appendChild(criarCardElemento(p, true, true)));
+
+    const totalPosicoes = maxSlideIndexPromo(promocionais.length) + 1;
+    if (dotsWrap) {
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < totalPosicoes; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'promo-dot' + (i === promoSlideIndex ? ' active' : '');
+        btn.setAttribute('aria-label', `Posição ${i + 1} do carrossel de promoções`);
+        btn.onclick = () => irParaSlidePromo(i);
+        dotsWrap.appendChild(btn);
+      }
+    }
+
+    posicionarCarrosselPromo();
   }
 
   function renderProdutos() {
@@ -2333,7 +2579,7 @@
       return;
     }
 
-    filtrados.forEach(p => grid.appendChild(criarCardElemento(p, false)));
+    filtrados.forEach(p => grid.appendChild(criarCardElemento(p, false, false)));
   }
 
   function inspecionarPeca(codigo) {
