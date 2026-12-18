@@ -15,7 +15,7 @@
       --bg-ivory: #FDF9F4;
       --bg-linen: #F5EDE3;
       --bg-card: #FFFFFF;
-      --bg-glass: rgba(253, 249, 244, 0.95);
+      --bg-glass: #FDF9F4;
       --ink-primary: #1F1A17;
       --ink-secondary: #534A43;
       --ink-muted: #867B72;
@@ -40,6 +40,7 @@
       --radius-lg: 20px;
       --shadow-soft: 0 8px 24px rgba(31, 26, 23, 0.06);
       --shadow-card: 0 14px 30px rgba(31, 26, 23, 0.10);
+      --header-offset: 108px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -70,15 +71,15 @@
       text-transform: uppercase;
       padding: 6px 14px;
       font-weight: 600;
+      position: relative;
+      z-index: 130;
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 120;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 125;
+      background: #FDF9F4;
       border-bottom: 1px solid var(--line-gold);
       padding: 12px 24px;
       display: flex;
@@ -86,21 +87,22 @@
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(31, 26, 23, 0.05);
     }
 
     .sticky-cat-bar {
       position: sticky;
-      top: 80px;
-      z-index: 110;
-      background: rgba(253, 249, 244, 0.97);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line-gold);
-      padding: 8px 20px;
+      top: var(--header-offset);
+      z-index: 120;
+      background: #FDF9F4;
+      border-bottom: 1.5px solid var(--line-gold);
+      padding: 9px 20px;
       display: flex;
       gap: 8px;
       align-items: center;
       overflow-x: auto;
       scrollbar-width: thin;
+      box-shadow: 0 6px 18px rgba(31, 26, 23, 0.08);
     }
 
     /* Preview flutuante ao passar o mouse na categoria */
@@ -143,7 +145,7 @@
     .btn-danger { background: var(--danger-bg); border-color: rgba(143, 29, 36, 0.32); color: var(--danger); }
     .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 7px; }
 
-    .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; }
+    .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; position: relative; z-index: 1; }
     .sync-banner { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-soft); }
 
     .banner-showcase { position: relative; background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow-card); }
@@ -246,17 +248,51 @@
     .qty-stepper button { background: transparent; border: none; color: var(--ink-primary); width: 28px; height: 32px; font-size: 1rem; font-weight: 700; cursor: pointer; }
     .qty-stepper span { min-width: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; }
 
-    .how-to-buy-art { margin-top: 34px; background: linear-gradient(135deg, rgba(143, 29, 36, 0.08), #FFFFFF 48%, rgba(27, 77, 62, 0.09)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-soft); }
-    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0 18px; }
-    .step-card { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px; }
-    .step-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--xmas-red); color: #FFFFFF; font-weight: 700; margin-bottom: 8px; }
+    /* Seção Como Comprar alinhada à identidade da LF Joias e ao estilo Revendedora */
+    .how-to-buy-art {
+      margin-top: 34px;
+      background: linear-gradient(135deg, #2A1614 0%, #691218 52%, #1B4D3E 100%);
+      color: #FFF8EC;
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .how-to-buy-art .promo-kicker { color: #E8C97F; }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+    .step-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(232, 201, 127, 0.38);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+    .step-card p { color: #F5EDE3 !important; }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), #E8C97F);
+      color: #2A1614;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
     .shipping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .shipping-box { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 14px 16px; }
+    .shipping-box {
+      background: rgba(27, 22, 18, 0.55);
+      border: 1px solid rgba(232, 201, 127, 0.55);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      color: #FFF8EC;
+    }
+    .shipping-box .promo-kicker { color: #E8C97F; }
 
     /* Seção Quero Ser Revendedora */
     .reseller-section {
       margin-top: 28px;
-      background: linear-gradient(135deg, #2A1614 0%, #5B191E 55%, #1B4D3E 100%);
+      background: linear-gradient(135deg, #2A1614 0%, #691218 52%, #1B4D3E 100%);
       color: #FFF8EC;
       border: 1.5px solid var(--gold);
       border-radius: var(--radius-lg);
@@ -267,14 +303,14 @@
       gap: 28px;
       align-items: center;
     }
-    @media (max-width: 820px) { .reseller-section { grid-template-columns: 1fr; padding: 22px; } }
+    @media (max-width: 820px) { .reseller-section { grid-template-columns: 1fr; padding: 22px; } .how-to-buy-art { padding: 20px; } }
     .reseller-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; color: #E8C97F; font-weight: 700; }
     .reseller-title { font-family: 'Cinzel', Georgia, serif; font-size: 1.95rem; font-weight: 700; line-height: 1.2; margin: 8px 0 12px; color: #FFFFFF; }
     .reseller-benefits { list-style: none; display: grid; gap: 10px; margin: 16px 0 22px; }
     .reseller-benefits li { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(232, 201, 127, 0.35); border-radius: 10px; padding: 10px 14px; font-size: 1.08rem; display: flex; align-items: center; gap: 10px; }
     .reseller-media { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1.5px solid rgba(232, 201, 127, 0.55); box-shadow: 0 16px 36px rgba(0,0,0,0.35); background: #1B1512; }
     .reseller-media img { width: 100%; height: 290px; object-fit: cover; display: block; }
-    .reseller-badge { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(27, 22, 18, 0.82); border: 1px solid var(--gold); color: #FFF8EC; padding: 8px 12px; border-radius: 8px; text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 0.76rem; letter-spacing: 0.12em; }
+    .reseller-badge { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(27, 22, 18, 0.85); border: 1px solid var(--gold); color: #FFF8EC; padding: 8px 12px; border-radius: 8px; text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 0.76rem; letter-spacing: 0.12em; }
 
     .admin-panel { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow-card); }
     .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
@@ -656,30 +692,30 @@
   </section>
 
   <section id="comoComprarSection" class="how-to-buy-art">
-    <div class="promo-kicker">Atendimento &amp; Entrega de Natal</div>
-    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.95rem;font-weight:700;margin-top:4px;">Como Comprar na LF Joias</h2>
-    <p style="font-size:1.1rem;color:var(--ink-secondary);margin-top:4px;">Assim que o pedido é finalizado, <strong>nossa equipe entra em contato</strong> para fazer o fechamento, combinar o pagamento e agendar a entrega.</p>
+    <div class="promo-kicker">✦ Atendimento &amp; Entrega de Natal ✦</div>
+    <h2 class="reseller-title" style="margin-top:6px;">Como Comprar na LF Joias</h2>
+    <p style="font-size:1.12rem;color:#F5EDE3;line-height:1.45;">Assim que o pedido é finalizado, <strong>nossa equipe entra em contato</strong> para fazer o fechamento, combinar o pagamento e agendar a entrega.</p>
 
     <div class="steps-grid">
-      <div class="step-card"><div class="step-num mono">1</div><strong style="font-size:1.15rem;">Escolha suas peças</strong><p style="font-size:0.98rem;color:var(--ink-secondary);margin-top:4px;">Navegue por Promoções, Novidades, categorias, subcategorias ou acabamentos.</p></div>
-      <div class="step-card"><div class="step-num mono">2</div><strong style="font-size:1.15rem;">Faça seu cadastro</strong><p style="font-size:0.98rem;color:var(--ink-secondary);margin-top:4px;">Informe nome, celular e endereço completo (Brutos dependem de liberação da Diretoria).</p></div>
-      <div class="step-card"><div class="step-num mono">3</div><strong style="font-size:1.15rem;">Crie o pedido</strong><p style="font-size:0.98rem;color:var(--ink-secondary);margin-top:4px;">Revise o carrinho, aplique cupom se tiver e envie seu pedido.</p></div>
-      <div class="step-card"><div class="step-num mono">4</div><strong style="font-size:1.15rem;">Aguarde nosso contato</strong><p style="font-size:0.98rem;color:var(--ink-secondary);margin-top:4px;">Fechamos o pedido, confirmamos o pagamento e agendamos a entrega.</p></div>
+      <div class="step-card"><div class="step-num mono">1</div><strong style="font-size:1.18rem;color:#FFFFFF;">Escolha suas peças</strong><p style="font-size:0.98rem;margin-top:4px;">Navegue por Promoções, Novidades, categorias, subcategorias ou acabamentos.</p></div>
+      <div class="step-card"><div class="step-num mono">2</div><strong style="font-size:1.18rem;color:#FFFFFF;">Faça seu cadastro</strong><p style="font-size:0.98rem;margin-top:4px;">Informe nome, celular e endereço completo (Brutos dependem de liberação da Diretoria).</p></div>
+      <div class="step-card"><div class="step-num mono">3</div><strong style="font-size:1.18rem;color:#FFFFFF;">Crie o pedido</strong><p style="font-size:0.98rem;margin-top:4px;">Revise o carrinho, aplique cupom se tiver e envie seu pedido.</p></div>
+      <div class="step-card"><div class="step-num mono">4</div><strong style="font-size:1.18rem;color:#FFFFFF;">Aguarde nosso contato</strong><p style="font-size:0.98rem;margin-top:4px;">Fechamos o pedido, confirmamos o pagamento e agendamos a entrega.</p></div>
     </div>
 
     <div class="shipping-grid">
       <div class="shipping-box">
         <div class="promo-kicker">Limeira — SP</div>
-        <p style="font-size:1.05rem;margin-top:6px;"><strong>Entrega grátis</strong> para compras acima de <strong>R$ 50,00</strong>. Abaixo desse valor, taxa fixa de <strong>R$ 15,00</strong>.</p>
+        <p style="font-size:1.05rem;margin-top:6px;"><strong>Frete grátis</strong> para compras acima de <strong>R$ 100,00</strong>. Abaixo desse valor, taxa fixa de <strong>R$ 15,00</strong>.</p>
       </div>
       <div class="shipping-box">
         <div class="promo-kicker">Fora de Limeira</div>
-        <p style="font-size:1.05rem;margin-top:6px;">Aguarde o contato da nossa equipe para passar os valores dos <strong>Correios (SEDEX ou PAC)</strong>.</p>
+        <p style="font-size:1.05rem;margin-top:6px;"><strong>Frete grátis</strong> a partir de <strong>R$ 300,00</strong>. Abaixo desse valor, aguarde o contato da nossa equipe para os valores dos <strong>Correios (SEDEX ou PAC)</strong>.</p>
       </div>
     </div>
   </section>
 
-  <!-- NOVA SEÇÃO: QUERO SER REVENDEDORA -->
+  <!-- SEÇÃO: QUERO SER REVENDEDORA -->
   <section id="queroSerRevendedoraSection" class="reseller-section">
     <div>
       <div class="reseller-kicker">✦ Oportunidade Exclusiva LF Joias ✦</div>
@@ -693,7 +729,7 @@
       <button type="button" class="btn btn-gold" style="padding:12px 28px;font-size:1.08rem;" onclick="openModal('modalRevendedora')">Cadastre-se agora</button>
     </div>
     <div class="reseller-media">
-      <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80" alt="Maleta cheia de joias LF Joias">
+      <img src="images (1).jfif" alt="Maleta completa de joias LF Joias">
       <div class="reseller-badge">Maleta Completa de Semijoias LF</div>
     </div>
   </section>
@@ -830,7 +866,7 @@
   <div class="modal">
     <div class="modal-header"><h3>Pedido Recebido</h3><button class="close-btn" onclick="closeModal('modalPedidoConfirmado')">&times;</button></div>
     <p style="font-size:1.12rem;font-weight:700;color:var(--xmas-red);margin-bottom:8px;">Código do Pedido: <span class="mono" id="confIdPedido"></span></p>
-    <div class="info-notice">A <strong>equipe LF</strong> vai entrar em contato para fechar o pedido, combinar o pagamento (24h, à vista ou até 3x sem juros) e agendar a entrega.<br><br><strong>Limeira:</strong> grátis acima de R$ 50,00 (senão R$ 15,00). <strong>Fora de Limeira:</strong> aguarde contato para SEDEX ou PAC.</div>
+    <div class="info-notice">A <strong>equipe LF</strong> vai entrar em contato para fechar o pedido, combinar o pagamento (24h, à vista ou até 3x sem juros) e agendar a entrega.<br><br><strong>Limeira:</strong> grátis acima de R$ 100,00 (senão R$ 15,00). <strong>Fora de Limeira:</strong> grátis a partir de R$ 300,00 (abaixo, consulte SEDEX ou PAC).</div>
     <button class="btn btn-gold" style="width:100%;margin-top:16px;" onclick="closeModal('modalPedidoConfirmado')">Entendido</button>
   </div>
 </div>
@@ -1017,12 +1053,13 @@
   }
 
   function ajustarTopBarraCategorias() {
-    const ribbon = document.querySelector('.xmas-ribbon');
     const h = document.getElementById('mainHeader');
     const bar = document.getElementById('stickyCatBar');
     if (h && bar) {
-      const ribbonH = ribbon ? ribbon.offsetHeight : 0;
-      bar.style.top = (ribbonH + h.offsetHeight) + 'px';
+      const headerBottom = Math.max(0, h.getBoundingClientRect().bottom);
+      document.documentElement.style.setProperty('--header-offset', headerBottom + 'px');
+      bar.style.top = headerBottom + 'px';
+      bar.classList.toggle('hidden', isAdmin);
     }
   }
 
@@ -1138,7 +1175,8 @@
     restaurarSessoes(); atualizarFormCadastro(); atualizarVisibilidadeFiltroMetal(); atualizarFiltroSubcategorias(); renderProdutos(); carregarProdutos(false);
   });
 
-  window.addEventListener('load', () => setTimeout(() => window.scrollTo(0, 0), 40));
+  window.addEventListener('load', () => { setTimeout(() => window.scrollTo(0, 0), 40); ajustarTopBarraCategorias(); });
+  window.addEventListener('scroll', ajustarTopBarraCategorias, { passive: true });
 
   window.addEventListener('resize', () => {
     ajustarTopBarraCategorias();
@@ -1617,7 +1655,7 @@
   async function cancelarPedidoAdmin(idPedido) { if (!confirm('Cancelar ' + idPedido + '?')) return; showLoader('Cancelando...'); const d = await pedirApi({ action: 'cancelarPedido', idPedido }); hideLoader(); if (d.status === 'ok') { await carregarPedidos(); await carregarProdutos(true); } }
 
   function abrirJanelaImpressaoHtml(t, h) { const w = window.open('', '_blank', 'width=820,height=900'); if (!w) return alert('Permita pop-ups.'); w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${escapeHtml(t)}</title><style>body{font-family:Georgia,serif;color:#1F1A17;padding:32px;max-width:760px;margin:0 auto}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border-bottom:1px solid #E5DFD5;padding:8px;text-align:left}.aviso,.garantia{background:#FDF9F4;border:1px solid #8F1D24;border-radius:10px;padding:14px;margin-top:16px}@media print{.noprint{display:none}}</style></head><body><button class="noprint" onclick="window.print()" style="padding:8px 16px;background:#8F1D24;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-bottom:14px;">Salvar / Imprimir PDF</button>${h}</body></html>`); w.document.close(); }
-  function gerarPdfPedido(id) { const p = pedidosCache.find(x => x.idPedido === id); if (!p) return; abrirJanelaImpressaoHtml(id, `<h2>Lima Fracaroli Joias — Pedido ${escapeHtml(p.idPedido)}</h2><p><strong>Cliente:</strong> ${escapeHtml(p.cliente)} | <strong>Data:</strong> ${escapeHtml(p.data)}</p><table><thead><tr><th>Código</th><th>Descrição</th><th>Acabamento</th><th>Qtd</th><th>Subtotal</th></tr></thead><tbody>${(p.itens||[]).map(i=>`<tr><td>${escapeHtml(i.codigo)}</td><td>${escapeHtml(i.descricao)}</td><td>${escapeHtml(i.acabamento||'')}</td><td>${Number(i.qtd)}</td><td>R$ ${(Number(i.preco)*Number(i.qtd)).toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table><p><strong>Total:</strong> R$ ${Number(p.total||0).toFixed(2).replace('.',',')}</p><div class="aviso">A equipe LF entra em contato para fechar o pedido (24h, à vista ou até 3x sem juros) e agendar a entrega. Limeira: grátis acima de R$ 50,00 (senão R$ 15,00). Fora de Limeira: SEDEX/PAC sob consulta.</div>`); }
+  function gerarPdfPedido(id) { const p = pedidosCache.find(x => x.idPedido === id); if (!p) return; abrirJanelaImpressaoHtml(id, `<h2>Lima Fracaroli Joias — Pedido ${escapeHtml(p.idPedido)}</h2><p><strong>Cliente:</strong> ${escapeHtml(p.cliente)} | <strong>Data:</strong> ${escapeHtml(p.data)}</p><table><thead><tr><th>Código</th><th>Descrição</th><th>Acabamento</th><th>Qtd</th><th>Subtotal</th></tr></thead><tbody>${(p.itens||[]).map(i=>`<tr><td>${escapeHtml(i.codigo)}</td><td>${escapeHtml(i.descricao)}</td><td>${escapeHtml(i.acabamento||'')}</td><td>${Number(i.qtd)}</td><td>R$ ${(Number(i.preco)*Number(i.qtd)).toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table><p><strong>Total:</strong> R$ ${Number(p.total||0).toFixed(2).replace('.',',')}</p><div class="aviso">A equipe LF entra em contato para fechar o pedido (24h, à vista ou até 3x sem juros) e agendar a entrega. Limeira: grátis acima de R$ 100,00 (senão R$ 15,00). Fora de Limeira: grátis a partir de R$ 300,00 (abaixo, SEDEX/PAC sob consulta).</div>`); }
   function gerarPdfCompraGarantia(id) { const p = pedidosCache.find(x => x.idPedido === id); if (!p) return; abrirJanelaImpressaoHtml(id, `<h2>Lima Fracaroli Joias — Compra &amp; Garantia ${escapeHtml(p.idPedido)}</h2><p><strong>Cliente:</strong> ${escapeHtml(p.cliente)} | <strong>Status:</strong> PAGO</p><table><thead><tr><th>Código</th><th>Peça</th><th>Acabamento</th><th>Qtd</th><th>Valor</th></tr></thead><tbody>${(p.itens||[]).map(i=>`<tr><td>${escapeHtml(i.codigo)}</td><td>${escapeHtml(i.descricao)}</td><td>${escapeHtml(i.acabamento||'')}</td><td>${Number(i.qtd)}</td><td>R$ ${(Number(i.preco)*Number(i.qtd)).toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table><div class="garantia"><strong>Garantia de 1 Ano</strong> (apresentar este PDF). Evite lavar as mãos, banho, praia ou piscina usando as peças.</div>`); }
 
   function toggleCliAuth(m) { cliAuthMode = m; modoCompletarCadastro = false; document.getElementById('tabsCliAuth').classList.remove('hidden'); document.getElementById('groupCliSenha').classList.remove('hidden'); document.getElementById('tabBtnLoginCli').classList.toggle('active', m === 'login'); document.getElementById('tabBtnRegCli').classList.toggle('active', m === 'reg'); document.getElementById('camposObrigatoriosCliente').classList.toggle('hidden', m === 'login'); document.getElementById('btnSubmitCli').innerText = m === 'login' ? 'Entrar' : 'Cadastrar e Entrar'; }
