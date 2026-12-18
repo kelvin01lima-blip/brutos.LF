@@ -552,7 +552,9 @@
         <div id="listaRevendedorasAdmin"></div>
       </div>
     </div>
-  </div><div id="paginaVitrine">
+  </div>
+
+  <div id="paginaVitrine">
     <section id="bannerShowcase" class="banner-showcase hidden" onmouseenter="pausarAutoBanner(true)" onmouseleave="pausarAutoBanner(false)">
       <button type="button" class="banner-arrow prev" onclick="moverBanner(-1)" aria-label="Banner anterior">‹</button>
       <button type="button" class="banner-arrow next" onclick="moverBanner(1)" aria-label="Próximo banner">›</button>
@@ -695,9 +697,7 @@
       <div class="reseller-badge">Maleta Completa de Semijoias LF</div>
     </div>
   </section>
-</div>
-
-<div id="cartBar" class="cart-bar hidden" onclick="abrirModalCarrinho()">
+</div><div id="cartBar" class="cart-bar hidden" onclick="abrirModalCarrinho()">
   <div>
     <span class="mono" style="color:var(--xmas-red);font-weight:700;" id="cartCount">0 itens</span>
     <span style="color:var(--ink-secondary);margin:0 6px;">•</span>
@@ -861,7 +861,6 @@
   const CLIENT_SESSION_KEY = 'clienteCatalogo';
   const CAT_FOTOS_KEY = 'lf_joias_cat_fotos_v1';
   const REVENDEDORAS_KEY = 'lf_joias_revendedoras_v1';
-  const ADMIN_PASS_KEY_VALUE = '123456';
   const CATEGORIAS_LISTA = ['Brinco', 'Colar', 'Pulseira', 'Anel', 'Conjunto', 'Tornozeleira', 'Pingente', 'Outros'];
 
   let SUBCATEGORIAS_MAP = {
@@ -904,6 +903,23 @@
   let filtroMetalAtivo = '';
   let metalSelecionadoPorCard = {};
   let indiceFotoPorVariante = {};
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeStorageSet(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch (_) { return false; }
+  }
+
+  function safeStorageRemove(key) {
+    try { localStorage.removeItem(key); } catch (_) {}
+  }
 
   function carregarDadosLocaisExtras() {
     try { catFotosCache = JSON.parse(localStorage.getItem(CAT_FOTOS_KEY) || '{}') || {}; } catch (_) { catFotosCache = {}; }
@@ -949,13 +965,13 @@
     const f = input.files[0]; if (!f) return;
     const b64 = await comprimirArquivoImagem(f, 500, 0.78);
     catFotosCache[cat] = b64;
-    try { localStorage.setItem(CAT_FOTOS_KEY, JSON.stringify(catFotosCache)); } catch (_) { alert('Memória cheia no navegador. Tente uma imagem menor.'); }
+    if (!safeStorageSet(CAT_FOTOS_KEY, JSON.stringify(catFotosCache))) alert('Memória cheia no navegador. Tente uma imagem menor.');
     renderConfigFotosCategoriasAdmin();
   }
 
   function removerFotoCategoriaAdmin(cat) {
     delete catFotosCache[cat];
-    try { localStorage.setItem(CAT_FOTOS_KEY, JSON.stringify(catFotosCache)); } catch (_) {}
+    safeStorageSet(CAT_FOTOS_KEY, JSON.stringify(catFotosCache));
     renderConfigFotosCategoriasAdmin();
   }
 
@@ -975,7 +991,7 @@
     if (!nome || !cpf || !idade || !telefone || !endereco || !motivo) return alert('Preencha todos os campos obrigatórios.');
     const novo = { id: 'REV-' + Date.now(), data: new Date().toLocaleDateString('pt-BR'), nome, cpf, idade, telefone, endereco, motivo };
     revendedorasCache.unshift(novo);
-    try { localStorage.setItem(REVENDEDORAS_KEY, JSON.stringify(revendedorasCache)); } catch (_) {}
+    safeStorageSet(REVENDEDORAS_KEY, JSON.stringify(revendedorasCache));
     ['revNome','revCpf','revIdade','revTelefone','revEndereco','revMotivo'].forEach(id => document.getElementById(id).value = '');
     closeModal('modalRevendedora');
     alert('Cadastro enviado com sucesso! Nossa equipe entrará em contato em breve.');
@@ -989,13 +1005,13 @@
     div.innerHTML = revendedorasCache.map(r => `
       <div class="cliente-card">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <strong style="font-size:1.15rem;color:var(--xmas-red);">${r.nome} (${r.idade} anos)</strong>
-          <span class="mono" style="font-size:0.85rem;color:var(--ink-muted);">${r.data}</span>
+          <strong style="font-size:1.15rem;color:var(--xmas-red);">${escapeHtml(r.nome)} (${escapeHtml(r.idade)} anos)</strong>
+          <span class="mono" style="font-size:0.85rem;color:var(--ink-muted);">${escapeHtml(r.data)}</span>
         </div>
         <div style="font-size:0.95rem;color:var(--ink-secondary);margin:4px 0;">
-          <strong>CPF:</strong> ${r.cpf} | <strong>Tel:</strong> ${r.telefone}<br>
-          <strong>Endereço:</strong> ${r.endereco}<br>
-          <strong>Motivo:</strong> ${r.motivo}
+          <strong>CPF:</strong> ${escapeHtml(r.cpf)} | <strong>Tel:</strong> ${escapeHtml(r.telefone)}<br>
+          <strong>Endereço:</strong> ${escapeHtml(r.endereco)}<br>
+          <strong>Motivo:</strong> ${escapeHtml(r.motivo)}
         </div>
       </div>`).join('');
   }
@@ -1083,7 +1099,7 @@
       if (adminSalvo && adminSalvo.logado === true) {
         const exp = Number(adminSalvo.expiresAt || 0);
         if (!exp || exp > Date.now()) { isAdmin = true; adminToken = String(adminSalvo.token || ''); adminExpiresAt = exp; }
-        else localStorage.removeItem(ADMIN_SESSION_KEY);
+        else safeStorageRemove(ADMIN_SESSION_KEY);
       }
     } catch (_) {}
     try { const cliSalvo = JSON.parse(localStorage.getItem(CLIENT_SESSION_KEY) || 'null'); if (cliSalvo && cliSalvo.nome) clienteLogado = cliSalvo; } catch (_) {}
@@ -1266,7 +1282,6 @@
     const p = Object.assign({}, payload);
     if (isAdmin && p.action !== 'adminLogin') {
       if (adminToken && (!adminExpiresAt || adminExpiresAt > Date.now())) p.token = adminToken;
-      else if (!p.adminSenha) p.adminSenha = ADMIN_PASS_KEY_VALUE;
     }
     return JSON.parse(await (await fetch(API_URL, { method: 'POST', redirect: 'follow', body: JSON.stringify(p) })).text());
   }
@@ -1297,7 +1312,7 @@
     if (!bannersCache.length) { sec.classList.add('hidden'); sw.innerHTML = ''; dw.innerHTML = ''; return; }
     sec.classList.remove('hidden');
     if (bannerIndexAtual >= bannersCache.length) bannerIndexAtual = 0;
-    sw.innerHTML = bannersCache.map((b, i) => `<div class="banner-slide ${i === bannerIndexAtual ? 'active' : ''}"><img src="${b.imagemUrl}" alt="${b.titulo || 'Banner LF'}">${b.titulo ? `<div class="banner-caption"><div style="font-size:1.35rem;font-weight:700;">${b.titulo}</div></div>` : ''}</div>`).join('');
+    sw.innerHTML = bannersCache.map((b, i) => `<div class="banner-slide ${i === bannerIndexAtual ? 'active' : ''}"><img src="${b.imagemUrl}" alt="${escapeHtml(b.titulo || 'Banner LF')}">${b.titulo ? `<div class="banner-caption"><div style="font-size:1.35rem;font-weight:700;">${escapeHtml(b.titulo)}</div></div>` : ''}</div>`).join('');
     dw.innerHTML = bannersCache.map((_, i) => `<button type="button" class="banner-dot ${i === bannerIndexAtual ? 'active' : ''}" onclick="irParaBanner(${i})"></button>`).join('');
     iniciarAutoBanner();
   }
@@ -1316,7 +1331,7 @@
       const data = await pedirApi(null);
       if (data && data.status === 'ok' && Array.isArray(data.produtos)) {
         produtos = data.produtos;
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify(produtos)); } catch (_) {}
+        safeStorageSet(CACHE_KEY, JSON.stringify(produtos));
         aplicarConfigSitePublica(data); setSyncBanner(''); atualizarFiltroSubcategorias(); renderProdutos();
       } else { setSyncBanner('Não foi possível sincronizar o catálogo agora.'); if (mostrarAlertaErro) alert('Falha ao sincronizar.'); }
     } catch (_) { setSyncBanner('Não foi possível sincronizar o catálogo agora.'); if (mostrarAlertaErro) alert('Falha ao sincronizar.'); } finally { hideLoader(); }
@@ -1336,18 +1351,18 @@
     if (irPromo) card.addEventListener('click', () => navegarPagina('promocoes'));
     card.innerHTML = `
       <div class="media-frame" onclick="${irPromo ? `event.stopPropagation(); navegarPagina('promocoes');` : `inspecionarPeca('${p.codigo}')`}">
-        <img src="${varAtual.foto}" alt="${p.codigo}">
-        ${mostrarSeloPromo ? `<span class="variant-badge promo">${cfg.promoTag}</span>` : `<span class="variant-badge ${metalAtivo === 'Prata' ? 'silver' : 'gold'}">${linhaProd === 'Banhada' ? metalAtivo : 'Bruto'}</span>`}
+        <img src="${varAtual.foto}" alt="${escapeHtml(p.codigo)}">
+        ${mostrarSeloPromo ? `<span class="variant-badge promo">${escapeHtml(cfg.promoTag)}</span>` : `<span class="variant-badge ${metalAtivo === 'Prata' ? 'silver' : 'gold'}">${linhaProd === 'Banhada' ? metalAtivo : 'Bruto'}</span>`}
         ${varAtual.fotos.length > 1 ? `<div class="photo-pager" onclick="event.stopPropagation()"><button type="button" onclick="mudarFotoCard('${p.codigo}', '${varAtual.metalKey}', -1, event)">‹</button><span class="mono">${varAtual.fotoIndex + 1}/${varAtual.fotos.length}</span><button type="button" onclick="mudarFotoCard('${p.codigo}', '${varAtual.metalKey}', 1, event)">›</button></div>` : ''}
         <span class="zoom-pill">${irPromo ? 'Ver promoções' : 'Ver foto'}</span>
       </div>
       <div class="card-body">
         <div>
-          <div class="meta-top"><span class="code-tag mono">${p.codigo}</span><span class="cat-tag">${catLabel}</span></div>
-          <div class="desc" onclick="${irPromo ? `event.stopPropagation(); navegarPagina('promocoes');` : `inspecionarPeca('${p.codigo}')`}">${p.descricao}</div>
+          <div class="meta-top"><span class="code-tag mono">${escapeHtml(p.codigo)}</span><span class="cat-tag">${escapeHtml(catLabel)}</span></div>
+          <div class="desc" onclick="${irPromo ? `event.stopPropagation(); navegarPagina('promocoes');` : `inspecionarPeca('${p.codigo}')`}">${escapeHtml(p.descricao)}</div>
         </div>
         <div>
-          ${linhaProd === 'Banhada' ? `<div class="plating-box" onclick="event.stopPropagation()"><div class="metal-switch ${temAmbos ? '' : 'single'}">${cfg.temDourado ? `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Dourado')">Dourado</button>` : ''}${cfg.temPrata ? `<button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Prata')">Prata</button>` : ''}</div><div class="banho-spec"><span>Banho:</span><strong style="color:var(--ink-primary);">${varAtual.banho}</strong></div></div>` : ''}
+          ${linhaProd === 'Banhada' ? `<div class="plating-box" onclick="event.stopPropagation()"><div class="metal-switch ${temAmbos ? '' : 'single'}">${cfg.temDourado ? `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Dourado')">Dourado</button>` : ''}${cfg.temPrata ? `<button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Prata')">Prata</button>` : ''}</div><div class="banho-spec"><span>Banho:</span><strong style="color:var(--ink-primary);">${escapeHtml(varAtual.banho)}</strong></div></div>` : ''}
           <div class="price-row">
             <div class="price-stack">${varAtual.precoAntigo !== null ? `<span class="price-old mono">R$ ${varAtual.precoAntigo.toFixed(2).replace('.', ',')}</span>` : ''}<span class="price mono ${varAtual.emPromo ? 'promo-price' : ''}">R$ ${varAtual.preco.toFixed(2).replace('.', ',')}</span></div>
             <span class="avail ${semEstoque ? 'out' : ''}">${isAdmin ? `${varAtual.estoque} em estoque` : (semEstoque ? 'Esgotado' : 'Disponível')}</span>
@@ -1482,7 +1497,7 @@
       const data = await pedirApi({ action: 'adminLogin', credential: pass, adminSenha: pass });
       if (data && (data.status === 'ok' || data.ok === true) && data.token) {
         isAdmin = true; adminToken = String(data.token); adminExpiresAt = Number(data.expiresAt || (Date.now() + 8 * 60 * 60 * 1000));
-        try { localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ logado: true, token: adminToken, expiresAt: adminExpiresAt })); } catch (_) {}
+        safeStorageSet(ADMIN_SESSION_KEY, JSON.stringify({ logado: true, token: adminToken, expiresAt: adminExpiresAt }));
         closeModal('modalLoginAdmin'); restaurarSessoes(); renderProdutos(); return;
       }
       alert((data && data.message) || 'Acesso negado.');
@@ -1591,19 +1606,19 @@
   }
   function popularFiltroClientesPedidos() {
     const sel = document.getElementById('filtroClientePedido'), nomes = [...new Set(pedidosCache.map(p => p.cliente).filter(Boolean))].sort();
-    sel.innerHTML = '<option value="">Todos os Clientes</option>' + nomes.map(n => `<option value="${n}">${n}</option>`).join('');
+    sel.innerHTML = '<option value="">Todos os Clientes</option>' + nomes.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
   }
   function renderPedidosAdmin() {
     const div = document.getElementById('listaPedidos'), fSt = document.getElementById('filtroStatusPedido').value, fCli = document.getElementById('filtroClientePedido').value;
     const list = pedidosCache.filter(ped => (!fCli || ped.cliente === fCli) && (fSt !== 'Em Aberto' || statusEhAberto(ped.status)) && (fSt !== 'Finalizado' || statusEhFinalizado(ped.status)) && (fSt !== 'Cancelado' || ped.status === 'Cancelado'));
-    div.innerHTML = list.length ? list.map(ped => `<div class="pedido-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong><span class="mono" style="color:var(--xmas-red);">${ped.idPedido}</span> — ${ped.cliente}</strong><span class="status-badge status-${ped.status}">${statusEhFinalizado(ped.status) ? 'Finalizado (Pago)' : ped.status}</span></div><div style="font-size:0.95rem;color:var(--ink-secondary);margin:6px 0;">${ped.data} | ${ped.whatsapp || '-'} | ${ped.endereco || '-'} ${ped.cupomCodigo ? `| <strong>Cupom: ${ped.cupomCodigo}</strong>` : ''}</div><ul style="margin-left:18px;margin-bottom:8px;">${(ped.itens || []).map(i => `<li><strong>${i.codigo}</strong> — ${i.descricao} [${i.acabamento || 'Padrão'}] (${i.qtd}x R$ ${Number(i.preco).toFixed(2).replace('.', ',')})</li>`).join('')}</ul><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><strong class="mono">Total: R$ ${Number(ped.total || 0).toFixed(2).replace('.', ',')}</strong><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-surface btn-sm" onclick="gerarPdfPedido('${ped.idPedido}')">PDF Pedido</button>${statusEhFinalizado(ped.status) ? `<button class="btn btn-gold btn-sm" onclick="gerarPdfCompraGarantia('${ped.idPedido}')">PDF Compra + Garantia</button>` : ''}${!statusEhFinalizado(ped.status) && ped.status !== 'Cancelado' ? `<button class="btn btn-success btn-sm" onclick="marcarPedidoPago('${ped.idPedido}')">Marcar Pago</button>` : ''}${ped.status !== 'Cancelado' ? `<button class="btn btn-danger btn-sm" onclick="cancelarPedidoAdmin('${ped.idPedido}')">Cancelar</button>` : ''}</div></div></div>`).join('') : '<p>Nenhum pedido.</p>';
+    div.innerHTML = list.length ? list.map(ped => `<div class="pedido-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong><span class="mono" style="color:var(--xmas-red);">${escapeHtml(ped.idPedido)}</span> — ${escapeHtml(ped.cliente)}</strong><span class="status-badge status-${escapeHtml(ped.status)}">${statusEhFinalizado(ped.status) ? 'Finalizado (Pago)' : escapeHtml(ped.status)}</span></div><div style="font-size:0.95rem;color:var(--ink-secondary);margin:6px 0;">${escapeHtml(ped.data)} | ${escapeHtml(ped.whatsapp || '-')} | ${escapeHtml(ped.endereco || '-')} ${ped.cupomCodigo ? `| <strong>Cupom: ${escapeHtml(ped.cupomCodigo)}</strong>` : ''}</div><ul style="margin-left:18px;margin-bottom:8px;">${(ped.itens || []).map(i => `<li><strong>${escapeHtml(i.codigo)}</strong> — ${escapeHtml(i.descricao)} [${escapeHtml(i.acabamento || 'Padrão')}] (${Number(i.qtd)}x R$ ${Number(i.preco).toFixed(2).replace('.', ',')})</li>`).join('')}</ul><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><strong class="mono">Total: R$ ${Number(ped.total || 0).toFixed(2).replace('.', ',')}</strong><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-surface btn-sm" onclick="gerarPdfPedido('${ped.idPedido}')">PDF Pedido</button>${statusEhFinalizado(ped.status) ? `<button class="btn btn-gold btn-sm" onclick="gerarPdfCompraGarantia('${ped.idPedido}')">PDF Compra + Garantia</button>` : ''}${!statusEhFinalizado(ped.status) && ped.status !== 'Cancelado' ? `<button class="btn btn-success btn-sm" onclick="marcarPedidoPago('${ped.idPedido}')">Marcar Pago</button>` : ''}${ped.status !== 'Cancelado' ? `<button class="btn btn-danger btn-sm" onclick="cancelarPedidoAdmin('${ped.idPedido}')">Cancelar</button>` : ''}</div></div></div>`).join('') : '<p>Nenhum pedido.</p>';
   }
   async function marcarPedidoPago(idPedido) { const f = prompt('Forma de pagamento:', 'À vista ou em até 3x sem juros no cartão'); if (f === null) return; showLoader('Atualizando...'); const d = await pedirApi({ action: 'updatePedido', idPedido, novoStatus: 'Pago', formaPagamento: f }); hideLoader(); if (d.status === 'ok') { await carregarPedidos(); gerarPdfCompraGarantia(idPedido); } }
   async function cancelarPedidoAdmin(idPedido) { if (!confirm('Cancelar ' + idPedido + '?')) return; showLoader('Cancelando...'); const d = await pedirApi({ action: 'cancelarPedido', idPedido }); hideLoader(); if (d.status === 'ok') { await carregarPedidos(); await carregarProdutos(true); } }
 
-  function abrirJanelaImpressaoHtml(t, h) { const w = window.open('', '_blank', 'width=820,height=900'); if (!w) return alert('Permita pop-ups.'); w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${t}</title><style>body{font-family:Georgia,serif;color:#1F1A17;padding:32px;max-width:760px;margin:0 auto}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border-bottom:1px solid #E5DFD5;padding:8px;text-align:left}.aviso,.garantia{background:#FDF9F4;border:1px solid #8F1D24;border-radius:10px;padding:14px;margin-top:16px}@media print{.noprint{display:none}}</style></head><body><button class="noprint" onclick="window.print()" style="padding:8px 16px;background:#8F1D24;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-bottom:14px;">Salvar / Imprimir PDF</button>${h}</body></html>`); w.document.close(); }
-  function gerarPdfPedido(id) { const p = pedidosCache.find(x => x.idPedido === id); if (!p) return; abrirJanelaImpressaoHtml(id, `<h2>Lima Fracaroli Joias — Pedido ${p.idPedido}</h2><p><strong>Cliente:</strong> ${p.cliente} | <strong>Data:</strong> ${p.data}</p><table><thead><tr><th>Código</th><th>Descrição</th><th>Acabamento</th><th>Qtd</th><th>Subtotal</th></tr></thead><tbody>${(p.itens||[]).map(i=>`<tr><td>${i.codigo}</td><td>${i.descricao}</td><td>${i.acabamento||''}</td><td>${i.qtd}</td><td>R$ ${(Number(i.preco)*Number(i.qtd)).toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table><p><strong>Total:</strong> R$ ${Number(p.total||0).toFixed(2).replace('.',',')}</p><div class="aviso">A equipe LF entra em contato para fechar o pedido (24h, à vista ou até 3x sem juros) e agendar a entrega. Limeira: grátis acima de R$ 50,00 (senão R$ 15,00). Fora de Limeira: SEDEX/PAC sob consulta.</div>`); }
-  function gerarPdfCompraGarantia(id) { const p = pedidosCache.find(x => x.idPedido === id); if (!p) return; abrirJanelaImpressaoHtml(id, `<h2>Lima Fracaroli Joias — Compra & Garantia ${p.idPedido}</h2><p><strong>Cliente:</strong> ${p.cliente} | <strong>Status:</strong> PAGO</p><table><thead><tr><th>Código</th><th>Peça</th><th>Acabamento</th><th>Qtd</th><th>Valor</th></tr></thead><tbody>${(p.itens||[]).map(i=>`<tr><td>${i.codigo}</td><td>${i.descricao}</td><td>${i.acabamento||''}</td><td>${i.qtd}</td><td>R$ ${(Number(i.preco)*Number(i.qtd)).toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table><div class="garantia"><strong>Garantia de 1 Ano</strong> (apresentar este PDF). Evite lavar as mãos, banho, praia ou piscina usando as peças.</div>`); }
+  function abrirJanelaImpressaoHtml(t, h) { const w = window.open('', '_blank', 'width=820,height=900'); if (!w) return alert('Permita pop-ups.'); w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${escapeHtml(t)}</title><style>body{font-family:Georgia,serif;color:#1F1A17;padding:32px;max-width:760px;margin:0 auto}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border-bottom:1px solid #E5DFD5;padding:8px;text-align:left}.aviso,.garantia{background:#FDF9F4;border:1px solid #8F1D24;border-radius:10px;padding:14px;margin-top:16px}@media print{.noprint{display:none}}</style></head><body><button class="noprint" onclick="window.print()" style="padding:8px 16px;background:#8F1D24;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-bottom:14px;">Salvar / Imprimir PDF</button>${h}</body></html>`); w.document.close(); }
+  function gerarPdfPedido(id) { const p = pedidosCache.find(x => x.idPedido === id); if (!p) return; abrirJanelaImpressaoHtml(id, `<h2>Lima Fracaroli Joias — Pedido ${escapeHtml(p.idPedido)}</h2><p><strong>Cliente:</strong> ${escapeHtml(p.cliente)} | <strong>Data:</strong> ${escapeHtml(p.data)}</p><table><thead><tr><th>Código</th><th>Descrição</th><th>Acabamento</th><th>Qtd</th><th>Subtotal</th></tr></thead><tbody>${(p.itens||[]).map(i=>`<tr><td>${escapeHtml(i.codigo)}</td><td>${escapeHtml(i.descricao)}</td><td>${escapeHtml(i.acabamento||'')}</td><td>${Number(i.qtd)}</td><td>R$ ${(Number(i.preco)*Number(i.qtd)).toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table><p><strong>Total:</strong> R$ ${Number(p.total||0).toFixed(2).replace('.',',')}</p><div class="aviso">A equipe LF entra em contato para fechar o pedido (24h, à vista ou até 3x sem juros) e agendar a entrega. Limeira: grátis acima de R$ 50,00 (senão R$ 15,00). Fora de Limeira: SEDEX/PAC sob consulta.</div>`); }
+  function gerarPdfCompraGarantia(id) { const p = pedidosCache.find(x => x.idPedido === id); if (!p) return; abrirJanelaImpressaoHtml(id, `<h2>Lima Fracaroli Joias — Compra &amp; Garantia ${escapeHtml(p.idPedido)}</h2><p><strong>Cliente:</strong> ${escapeHtml(p.cliente)} | <strong>Status:</strong> PAGO</p><table><thead><tr><th>Código</th><th>Peça</th><th>Acabamento</th><th>Qtd</th><th>Valor</th></tr></thead><tbody>${(p.itens||[]).map(i=>`<tr><td>${escapeHtml(i.codigo)}</td><td>${escapeHtml(i.descricao)}</td><td>${escapeHtml(i.acabamento||'')}</td><td>${Number(i.qtd)}</td><td>R$ ${(Number(i.preco)*Number(i.qtd)).toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table><div class="garantia"><strong>Garantia de 1 Ano</strong> (apresentar este PDF). Evite lavar as mãos, banho, praia ou piscina usando as peças.</div>`); }
 
   function toggleCliAuth(m) { cliAuthMode = m; modoCompletarCadastro = false; document.getElementById('tabsCliAuth').classList.remove('hidden'); document.getElementById('groupCliSenha').classList.remove('hidden'); document.getElementById('tabBtnLoginCli').classList.toggle('active', m === 'login'); document.getElementById('tabBtnRegCli').classList.toggle('active', m === 'reg'); document.getElementById('camposObrigatoriosCliente').classList.toggle('hidden', m === 'login'); document.getElementById('btnSubmitCli').innerText = m === 'login' ? 'Entrar' : 'Cadastrar e Entrar'; }
   function clienteTemDadosCompletos(c) { return Boolean(c && c.whatsapp && c.rua && c.cep && c.cidade && c.estado); }
@@ -1615,7 +1630,7 @@
     if (modoCompletarCadastro && clienteLogado) {
       if (!whatsapp || !rua || !cep || !cidade || !estado) return alert('Preencha todos os campos.');
       showLoader('Salvando...'); const d = await pedirApi({ action: 'completarDadosCliente', nome: clienteLogado.nome, whatsapp, rua, cep, cidade, estado }); hideLoader();
-      if (d.status === 'ok') { clienteLogado = Object.assign({}, clienteLogado, { whatsapp, rua, cep, cidade, estado }); localStorage.setItem(CLIENT_SESSION_KEY, JSON.stringify(clienteLogado)); closeModal('modalCliente'); atualizarHeaderUsuario(); } return;
+      if (d.status === 'ok') { clienteLogado = Object.assign({}, clienteLogado, { whatsapp, rua, cep, cidade, estado }); safeStorageSet(CLIENT_SESSION_KEY, JSON.stringify(clienteLogado)); closeModal('modalCliente'); atualizarHeaderUsuario(); } return;
     }
     if (!senha) return alert('Preencha senha.');
     showLoader('Entrando...');
@@ -1623,14 +1638,14 @@
     hideLoader();
     if (d.status === 'ok') {
       clienteLogado = { id: d.id || '', nome: d.nome || nome, whatsapp: d.whatsapp || whatsapp, rua: d.rua || rua, cep: d.cep || cep, cidade: d.cidade || cidade, estado: d.estado || estado, brutosLiberado: Boolean(d.brutosLiberado) };
-      localStorage.setItem(CLIENT_SESSION_KEY, JSON.stringify(clienteLogado));
+      safeStorageSet(CLIENT_SESSION_KEY, JSON.stringify(clienteLogado));
       closeModal('modalCliente'); atualizarHeaderUsuario(); atualizarEstadoBrutosUI();
       if (!clienteTemDadosCompletos(clienteLogado)) abrirCompletarCadastroCliente(clienteLogado);
     } else alert(d.message);
   }
 
   function atualizarHeaderUsuario() { if (isAdmin) return; if (clienteLogado) { document.getElementById('userGreeting').innerText = 'Olá, ' + clienteLogado.nome; document.getElementById('btnClienteAuth').classList.add('hidden'); document.getElementById('btnLogout').classList.remove('hidden'); } else { document.getElementById('userGreeting').innerText = ''; document.getElementById('btnClienteAuth').classList.remove('hidden'); document.getElementById('btnLogout').classList.add('hidden'); } ajustarTopBarraCategorias(); }
-  function logout() { isAdmin = false; adminToken = ''; adminExpiresAt = 0; clienteLogado = null; localStorage.removeItem(ADMIN_SESSION_KEY); localStorage.removeItem(CLIENT_SESSION_KEY); restaurarSessoes(); renderProdutos(); }
+  function logout() { isAdmin = false; adminToken = ''; adminExpiresAt = 0; clienteLogado = null; safeStorageRemove(ADMIN_SESSION_KEY); safeStorageRemove(CLIENT_SESSION_KEY); restaurarSessoes(); renderProdutos(); }
 
   async function carregarClientesAdmin() {
     const div = document.getElementById('listaClientesAdmin'); div.innerHTML = '<p>Carregando clientes...</p>';
@@ -1645,7 +1660,7 @@
     div.innerHTML = clientesCache.map(cli => {
       const lib = clienteTemBrutosLiberados(cli);
       const contatoKey = (cli.nome || cli.whatsapp || cli.id || '').replace(/'/g, "\\'");
-      return `<div class="cliente-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong style="font-size:1.15rem;color:var(--xmas-red);">${cli.nome}</strong><div style="font-size:0.95rem;color:var(--ink-secondary);">${cli.whatsapp || '-'} • ${cli.cidade || '-'}/${cli.estado || '-'}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn ${lib ? 'btn-success' : 'btn-ghost'} btn-sm" onclick="alternarBrutosCliente('${contatoKey}', ${!lib})">${lib ? 'Brutos Liberados ✓' : 'Liberar Brutos'}</button><button class="btn btn-surface btn-sm" onclick="prepararEdicaoCliente('${contatoKey}')">Editar</button></div></div></div>`;
+      return `<div class="cliente-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong style="font-size:1.15rem;color:var(--xmas-red);">${escapeHtml(cli.nome)}</strong><div style="font-size:0.95rem;color:var(--ink-secondary);">${escapeHtml(cli.whatsapp || '-')} • ${escapeHtml(cli.cidade || '-')}/${escapeHtml(cli.estado || '-')}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn ${lib ? 'btn-success' : 'btn-ghost'} btn-sm" onclick="alternarBrutosCliente('${contatoKey}', ${!lib})">${lib ? 'Brutos Liberados ✓' : 'Liberar Brutos'}</button><button class="btn btn-surface btn-sm" onclick="prepararEdicaoCliente('${contatoKey}')">Editar</button></div></div></div>`;
     }).join('');
   }
 
@@ -1691,13 +1706,13 @@
   }
 
   function renderCuponsAdmin() {
-    document.getElementById('listaCuponsAdmin').innerHTML = cuponsCache.map(c => `<div class="cart-item"><div><strong class="mono">${c.codigo}</strong> — ${c.percentual}%</div><div style="display:flex;gap:6px;"><button class="btn btn-surface btn-sm" onclick="filtrarPorCupom('${c.codigo}')">Ver Vendas</button><button class="btn btn-danger btn-sm" onclick="excluirCupomAdmin('${c.codigo}')">Excluir</button></div></div>`).join('') || '<p>Nenhum cupom.</p>';
+    document.getElementById('listaCuponsAdmin').innerHTML = cuponsCache.map(c => `<div class="cart-item"><div><strong class="mono">${escapeHtml(c.codigo)}</strong> — ${Number(c.percentual)}%</div><div style="display:flex;gap:6px;"><button class="btn btn-surface btn-sm" onclick="filtrarPorCupom('${c.codigo}')">Ver Vendas</button><button class="btn btn-danger btn-sm" onclick="excluirCupomAdmin('${c.codigo}')">Excluir</button></div></div>`).join('') || '<p>Nenhum cupom.</p>';
     const sel = document.getElementById('filtroCupomVendas');
     if (sel) {
       const atual = sel.value;
       const todosCodigos = new Set(cuponsCache.map(c => String(c.codigo || '').toUpperCase()));
       pedidosCache.forEach(p => { if (p.cupomCodigo) todosCodigos.add(String(p.cupomCodigo).toUpperCase()); });
-      sel.innerHTML = '<option value="">Todos os Cupons</option>' + Array.from(todosCodigos).sort().map(c => `<option value="${c}">${c}</option>`).join('');
+      sel.innerHTML = '<option value="">Todos os Cupons</option>' + Array.from(todosCodigos).sort().map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       if (atual) sel.value = atual;
     }
   }
@@ -1723,11 +1738,11 @@
     lista.innerHTML = vendas.length ? vendas.map(p => `
       <div class="pedido-card" style="padding:10px 14px;">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-          <span><strong class="mono" style="color:var(--xmas-red);">${p.idPedido}</strong> — ${p.cliente}</span>
-          <span class="mono"><strong>Cupom: ${p.cupomCodigo}</strong></span>
+          <span><strong class="mono" style="color:var(--xmas-red);">${escapeHtml(p.idPedido)}</strong> — ${escapeHtml(p.cliente)}</span>
+          <span class="mono"><strong>Cupom: ${escapeHtml(p.cupomCodigo)}</strong></span>
         </div>
         <div style="font-size:0.9rem;color:var(--ink-secondary);margin-top:4px;display:flex;justify-content:space-between;flex-wrap:wrap;">
-          <span>${p.data} • Status: ${p.status}</span>
+          <span>${escapeHtml(p.data)} • Status: ${escapeHtml(p.status)}</span>
           <strong class="mono" style="color:var(--ink-primary);">R$ ${Number(p.total || 0).toFixed(2).replace('.', ',')}</strong>
         </div>
       </div>`).join('') : '<p style="color:var(--ink-secondary);">Nenhuma venda registrada para este cupom.</p>';
@@ -1737,7 +1752,7 @@
   async function excluirCupomAdmin(codigo) { showLoader('Excluindo...'); await pedirApi({ action: 'deleteCupom', codigo }); hideLoader(); await carregarCuponsAdmin(); }
 
   async function carregarConfigSiteAdmin() { document.getElementById('configInstaUrl').value = instagramUrl || ''; renderBannersAdmin(); renderConfigFotosCategoriasAdmin(); }
-  function renderBannersAdmin() { document.getElementById('listaBannersAdmin').innerHTML = bannersCache.map(b => `<div class="cart-item"><div style="display:flex;align-items:center;gap:12px;"><img src="${b.imagemUrl}" style="width:90px;height:48px;object-fit:cover;border-radius:6px;"><strong>${b.titulo || 'Banner'}</strong></div><button class="btn btn-danger btn-sm" onclick="excluirBannerAdmin('${b.id}')">Remover</button></div>`).join('') || '<p>Nenhum banner.</p>'; }
+  function renderBannersAdmin() { document.getElementById('listaBannersAdmin').innerHTML = bannersCache.map(b => `<div class="cart-item"><div style="display:flex;align-items:center;gap:12px;"><img src="${b.imagemUrl}" style="width:90px;height:48px;object-fit:cover;border-radius:6px;"><strong>${escapeHtml(b.titulo || 'Banner')}</strong></div><button class="btn btn-danger btn-sm" onclick="excluirBannerAdmin('${b.id}')">Remover</button></div>`).join('') || '<p>Nenhum banner.</p>'; }
   async function salvarConfigInsta() { const url = document.getElementById('configInstaUrl').value.trim(); showLoader('Salvando...'); const d = await pedirApi({ action: 'saveConfigSite', instagramUrl: url }); hideLoader(); if (d.status === 'ok') { instagramUrl = url; aplicarConfigSitePublica({ instagramUrl }); alert('Instagram salvo!'); } }
   async function adicionarBannerAdmin() { if (bannersCache.length >= 3) return alert('Limite de 3 banners no topo.'); if (!b64BannerNovo) return alert('Escolha uma imagem.'); showLoader('Publicando...'); const d = await pedirApi({ action: 'addBanner', titulo: document.getElementById('bannerTitulo').value.trim(), imagemBase64: b64BannerNovo }); hideLoader(); if (d.status === 'ok') { b64BannerNovo = ''; document.getElementById('bannerTitulo').value = ''; document.getElementById('prevBanner').classList.add('hidden'); await carregarProdutos(true); renderBannersAdmin(); } }
   async function excluirBannerAdmin(id) { showLoader('Removendo...'); await pedirApi({ action: 'deleteBanner', id }); hideLoader(); await carregarProdutos(true); renderBannersAdmin(); }
@@ -1756,7 +1771,7 @@
     const ld = document.getElementById('linhaDescontoCupom');
     if (cupomAplicado && desc > 0) { ld.classList.remove('hidden'); document.getElementById('labelCupomAplicado').innerText = `${cupomAplicado.codigo} -${pct}%`; document.getElementById('modalCartDesconto').innerText = '- R$ ' + desc.toFixed(2).replace('.', ','); } else ld.classList.add('hidden');
     document.getElementById('modalCartTotal').innerText = 'R$ ' + tot.toFixed(2).replace('.', ',');
-    document.getElementById('cartItemsList').innerHTML = carrinho.map(i => `<div class="cart-item"><div><strong class="mono" style="color:var(--xmas-red);">${i.codigo}</strong> — ${i.descricao}<br><span style="color:var(--ink-secondary);">${i.acabamento} • ${i.qtd}x R$ ${i.preco.toFixed(2).replace('.', ',')}</span></div><div style="display:flex;align-items:center;gap:6px;"><div class="qty-stepper"><button type="button" onclick="alterarQtdCard('${i.chave}', -1)">−</button><span class="mono">${i.qtd}</span><button type="button" onclick="alterarQtdCard('${i.chave}', 1)">+</button></div><button type="button" class="btn btn-danger btn-sm" onclick="removerCarrinho('${i.chave}')">Remover</button></div></div>`).join('');
+    document.getElementById('cartItemsList').innerHTML = carrinho.map(i => `<div class="cart-item"><div><strong class="mono" style="color:var(--xmas-red);">${escapeHtml(i.codigo)}</strong> — ${escapeHtml(i.descricao)}<br><span style="color:var(--ink-secondary);">${escapeHtml(i.acabamento)} • ${Number(i.qtd)}x R$ ${Number(i.preco).toFixed(2).replace('.', ',')}</span></div><div style="display:flex;align-items:center;gap:6px;"><div class="qty-stepper"><button type="button" onclick="alterarQtdCard('${i.chave}', -1)">−</button><span class="mono">${Number(i.qtd)}</span><button type="button" onclick="alterarQtdCard('${i.chave}', 1)">+</button></div><button type="button" class="btn btn-danger btn-sm" onclick="removerCarrinho('${i.chave}')">Remover</button></div></div>`).join('');
   }
   async function enviarPedido() {
     if (!clienteLogado) { closeModal('modalCarrinho'); openModal('modalCliente'); return alert('Faça seu login ou cadastro.'); }
