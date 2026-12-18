@@ -6,43 +6,49 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>LF Joias — Lima Fracaroli Joias</title>
+  <title>LF Joias — Edição de Natal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-ivory: #FAF7F2;
-      --bg-linen: #F2ECE3;
+      --bg-ivory: #FDF9F4;
+      --bg-linen: #F5EDE3;
       --bg-card: #FFFFFF;
-      --bg-glass: rgba(250, 247, 242, 0.94);
-      --ink-primary: #1C1917;
-      --ink-secondary: #4E4944;
-      --ink-muted: #857E75;
-      --gold: #B58938;
-      --gold-dark: #8F6720;
-      --gold-tint: rgba(181, 137, 56, 0.13);
+      --bg-glass: rgba(253, 249, 244, 0.95);
+      --ink-primary: #1F1A17;
+      --ink-secondary: #534A43;
+      --ink-muted: #867B72;
+      --gold: #C6973F;
+      --gold-dark: #8E6319;
+      --gold-tint: rgba(198, 151, 63, 0.14);
+      --xmas-red: #8F1D24;
+      --xmas-red-dark: #691218;
+      --xmas-red-tint: rgba(143, 29, 36, 0.11);
+      --xmas-pine: #1B4D3E;
+      --xmas-pine-tint: rgba(27, 77, 62, 0.11);
       --silver: #475569;
-      --silver-tint: rgba(71, 85, 105, 0.11);
-      --line: rgba(28, 25, 23, 0.11);
-      --line-gold: rgba(181, 137, 56, 0.44);
-      --success: #15803D;
-      --success-bg: rgba(21, 128, 61, 0.10);
-      --danger: #B91C1C;
-      --danger-bg: rgba(185, 28, 28, 0.10);
+      --silver-tint: rgba(71, 85, 105, 0.12);
+      --line: rgba(31, 26, 23, 0.11);
+      --line-gold: rgba(198, 151, 63, 0.45);
+      --success: #1B4D3E;
+      --success-bg: rgba(27, 77, 62, 0.12);
+      --danger: #8F1D24;
+      --danger-bg: rgba(143, 29, 36, 0.12);
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
-      --shadow-soft: 0 8px 24px rgba(28, 25, 23, 0.05);
-      --shadow-card: 0 14px 30px rgba(28, 25, 23, 0.09);
+      --shadow-soft: 0 8px 24px rgba(31, 26, 23, 0.06);
+      --shadow-card: 0 14px 30px rgba(31, 26, 23, 0.10);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
-        radial-gradient(circle at 12% 0%, rgba(181, 137, 56, 0.11), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(181, 137, 56, 0.06), transparent 45%),
+        radial-gradient(circle at 10% 0%, rgba(143, 29, 36, 0.09), transparent 38%),
+        radial-gradient(circle at 90% 4%, rgba(27, 77, 62, 0.09), transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(198, 151, 63, 0.11), transparent 45%),
         var(--bg-ivory);
       color: var(--ink-primary);
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -54,6 +60,18 @@
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     button, input, select, textarea { font-family: 'Cormorant Garamond', Georgia, serif; }
 
+    .xmas-ribbon {
+      background: linear-gradient(90deg, var(--xmas-pine), var(--xmas-red) 50%, var(--xmas-pine));
+      color: #FFF8EC;
+      text-align: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      font-weight: 600;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -61,7 +79,7 @@
       background: var(--bg-glass);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-gold);
       padding: 12px 24px;
       display: flex;
       justify-content: space-between;
@@ -74,7 +92,7 @@
       position: sticky;
       top: 80px;
       z-index: 110;
-      background: rgba(250, 247, 242, 0.97);
+      background: rgba(253, 249, 244, 0.97);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line-gold);
       padding: 8px 20px;
@@ -86,22 +104,22 @@
     }
 
     .brand { display: flex; align-items: center; gap: 14px; cursor: pointer; }
-    .brand-logo-wrap { width: 56px; height: 56px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--line-gold); display: grid; place-items: center; overflow: hidden; box-shadow: 0 4px 14px rgba(181, 137, 56, 0.14); flex-shrink: 0; }
+    .brand-logo-wrap { width: 56px; height: 56px; border-radius: 12px; background: var(--bg-card); border: 1.5px solid var(--line-gold); display: grid; place-items: center; overflow: hidden; box-shadow: 0 4px 14px rgba(143, 29, 36, 0.14); flex-shrink: 0; }
     .brand-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-fallback { font-family: 'Cinzel', Georgia, serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-dark); }
+    .brand-fallback { font-family: 'Cinzel', Georgia, serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.08em; color: var(--xmas-red); }
     .brand-name { font-family: 'Cinzel', Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-primary); line-height: 1.1; }
-    .brand-sub { display: block; font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 600; color: var(--gold-dark); letter-spacing: 0.34em; text-transform: uppercase; margin-top: 4px; }
+    .brand-sub { display: block; font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 600; color: var(--xmas-red); letter-spacing: 0.34em; text-transform: uppercase; margin-top: 4px; }
     .header-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
 
     .btn { padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; font-weight: 700; font-size: 0.96rem; letter-spacing: 0.02em; cursor: pointer; transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
     .btn:active { transform: scale(0.97); }
-    .btn-gold { background: linear-gradient(135deg, #C79A45, var(--gold)); color: #FFFFFF; box-shadow: 0 4px 14px rgba(181, 137, 56, 0.28); }
-    .btn-gold:hover { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); }
+    .btn-gold { background: linear-gradient(135deg, var(--xmas-red), #B22A33 60%, var(--gold)); color: #FFFFFF; box-shadow: 0 4px 14px rgba(143, 29, 36, 0.24); }
+    .btn-gold:hover { background: linear-gradient(135deg, var(--xmas-red-dark), var(--gold-dark)); }
     .btn-ghost { background: var(--bg-card); border-color: var(--line); color: var(--ink-primary); }
-    .btn-ghost:hover, .btn-ghost.active-tab { border-color: var(--gold); background: var(--gold-tint); color: var(--gold-dark); }
+    .btn-ghost:hover, .btn-ghost.active-tab { border-color: var(--xmas-red); background: var(--xmas-red-tint); color: var(--xmas-red); }
     .btn-surface { background: var(--bg-linen); border-color: var(--line); color: var(--ink-primary); }
-    .btn-success { background: var(--success-bg); border-color: rgba(21, 128, 61, 0.32); color: var(--success); }
-    .btn-danger { background: var(--danger-bg); border-color: rgba(185, 28, 28, 0.32); color: var(--danger); }
+    .btn-success { background: var(--success-bg); border-color: rgba(27, 77, 62, 0.32); color: var(--success); }
+    .btn-danger { background: var(--danger-bg); border-color: rgba(143, 29, 36, 0.32); color: var(--danger); }
     .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 7px; }
 
     .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; }
@@ -112,26 +130,26 @@
     .banner-slide { display: none; width: 100%; max-height: 360px; position: relative; }
     .banner-slide.active { display: block; }
     .banner-slide img { width: 100%; height: 340px; object-fit: cover; display: block; }
-    .banner-caption { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(28, 25, 23, 0.78)); color: #FFFFFF; padding: 18px 22px; }
-    .banner-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 64px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.6); background: rgba(28, 25, 23, 0.54); color: #FFFFFF; font-size: 2.1rem; font-weight: 700; cursor: pointer; z-index: 6; display: grid; place-items: center; }
-    .banner-arrow:hover { background: rgba(181, 137, 56, 0.90); }
+    .banner-caption { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(27, 77, 62, 0.86)); color: #FFF8EC; padding: 18px 22px; }
+    .banner-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 64px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.6); background: rgba(31, 26, 23, 0.56); color: #FFFFFF; font-size: 2.1rem; font-weight: 700; cursor: pointer; z-index: 6; display: grid; place-items: center; }
+    .banner-arrow:hover { background: var(--xmas-red); }
     .banner-arrow.prev { left: 14px; }
     .banner-arrow.next { right: 14px; }
     .banner-dots { position: absolute; right: 18px; bottom: 14px; display: flex; gap: 8px; z-index: 6; }
     .banner-dot { width: 11px; height: 11px; border-radius: 999px; border: 1px solid #FFFFFF; background: rgba(255, 255, 255, 0.45); cursor: pointer; }
     .banner-dot.active { background: var(--gold); width: 24px; }
 
-    .shelf-showcase { position: relative; background: linear-gradient(135deg, rgba(181, 137, 56, 0.10), rgba(255, 255, 255, 0.97) 45%, rgba(181, 137, 56, 0.06)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 20px 62px; margin-bottom: 22px; box-shadow: var(--shadow-soft); }
-    .shelf-showcase.novidades { background: linear-gradient(135deg, rgba(71, 85, 105, 0.06), rgba(255, 255, 255, 0.98) 50%, rgba(181, 137, 56, 0.08)); border-color: var(--line); }
+    .shelf-showcase { position: relative; background: linear-gradient(135deg, rgba(143, 29, 36, 0.08), rgba(255, 255, 255, 0.98) 46%, rgba(198, 151, 63, 0.12)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 20px 62px; margin-bottom: 22px; box-shadow: var(--shadow-soft); }
+    .shelf-showcase.novidades { background: linear-gradient(135deg, rgba(27, 77, 62, 0.08), rgba(255, 255, 255, 0.98) 52%, rgba(198, 151, 63, 0.10)); border-color: rgba(27, 77, 62, 0.28); }
     @media (max-width: 640px) { .shelf-showcase { padding: 16px 48px; } }
 
-    .shelf-side-arrow { position: absolute; top: 56%; transform: translateY(-50%); width: 48px; height: 84px; border-radius: 12px; border: 1px solid var(--line-gold); background: rgba(255, 255, 255, 0.97); color: var(--gold-dark); font-size: 2.3rem; font-weight: 700; cursor: pointer; z-index: 8; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(28, 25, 23, 0.14); transition: background 0.18s ease, transform 0.15s ease; }
-    .shelf-side-arrow:hover { background: var(--gold-tint); transform: translateY(-50%) scale(1.04); }
+    .shelf-side-arrow { position: absolute; top: 56%; transform: translateY(-50%); width: 48px; height: 84px; border-radius: 12px; border: 1px solid var(--line-gold); background: rgba(255, 255, 255, 0.97); color: var(--xmas-red); font-size: 2.3rem; font-weight: 700; cursor: pointer; z-index: 8; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(31, 26, 23, 0.14); transition: background 0.18s ease, transform 0.15s ease; }
+    .shelf-side-arrow:hover { background: var(--xmas-red-tint); transform: translateY(-50%) scale(1.04); }
     .shelf-side-arrow.prev { left: 8px; }
     .shelf-side-arrow.next { right: 8px; }
 
     .promo-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line-gold); }
-    .promo-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-dark); }
+    .promo-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--xmas-pine); }
     .promo-heading-btn { background: transparent; border: none; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.72rem; font-weight: 700; color: var(--ink-primary); line-height: 1.1; margin-top: 2px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-gold); text-underline-offset: 4px; }
     .promo-subtitle { font-size: 1rem; font-style: italic; color: var(--ink-secondary); }
     .promo-carousel-viewport { overflow: hidden; width: 100%; }
@@ -140,20 +158,20 @@
     @media (max-width: 1024px) { .promo-carousel-track .card { flex: 0 0 calc((100% - 16px) / 2); } }
     @media (max-width: 600px) { .promo-carousel-track .card { flex: 0 0 100%; } }
     .promo-carousel-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
-    .promo-dot { width: 9px; height: 9px; border-radius: 999px; border: 1px solid var(--gold-dark); background: transparent; cursor: pointer; padding: 0; }
-    .promo-dot.active { background: var(--gold-dark); width: 20px; }
+    .promo-dot { width: 9px; height: 9px; border-radius: 999px; border: 1px solid var(--xmas-red); background: transparent; cursor: pointer; padding: 0; }
+    .promo-dot.active { background: var(--xmas-red); width: 20px; }
 
     .promocoes-page-header { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; box-shadow: var(--shadow-soft); }
 
     .area-switcher { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
     .area-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 20px; cursor: pointer; text-align: left; transition: 0.2s ease; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: var(--shadow-soft); }
-    .area-card.active { border-color: var(--gold); background: linear-gradient(135deg, rgba(181, 137, 56, 0.08), var(--bg-card)); box-shadow: var(--shadow-card); }
+    .area-card.active { border-color: var(--xmas-red); background: linear-gradient(135deg, rgba(143, 29, 36, 0.07), var(--bg-card)); box-shadow: var(--shadow-card); }
     .area-card.locked { opacity: 0.84; border-style: dashed; }
     .area-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.48rem; font-weight: 700; color: var(--ink-primary); }
-    .area-card.active .area-title { color: var(--gold-dark); }
+    .area-card.active .area-title { color: var(--xmas-red); }
     .area-desc { font-size: 0.98rem; color: var(--ink-secondary); margin-top: 2px; }
     .area-pill { font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--bg-linen); border: 1px solid var(--line); color: var(--ink-secondary); white-space: nowrap; }
-    .area-card.active .area-pill { background: var(--gold-tint); border-color: var(--line-gold); color: var(--gold-dark); }
+    .area-card.active .area-pill { background: var(--xmas-red-tint); border-color: rgba(143, 29, 36, 0.35); color: var(--xmas-red); }
 
     .control-deck { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px; margin-bottom: 22px; box-shadow: var(--shadow-soft); }
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
@@ -162,7 +180,7 @@
     .select-control { min-width: 165px; }
     .density-toggle { display: inline-flex; background: var(--bg-linen); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 3px; gap: 3px; }
     .density-btn { background: transparent; border: none; color: var(--ink-secondary); padding: 6px 12px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
-    .density-btn.active { background: var(--bg-card); color: var(--gold-dark); }
+    .density-btn.active { background: var(--bg-card); color: var(--xmas-red); }
     .finish-filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 11px; margin-top: 11px; border-top: 1px solid var(--line); }
     .finish-label { font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); font-weight: 700; margin-right: 4px; }
     .chip { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-secondary); padding: 6px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
@@ -174,14 +192,14 @@
     .grid.compact { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; }
     .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-soft); transition: transform 0.22s ease, border-color 0.22s ease; }
     .card:hover { transform: translateY(-4px); border-color: var(--line-gold); box-shadow: var(--shadow-card); }
-    .card.promo-card { border-color: var(--line-gold); }
+    .card.promo-card { border-color: rgba(143, 29, 36, 0.42); }
     .media-frame { position: relative; background: var(--bg-linen); overflow: hidden; aspect-ratio: 1 / 1; cursor: pointer; }
     .media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
     .card:hover .media-frame img { transform: scale(1.04); }
     .variant-badge { position: absolute; left: 10px; top: 10px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
     .variant-badge.gold { border-color: var(--line-gold); color: var(--gold-dark); }
     .variant-badge.silver { border-color: rgba(71, 85, 105, 0.35); color: var(--silver); }
-    .variant-badge.promo { background: linear-gradient(135deg, #C79A45, var(--gold-dark)); color: #FFFFFF; border-color: transparent; }
+    .variant-badge.promo { background: linear-gradient(135deg, var(--xmas-red), var(--gold-dark)); color: #FFFFFF; border-color: transparent; }
     .photo-pager { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; font-size: 0.78rem; font-weight: 700; }
     .photo-pager button { background: transparent; border: none; cursor: pointer; font-weight: 700; padding: 0 4px; color: var(--ink-primary); }
     .zoom-pill { position: absolute; right: 10px; bottom: 10px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); color: var(--ink-primary); font-size: 0.84rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
@@ -201,7 +219,7 @@
     .price-stack { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
     .price-old { font-size: 0.86rem; color: var(--ink-muted); text-decoration: line-through; }
     .price { font-size: 1.16rem; font-weight: 700; color: var(--ink-primary); }
-    .price.promo-price { color: var(--gold-dark); }
+    .price.promo-price { color: var(--xmas-red); }
     .avail { font-size: 0.88rem; font-weight: 700; color: var(--success); }
     .avail.out { color: var(--danger); }
     .card-actions { display: flex; gap: 7px; align-items: center; }
@@ -209,20 +227,20 @@
     .qty-stepper button { background: transparent; border: none; color: var(--ink-primary); width: 28px; height: 32px; font-size: 1rem; font-weight: 700; cursor: pointer; }
     .qty-stepper span { min-width: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; }
 
-    .how-to-buy-art { margin-top: 34px; background: linear-gradient(135deg, rgba(181, 137, 56, 0.12), #FFFFFF 45%, rgba(181, 137, 56, 0.07)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-soft); }
+    .how-to-buy-art { margin-top: 34px; background: linear-gradient(135deg, rgba(143, 29, 36, 0.08), #FFFFFF 48%, rgba(27, 77, 62, 0.09)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-soft); }
     .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0 18px; }
     .step-card { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px; }
-    .step-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--gold); color: #FFFFFF; font-weight: 700; margin-bottom: 8px; }
+    .step-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--xmas-red); color: #FFFFFF; font-weight: 700; margin-bottom: 8px; }
     .shipping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .shipping-box { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 14px 16px; }
 
     .admin-panel { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow-card); }
     .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     .admin-header h2 { font-family: 'Cinzel', Georgia, serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em; }
-    .live-pill { font-size: 0.88rem; font-weight: 700; color: var(--success); background: var(--success-bg); border: 1px solid rgba(21, 128, 61, 0.28); padding: 4px 12px; border-radius: 999px; }
+    .live-pill { font-size: 0.88rem; font-weight: 700; color: var(--success); background: var(--success-bg); border: 1px solid rgba(27, 77, 62, 0.28); padding: 4px 12px; border-radius: 999px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 18px; }
     .tab-btn { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-secondary); padding: 8px 15px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.94rem; cursor: pointer; }
-    .tab-btn.active { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
+    .tab-btn.active { background: var(--xmas-red-tint); border-color: var(--xmas-red); color: var(--xmas-red); }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .form-group label { font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; color: var(--ink-secondary); text-transform: uppercase; letter-spacing: 0.10em; }
@@ -234,28 +252,29 @@
     .thumbs-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .thumb-preview { width: 78px; height: 78px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line-gold); }
 
-    .cart-bar { position: fixed; left: 18px; right: 18px; bottom: 16px; max-width: 900px; margin: 0 auto; z-index: 150; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px); border: 1px solid var(--gold); border-radius: var(--radius-md); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 14px 34px rgba(28, 25, 23, 0.16); cursor: pointer; }
+    .cart-bar { position: fixed; left: 18px; right: 18px; bottom: 16px; max-width: 900px; margin: 0 auto; z-index: 150; background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(14px); border: 1.5px solid var(--xmas-red); border-radius: var(--radius-md); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 14px 34px rgba(31, 26, 23, 0.18); cursor: pointer; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
     .pedido-card, .cliente-card { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 15px; margin-bottom: 12px; }
     .status-badge { padding: 4px 10px; border-radius: 999px; font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
-    .status-Pendente, .status-Em\ Aberto { background: rgba(181, 137, 56, 0.16); color: var(--gold-dark); border: 1px solid var(--line-gold); }
-    .status-Separado, .status-Pago, .status-Finalizado { background: var(--success-bg); color: var(--success); border: 1px solid rgba(21, 128, 61, 0.30); }
-    .status-Cancelado { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(185, 28, 28, 0.30); }
+    .status-Pendente, .status-Em\ Aberto { background: rgba(198, 151, 63, 0.18); color: var(--gold-dark); border: 1px solid var(--line-gold); }
+    .status-Separado, .status-Pago, .status-Finalizado { background: var(--success-bg); color: var(--success); border: 1px solid rgba(27, 77, 62, 0.30); }
+    .status-Cancelado { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(143, 29, 36, 0.30); }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 25, 23, 0.52); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 200; padding: 16px; }
-    .modal { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); max-width: 560px; width: 100%; padding: 22px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 54px rgba(28, 25, 23, 0.22); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(31, 26, 23, 0.54); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 200; padding: 16px; }
+    .modal { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); max-width: 560px; width: 100%; padding: 22px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 54px rgba(31, 26, 23, 0.24); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
     .close-btn { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-secondary); width: 32px; height: 32px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
     .info-notice { background: var(--bg-ivory); border: 1px solid var(--line-gold); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.98rem; line-height: 1.45; color: var(--ink-primary); margin-top: 12px; }
-    #loader { position: fixed; inset: 0; background: rgba(250, 247, 242, 0.86); backdrop-filter: blur(6px); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 300; font-size: 1.15rem; font-weight: 700; color: var(--ink-primary); }
-    .spinner { width: 38px; height: 38px; border: 3px solid rgba(181, 137, 56, 0.20); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.75s linear infinite; margin-bottom: 12px; }
+    #loader { position: fixed; inset: 0; background: rgba(253, 249, 244, 0.88); backdrop-filter: blur(6px); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 300; font-size: 1.15rem; font-weight: 700; color: var(--ink-primary); }
+    .spinner { width: 38px; height: 38px; border: 3px solid rgba(143, 29, 36, 0.20); border-top-color: var(--xmas-red); border-radius: 50%; animation: spin 0.75s linear infinite; margin-bottom: 12px; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .hidden { display: none !important; }
   </style>
-</head>
-<body>
+</head><body>
 
 <div id="loader"><div class="spinner"></div><span id="loaderText">Carregando...</span></div>
+
+<div class="xmas-ribbon">✦ Coleção Especial de Natal • Brilhe nas Festas com LF Joias ✦</div>
 
 <header id="mainHeader">
   <div class="brand" onclick="navegarPagina('vitrine')" title="Ir para a Vitrine">
@@ -265,7 +284,7 @@
     </div>
     <div>
       <div class="brand-name">Lima Fracaroli</div>
-      <span class="brand-sub">Joias</span>
+      <span class="brand-sub">Joias • Natal</span>
     </div>
   </div>
   <div class="header-actions">
@@ -273,7 +292,7 @@
     <button id="btnTabPromocoes" type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('promocoes')">Promoções</button>
     <button type="button" class="btn btn-ghost btn-sm" onclick="irParaComoComprar()">Como Comprar</button>
     <a id="linkInstagram" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm hidden">Instagram</a>
-    <span id="userGreeting" style="font-size: 1rem; color: var(--gold-dark); font-weight: 700;"></span>
+    <span id="userGreeting" style="font-size: 1rem; color: var(--xmas-red); font-weight: 700;"></span>
     <button id="btnClienteAuth" class="btn btn-gold btn-sm" onclick="openModal('modalCliente')">Entrar / Cadastrar</button>
     <button id="btnLogout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Sair</button>
     <button id="btnDiretoria" class="btn btn-ghost btn-sm" onclick="openModal('modalLoginAdmin')">Diretoria</button>
@@ -293,301 +312,8 @@
   <button class="chip" data-tipo="Outros" onclick="selecionarTipoGlobal(this, 'Outros')">Outros</button>
 </nav>
 
-<div class="container"><!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>LF Joias — Lima Fracaroli Joias</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-ivory: #FAF7F2;
-      --bg-linen: #F2ECE3;
-      --bg-card: #FFFFFF;
-      --bg-glass: rgba(250, 247, 242, 0.94);
-      --ink-primary: #1C1917;
-      --ink-secondary: #4E4944;
-      --ink-muted: #857E75;
-      --gold: #B58938;
-      --gold-dark: #8F6720;
-      --gold-tint: rgba(181, 137, 56, 0.13);
-      --silver: #475569;
-      --silver-tint: rgba(71, 85, 105, 0.11);
-      --line: rgba(28, 25, 23, 0.11);
-      --line-gold: rgba(181, 137, 56, 0.44);
-      --success: #15803D;
-      --success-bg: rgba(21, 128, 61, 0.10);
-      --danger: #B91C1C;
-      --danger-bg: rgba(185, 28, 28, 0.10);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --shadow-soft: 0 8px 24px rgba(28, 25, 23, 0.05);
-      --shadow-card: 0 14px 30px rgba(28, 25, 23, 0.09);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background:
-        radial-gradient(circle at 12% 0%, rgba(181, 137, 56, 0.11), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(181, 137, 56, 0.06), transparent 45%),
-        var(--bg-ivory);
-      color: var(--ink-primary);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      min-height: 100vh;
-      padding-bottom: 115px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    button, input, select, textarea { font-family: 'Cormorant Garamond', Georgia, serif; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-      padding: 12px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .sticky-cat-bar {
-      position: sticky;
-      top: 80px;
-      z-index: 110;
-      background: rgba(250, 247, 242, 0.97);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line-gold);
-      padding: 8px 20px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      overflow-x: auto;
-      scrollbar-width: thin;
-    }
-
-    .brand { display: flex; align-items: center; gap: 14px; cursor: pointer; }
-    .brand-logo-wrap { width: 56px; height: 56px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--line-gold); display: grid; place-items: center; overflow: hidden; box-shadow: 0 4px 14px rgba(181, 137, 56, 0.14); flex-shrink: 0; }
-    .brand-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-fallback { font-family: 'Cinzel', Georgia, serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-dark); }
-    .brand-name { font-family: 'Cinzel', Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-primary); line-height: 1.1; }
-    .brand-sub { display: block; font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 600; color: var(--gold-dark); letter-spacing: 0.34em; text-transform: uppercase; margin-top: 4px; }
-    .header-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
-
-    .btn { padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; font-weight: 700; font-size: 0.96rem; letter-spacing: 0.02em; cursor: pointer; transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
-    .btn:active { transform: scale(0.97); }
-    .btn-gold { background: linear-gradient(135deg, #C79A45, var(--gold)); color: #FFFFFF; box-shadow: 0 4px 14px rgba(181, 137, 56, 0.28); }
-    .btn-gold:hover { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); }
-    .btn-ghost { background: var(--bg-card); border-color: var(--line); color: var(--ink-primary); }
-    .btn-ghost:hover, .btn-ghost.active-tab { border-color: var(--gold); background: var(--gold-tint); color: var(--gold-dark); }
-    .btn-surface { background: var(--bg-linen); border-color: var(--line); color: var(--ink-primary); }
-    .btn-success { background: var(--success-bg); border-color: rgba(21, 128, 61, 0.32); color: var(--success); }
-    .btn-danger { background: var(--danger-bg); border-color: rgba(185, 28, 28, 0.32); color: var(--danger); }
-    .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 7px; }
-
-    .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; }
-
-    .sync-banner { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-soft); }
-
-    .banner-showcase { position: relative; background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow-card); }
-    .banner-slide { display: none; width: 100%; max-height: 360px; position: relative; }
-    .banner-slide.active { display: block; }
-    .banner-slide img { width: 100%; height: 340px; object-fit: cover; display: block; }
-    .banner-caption { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(28, 25, 23, 0.78)); color: #FFFFFF; padding: 18px 22px; }
-    .banner-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 64px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.6); background: rgba(28, 25, 23, 0.54); color: #FFFFFF; font-size: 2.1rem; font-weight: 700; cursor: pointer; z-index: 6; display: grid; place-items: center; }
-    .banner-arrow:hover { background: rgba(181, 137, 56, 0.90); }
-    .banner-arrow.prev { left: 14px; }
-    .banner-arrow.next { right: 14px; }
-    .banner-dots { position: absolute; right: 18px; bottom: 14px; display: flex; gap: 8px; z-index: 6; }
-    .banner-dot { width: 11px; height: 11px; border-radius: 999px; border: 1px solid #FFFFFF; background: rgba(255, 255, 255, 0.45); cursor: pointer; }
-    .banner-dot.active { background: var(--gold); width: 24px; }
-
-    .shelf-showcase { position: relative; background: linear-gradient(135deg, rgba(181, 137, 56, 0.10), rgba(255, 255, 255, 0.97) 45%, rgba(181, 137, 56, 0.06)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 20px 62px; margin-bottom: 22px; box-shadow: var(--shadow-soft); }
-    .shelf-showcase.novidades { background: linear-gradient(135deg, rgba(71, 85, 105, 0.06), rgba(255, 255, 255, 0.98) 50%, rgba(181, 137, 56, 0.08)); border-color: var(--line); }
-    @media (max-width: 640px) { .shelf-showcase { padding: 16px 48px; } }
-
-    .shelf-side-arrow { position: absolute; top: 56%; transform: translateY(-50%); width: 48px; height: 84px; border-radius: 12px; border: 1px solid var(--line-gold); background: rgba(255, 255, 255, 0.97); color: var(--gold-dark); font-size: 2.3rem; font-weight: 700; cursor: pointer; z-index: 8; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(28, 25, 23, 0.14); transition: background 0.18s ease, transform 0.15s ease; }
-    .shelf-side-arrow:hover { background: var(--gold-tint); transform: translateY(-50%) scale(1.04); }
-    .shelf-side-arrow.prev { left: 8px; }
-    .shelf-side-arrow.next { right: 8px; }
-
-    .promo-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line-gold); }
-    .promo-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-dark); }
-    .promo-heading-btn { background: transparent; border: none; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.72rem; font-weight: 700; color: var(--ink-primary); line-height: 1.1; margin-top: 2px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-gold); text-underline-offset: 4px; }
-    .promo-subtitle { font-size: 1rem; font-style: italic; color: var(--ink-secondary); }
-    .promo-carousel-viewport { overflow: hidden; width: 100%; }
-    .promo-carousel-track { display: flex; gap: 16px; transition: transform 0.35s ease; }
-    .promo-carousel-track .card { flex: 0 0 calc((100% - 48px) / 4); cursor: pointer; }
-    @media (max-width: 1024px) { .promo-carousel-track .card { flex: 0 0 calc((100% - 16px) / 2); } }
-    @media (max-width: 600px) { .promo-carousel-track .card { flex: 0 0 100%; } }
-    .promo-carousel-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
-    .promo-dot { width: 9px; height: 9px; border-radius: 999px; border: 1px solid var(--gold-dark); background: transparent; cursor: pointer; padding: 0; }
-    .promo-dot.active { background: var(--gold-dark); width: 20px; }
-
-    .promocoes-page-header { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; box-shadow: var(--shadow-soft); }
-
-    .area-switcher { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .area-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 20px; cursor: pointer; text-align: left; transition: 0.2s ease; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: var(--shadow-soft); }
-    .area-card.active { border-color: var(--gold); background: linear-gradient(135deg, rgba(181, 137, 56, 0.08), var(--bg-card)); box-shadow: var(--shadow-card); }
-    .area-card.locked { opacity: 0.84; border-style: dashed; }
-    .area-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.48rem; font-weight: 700; color: var(--ink-primary); }
-    .area-card.active .area-title { color: var(--gold-dark); }
-    .area-desc { font-size: 0.98rem; color: var(--ink-secondary); margin-top: 2px; }
-    .area-pill { font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--bg-linen); border: 1px solid var(--line); color: var(--ink-secondary); white-space: nowrap; }
-    .area-card.active .area-pill { background: var(--gold-tint); border-color: var(--line-gold); color: var(--gold-dark); }
-
-    .control-deck { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px; margin-bottom: 22px; box-shadow: var(--shadow-soft); }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    .search-input, .select-control { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-primary); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 1.02rem; outline: none; }
-    .search-input { flex: 2; min-width: 210px; }
-    .select-control { min-width: 165px; }
-    .density-toggle { display: inline-flex; background: var(--bg-linen); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 3px; gap: 3px; }
-    .density-btn { background: transparent; border: none; color: var(--ink-secondary); padding: 6px 12px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
-    .density-btn.active { background: var(--bg-card); color: var(--gold-dark); }
-    .finish-filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 11px; margin-top: 11px; border-top: 1px solid var(--line); }
-    .finish-label { font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); font-weight: 700; margin-right: 4px; }
-    .chip { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-secondary); padding: 6px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .chip.active { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
-    .chip.silver-chip.active { background: var(--silver-tint); border-color: rgba(71, 85, 105, 0.45); color: var(--silver); }
-    .catalog-meta { margin-left: auto; font-size: 0.82rem; color: var(--ink-muted); white-space: nowrap; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
-    .grid.compact { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; }
-    .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-soft); transition: transform 0.22s ease, border-color 0.22s ease; }
-    .card:hover { transform: translateY(-4px); border-color: var(--line-gold); box-shadow: var(--shadow-card); }
-    .card.promo-card { border-color: var(--line-gold); }
-    .media-frame { position: relative; background: var(--bg-linen); overflow: hidden; aspect-ratio: 1 / 1; cursor: pointer; }
-    .media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
-    .card:hover .media-frame img { transform: scale(1.04); }
-    .variant-badge { position: absolute; left: 10px; top: 10px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-    .variant-badge.gold { border-color: var(--line-gold); color: var(--gold-dark); }
-    .variant-badge.silver { border-color: rgba(71, 85, 105, 0.35); color: var(--silver); }
-    .variant-badge.promo { background: linear-gradient(135deg, #C79A45, var(--gold-dark)); color: #FFFFFF; border-color: transparent; }
-    .photo-pager { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; font-size: 0.78rem; font-weight: 700; }
-    .photo-pager button { background: transparent; border: none; cursor: pointer; font-weight: 700; padding: 0 4px; color: var(--ink-primary); }
-    .zoom-pill { position: absolute; right: 10px; bottom: 10px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); color: var(--ink-primary); font-size: 0.84rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .code-tag { background: var(--gold-tint); border: 1px solid var(--line-gold); color: var(--gold-dark); padding: 3px 8px; border-radius: 6px; font-size: 0.73rem; font-weight: 700; }
-    .cat-tag { font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); text-align: right; }
-    .desc { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.14rem; line-height: 1.3; color: var(--ink-primary); font-weight: 600; cursor: pointer; }
-    .plating-box { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 9px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .metal-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .metal-switch.single { grid-template-columns: 1fr; }
-    .metal-btn { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink-secondary); font-size: 0.88rem; font-weight: 700; cursor: pointer; }
-    .metal-btn.active-gold { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
-    .metal-btn.active-silver { background: var(--silver-tint); border-color: rgba(71, 85, 105, 0.45); color: var(--silver); }
-    .banho-spec { font-size: 0.9rem; color: var(--ink-secondary); display: flex; align-items: center; justify-content: space-between; }
-    .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .price-stack { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
-    .price-old { font-size: 0.86rem; color: var(--ink-muted); text-decoration: line-through; }
-    .price { font-size: 1.16rem; font-weight: 700; color: var(--ink-primary); }
-    .price.promo-price { color: var(--gold-dark); }
-    .avail { font-size: 0.88rem; font-weight: 700; color: var(--success); }
-    .avail.out { color: var(--danger); }
-    .card-actions { display: flex; gap: 7px; align-items: center; }
-    .qty-stepper { display: inline-flex; align-items: center; background: var(--bg-ivory); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-    .qty-stepper button { background: transparent; border: none; color: var(--ink-primary); width: 28px; height: 32px; font-size: 1rem; font-weight: 700; cursor: pointer; }
-    .qty-stepper span { min-width: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; }
-
-    .how-to-buy-art { margin-top: 34px; background: linear-gradient(135deg, rgba(181, 137, 56, 0.12), #FFFFFF 45%, rgba(181, 137, 56, 0.07)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-soft); }
-    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0 18px; }
-    .step-card { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px; }
-    .step-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--gold); color: #FFFFFF; font-weight: 700; margin-bottom: 8px; }
-    .shipping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .shipping-box { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 14px 16px; }
-
-    .admin-panel { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow-card); }
-    .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .admin-header h2 { font-family: 'Cinzel', Georgia, serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em; }
-    .live-pill { font-size: 0.88rem; font-weight: 700; color: var(--success); background: var(--success-bg); border: 1px solid rgba(21, 128, 61, 0.28); padding: 4px 12px; border-radius: 999px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 18px; }
-    .tab-btn { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-secondary); padding: 8px 15px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.94rem; cursor: pointer; }
-    .tab-btn.active { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .form-group label { font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; color: var(--ink-secondary); text-transform: uppercase; letter-spacing: 0.10em; }
-    .form-group input, .form-group select { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-primary); padding: 10px 12px; border-radius: var(--radius-sm); font-size: 1rem; outline: none; }
-    .variant-admin-card { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; }
-    .variant-admin-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-    .variant-admin-title { font-family: 'Cinzel', Georgia, serif; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em; }
-    .check-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--bg-card); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; cursor: pointer; color: var(--ink-primary); }
-    .thumbs-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-    .thumb-preview { width: 78px; height: 78px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line-gold); }
-
-    .cart-bar { position: fixed; left: 18px; right: 18px; bottom: 16px; max-width: 900px; margin: 0 auto; z-index: 150; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px); border: 1px solid var(--gold); border-radius: var(--radius-md); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 14px 34px rgba(28, 25, 23, 0.16); cursor: pointer; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-    .pedido-card, .cliente-card { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 15px; margin-bottom: 12px; }
-    .status-badge { padding: 4px 10px; border-radius: 999px; font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
-    .status-Pendente, .status-Em\ Aberto { background: rgba(181, 137, 56, 0.16); color: var(--gold-dark); border: 1px solid var(--line-gold); }
-    .status-Separado, .status-Pago, .status-Finalizado { background: var(--success-bg); color: var(--success); border: 1px solid rgba(21, 128, 61, 0.30); }
-    .status-Cancelado { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(185, 28, 28, 0.30); }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 25, 23, 0.52); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 200; padding: 16px; }
-    .modal { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); max-width: 560px; width: 100%; padding: 22px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 54px rgba(28, 25, 23, 0.22); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-    .close-btn { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-secondary); width: 32px; height: 32px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
-    .info-notice { background: var(--bg-ivory); border: 1px solid var(--line-gold); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.98rem; line-height: 1.45; color: var(--ink-primary); margin-top: 12px; }
-    #loader { position: fixed; inset: 0; background: rgba(250, 247, 242, 0.86); backdrop-filter: blur(6px); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 300; font-size: 1.15rem; font-weight: 700; color: var(--ink-primary); }
-    .spinner { width: 38px; height: 38px; border: 3px solid rgba(181, 137, 56, 0.20); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.75s linear infinite; margin-bottom: 12px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body>
-
-<div id="loader"><div class="spinner"></div><span id="loaderText">Carregando...</span></div>
-
-<header id="mainHeader">
-  <div class="brand" onclick="navegarPagina('vitrine')" title="Ir para a Vitrine">
-    <div class="brand-logo-wrap" title="Lima Fracaroli Joias">
-      <img id="brandLogoImg" src="logo-lf.jpg.jfif" alt="Logo LF Joias" class="brand-logo-img" onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');">
-      <span id="brandLogoFallback" class="brand-fallback hidden">LF</span>
-    </div>
-    <div>
-      <div class="brand-name">Lima Fracaroli</div>
-      <span class="brand-sub">Joias</span>
-    </div>
-  </div>
-  <div class="header-actions">
-    <button id="btnTabVitrine" type="button" class="btn btn-ghost btn-sm active-tab" onclick="navegarPagina('vitrine')">Vitrine</button>
-    <button id="btnTabPromocoes" type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('promocoes')">Promoções</button>
-    <button type="button" class="btn btn-ghost btn-sm" onclick="irParaComoComprar()">Como Comprar</button>
-    <a id="linkInstagram" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm hidden">Instagram</a>
-    <span id="userGreeting" style="font-size: 1rem; color: var(--gold-dark); font-weight: 700;"></span>
-    <button id="btnClienteAuth" class="btn btn-gold btn-sm" onclick="openModal('modalCliente')">Entrar / Cadastrar</button>
-    <button id="btnLogout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Sair</button>
-    <button id="btnDiretoria" class="btn btn-ghost btn-sm" onclick="openModal('modalLoginAdmin')">Diretoria</button>
-  </div>
-</header>
-
-<nav class="sticky-cat-bar" id="stickyCatBar" aria-label="Categorias fixas">
-  <span class="finish-label">Categorias:</span>
-  <button class="chip active" data-tipo="" onclick="selecionarTipoGlobal(this, '')">Tudo</button>
-  <button class="chip" data-tipo="Brinco" onclick="selecionarTipoGlobal(this, 'Brinco')">Brinco</button>
-  <button class="chip" data-tipo="Colar" onclick="selecionarTipoGlobal(this, 'Colar')">Colar</button>
-  <button class="chip" data-tipo="Pulseira" onclick="selecionarTipoGlobal(this, 'Pulseira')">Pulseira</button>
-  <button class="chip" data-tipo="Anel" onclick="selecionarTipoGlobal(this, 'Anel')">Anel</button>
-  <button class="chip" data-tipo="Conjunto" onclick="selecionarTipoGlobal(this, 'Conjunto')">Conjunto</button>
-  <button class="chip" data-tipo="Tornozeleira" onclick="selecionarTipoGlobal(this, 'Tornozeleira')">Tornozeleira</button>
-  <button class="chip" data-tipo="Pingente" onclick="selecionarTipoGlobal(this, 'Pingente')">Pingente</button>
-  <button class="chip" data-tipo="Outros" onclick="selecionarTipoGlobal(this, 'Outros')">Outros</button>
-</nav>
-<div id="syncBanner" class="sync-banner hidden">
+<div class="container">
+  <div id="syncBanner" class="sync-banner hidden">
     <span id="syncBannerText" style="font-size: 1.02rem; color: var(--ink-primary); font-weight: 600;"></span>
     <button class="btn btn-gold btn-sm" onclick="carregarProdutos(true)">Sincronizar Agora</button>
   </div>
@@ -628,31 +354,19 @@
             <option value="Outros">Outros</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>Subcategoria</label>
-          <select id="prodSubcat"></select>
-        </div>
-        <div class="form-group">
-          <label>Subcategoria Personalizada (Opcional)</label>
-          <input type="text" id="prodSubcatCustom" placeholder="Ex: Malha Cartier">
-        </div>
-        <div class="form-group">
-          <label>Descrição do Modelo</label>
-          <input type="text" id="prodDesc" placeholder="Ex: Pulseira malha groumet">
-        </div>
-        <div class="form-group" id="cadQtdBrutoWrap">
-          <label>Estoque Bruto</label>
-          <input type="number" id="prodQtd" value="1" min="0">
-        </div>
+        <div class="form-group"><label>Subcategoria</label><select id="prodSubcat"></select></div>
+        <div class="form-group"><label>Subcategoria Personalizada (Opcional)</label><input type="text" id="prodSubcatCustom" placeholder="Ex: Malha Cartier"></div>
+        <div class="form-group"><label>Descrição do Modelo</label><input type="text" id="prodDesc" placeholder="Ex: Pulseira malha groumet"></div>
+        <div class="form-group" id="cadQtdBrutoWrap"><label>Estoque Bruto</label><input type="number" id="prodQtd" value="1" min="0"></div>
       </div>
 
       <div class="variant-admin-card">
         <div class="variant-admin-header">
-          <span class="variant-admin-title" style="color: var(--gold-dark);">Destaque em Promoção</span>
+          <span class="variant-admin-title" style="color: var(--xmas-red);">Destaque em Promoção</span>
           <label class="check-pill"><input type="checkbox" id="cadPromoAtiva" onchange="togglePromoFields('cad')"> Ativar Promoção</label>
         </div>
         <div id="cadPromoFields" class="form-grid hidden">
-          <div class="form-group"><label>Selo da Promoção</label><input type="text" id="cadPromoTag" placeholder="Ex: Condição Especial"></div>
+          <div class="form-group"><label>Selo da Promoção</label><input type="text" id="cadPromoTag" placeholder="Ex: Presente de Natal"></div>
           <div class="form-group"><label>Preço Promocional Principal (R$)</label><input type="number" id="cadPromoPreco" step="0.01"></div>
           <div class="form-group"><label>Preço Promocional Prata (Opcional)</label><input type="number" id="cadPromoPrecoPrata" step="0.01"></div>
         </div>
@@ -736,7 +450,7 @@
       <div class="variant-admin-card">
         <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Cadastrar Cupom de Desconto</span></div>
         <div class="form-grid">
-          <div class="form-group"><label>Código do Cupom</label><input type="text" id="cupomCodigo" placeholder="Ex: LF10"></div>
+          <div class="form-group"><label>Código do Cupom</label><input type="text" id="cupomCodigo" placeholder="Ex: NATAL10"></div>
           <div class="form-group"><label>Desconto (%)</label><input type="number" id="cupomPercentual" min="1" max="95" step="0.5"></div>
         </div>
         <button type="button" class="btn btn-gold btn-sm" onclick="salvarCupomAdmin()">Salvar Cupom</button>
@@ -754,7 +468,7 @@
         <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Novo Banner do Topo (até 3)</span></div>
         <div class="form-grid">
           <div class="form-group"><label>Imagem do Banner</label><input type="file" id="bannerArquivo" accept="image/*" onchange="processarImagemUnica(this, 'prevBanner', 'banner')"><img id="prevBanner" class="thumb-preview hidden" style="width: 140px; height: 70px;"></div>
-          <div class="form-group"><label>Título / Chamada</label><input type="text" id="bannerTitulo" placeholder="Ex: Coleção Nova LF Joias"></div>
+          <div class="form-group"><label>Título / Chamada</label><input type="text" id="bannerTitulo" placeholder="Ex: Especial de Natal LF Joias"></div>
         </div>
         <button type="button" class="btn btn-gold btn-sm" onclick="adicionarBannerAdmin()">Publicar Banner no Topo</button>
       </div>
@@ -775,11 +489,11 @@
       <button type="button" class="shelf-side-arrow next" onclick="moverCarrosselPromo(1)" aria-label="Próxima promoção">›</button>
       <div class="promo-head">
         <div>
-          <div class="promo-kicker">Seleção Especial</div>
+          <div class="promo-kicker">Seleção de Natal</div>
           <button type="button" class="promo-heading-btn" onclick="navegarPagina('promocoes')">Promoções</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="promo-subtitle">Setas laterais trocam as peças</span>
+          <span class="promo-subtitle">Presentes especiais com condições exclusivas</span>
           <span id="promoCountBadge" class="area-pill mono">0</span>
         </div>
       </div>
@@ -792,7 +506,7 @@
       <button type="button" class="shelf-side-arrow next" onclick="moverCarrosselNovidades(1)" aria-label="Próxima novidade">›</button>
       <div class="promo-head">
         <div>
-          <div class="promo-kicker">Recém-chegadas</div>
+          <div class="promo-kicker">Chegaram para as festas</div>
           <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.72rem;font-weight:700;line-height:1.1;margin-top:2px;">Novidades</h2>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -847,12 +561,10 @@
     </div>
 
     <div id="gridProdutos" class="grid"></div>
-  </div>
-
-  <section id="paginaPromocoes" class="hidden">
+  </div><section id="paginaPromocoes" class="hidden">
     <div class="promocoes-page-header">
       <div>
-        <div class="promo-kicker">Condições Especiais LF Joias</div>
+        <div class="promo-kicker">Condições Especiais de Natal</div>
         <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.85rem;font-weight:700;margin-top:2px;">Todas as Promoções</h2>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -864,7 +576,7 @@
   </section>
 
   <section id="comoComprarSection" class="how-to-buy-art">
-    <div class="promo-kicker">Atendimento &amp; Entrega</div>
+    <div class="promo-kicker">Atendimento &amp; Entrega de Natal</div>
     <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.95rem;font-weight:700;margin-top:4px;">Como Comprar na LF Joias</h2>
     <p style="font-size:1.1rem;color:var(--ink-secondary);margin-top:4px;">Assim que o pedido é finalizado, <strong>nossa equipe entra em contato</strong> para fazer o fechamento, combinar o pagamento e agendar a entrega.</p>
 
@@ -890,7 +602,7 @@
 
 <div id="cartBar" class="cart-bar hidden" onclick="abrirModalCarrinho()">
   <div>
-    <span class="mono" style="color:var(--gold-dark);font-weight:700;" id="cartCount">0 itens</span>
+    <span class="mono" style="color:var(--xmas-red);font-weight:700;" id="cartCount">0 itens</span>
     <span style="color:var(--ink-secondary);margin:0 6px;">•</span>
     <span style="font-size:1.05rem;">Total: <strong class="mono" id="cartTotal">R$ 0,00</strong></span>
   </div>
@@ -930,7 +642,7 @@
 
 <div id="modalEditar" class="modal-backdrop">
   <div class="modal">
-    <div class="modal-header"><h3>Editar Peça <span class="mono" style="color:var(--gold-dark);" id="editCodigoLabel"></span></h3><button class="close-btn" onclick="closeModal('modalEditar')">&times;</button></div>
+    <div class="modal-header"><h3>Editar Peça <span class="mono" style="color:var(--xmas-red);" id="editCodigoLabel"></span></h3><button class="close-btn" onclick="closeModal('modalEditar')">&times;</button></div>
     <input type="hidden" id="editCodigo">
     <div class="form-grid">
       <div class="form-group"><label>Área</label><select id="editLinha" onchange="atualizarFormEdicao()"><option value="Banhada">Banhadas</option><option value="Bruto">Brutos</option></select></div>
@@ -941,7 +653,7 @@
     <div class="form-group"><label>Descrição</label><input type="text" id="editDesc"></div>
     <div class="form-group" id="editQtdBrutoWrap"><label>Estoque Bruto</label><input type="number" id="editQtd" min="0"></div>
     <div class="variant-admin-card">
-      <div class="variant-admin-header"><span class="variant-admin-title" style="color:var(--gold-dark);">Destaque em Promoção</span><label class="check-pill"><input type="checkbox" id="editPromoAtiva" onchange="togglePromoFields('edit')"> Ativar Promoção</label></div>
+      <div class="variant-admin-header"><span class="variant-admin-title" style="color:var(--xmas-red);">Destaque em Promoção</span><label class="check-pill"><input type="checkbox" id="editPromoAtiva" onchange="togglePromoFields('edit')"> Ativar Promoção</label></div>
       <div id="editPromoFields" class="form-grid hidden">
         <div class="form-group"><label>Selo</label><input type="text" id="editPromoTag"></div>
         <div class="form-group"><label>Preço Promo Principal</label><input type="number" id="editPromoPreco" step="0.01"></div>
@@ -985,7 +697,7 @@
 
 <div id="modalCarrinho" class="modal-backdrop">
   <div class="modal">
-    <div class="modal-header"><h3>Seu Carrinho</h3><button class="close-btn" onclick="closeModal('modalCarrinho')">&times;</button></div>
+    <div class="modal-header"><h3>Seu Carrinho de Natal</h3><button class="close-btn" onclick="closeModal('modalCarrinho')">&times;</button></div>
     <div id="cartItemsList"></div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);">
       <label style="font-family:'Cinzel',Georgia,serif;font-size:0.7rem;font-weight:700;text-transform:uppercase;display:block;margin-bottom:6px;">Cupom de desconto (Opcional)</label>
@@ -995,7 +707,7 @@
     <div style="margin-top:16px;font-size:1.05rem;display:flex;flex-direction:column;gap:5px;">
       <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong class="mono" id="modalCartSubtotal">R$ 0,00</strong></div>
       <div id="linhaDescontoCupom" class="hidden" style="display:flex;justify-content:space-between;color:var(--success);"><span>Desconto (<span id="labelCupomAplicado"></span>)</span><strong class="mono" id="modalCartDesconto">- R$ 0,00</strong></div>
-      <div style="display:flex;justify-content:space-between;font-size:1.24rem;"><span>Total estimado</span><strong class="mono" style="color:var(--gold-dark);" id="modalCartTotal">R$ 0,00</strong></div>
+      <div style="display:flex;justify-content:space-between;font-size:1.24rem;"><span>Total estimado</span><strong class="mono" style="color:var(--xmas-red);" id="modalCartTotal">R$ 0,00</strong></div>
     </div>
     <button class="btn btn-gold" style="width:100%;margin-top:16px;padding:12px;" onclick="enviarPedido()">Finalizar Pedido</button>
   </div>
@@ -1004,7 +716,7 @@
 <div id="modalPedidoConfirmado" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header"><h3>Pedido Recebido</h3><button class="close-btn" onclick="closeModal('modalPedidoConfirmado')">&times;</button></div>
-    <p style="font-size:1.12rem;font-weight:700;color:var(--gold-dark);margin-bottom:8px;">Código do Pedido: <span class="mono" id="confIdPedido"></span></p>
+    <p style="font-size:1.12rem;font-weight:700;color:var(--xmas-red);margin-bottom:8px;">Código do Pedido: <span class="mono" id="confIdPedido"></span></p>
     <div class="info-notice">A <strong>equipe LF</strong> vai entrar em contato para fechar o pedido, combinar o pagamento (24h, à vista ou até 3x sem juros) e agendar a entrega.<br><br><strong>Limeira:</strong> grátis acima de R$ 50,00 (senão R$ 15,00). <strong>Fora de Limeira:</strong> aguarde contato para SEDEX ou PAC.</div>
     <button class="btn btn-gold" style="width:100%;margin-top:16px;" onclick="closeModal('modalPedidoConfirmado')">Entendido</button>
   </div>
@@ -1019,7 +731,7 @@
       <div>
         <p id="inspecDesc" style="font-size:1.18rem;font-weight:700;"></p>
         <p id="inspecAcab" style="font-size:0.96rem;color:var(--ink-secondary);margin-top:2px;"></p>
-        <div class="price-stack" style="margin-top:4px;"><span class="mono price-old hidden" id="inspecPrecoAntigo"></span><strong class="mono" id="inspecPreco" style="font-size:1.2rem;color:var(--gold-dark);"></strong></div>
+        <div class="price-stack" style="margin-top:4px;"><span class="mono price-old hidden" id="inspecPrecoAntigo"></span><strong class="mono" id="inspecPreco" style="font-size:1.2rem;color:var(--xmas-red);"></strong></div>
       </div>
       <button id="inspecBtnAdd" class="btn btn-gold btn-sm">+ Adicionar ao Carrinho</button>
     </div>
@@ -1072,9 +784,13 @@
   let indiceFotoPorVariante = {};
 
   function ajustarTopBarraCategorias() {
+    const ribbon = document.querySelector('.xmas-ribbon');
     const h = document.getElementById('mainHeader');
     const bar = document.getElementById('stickyCatBar');
-    if (h && bar) bar.style.top = h.offsetHeight + 'px';
+    if (h && bar) {
+      const ribbonH = ribbon ? ribbon.offsetHeight : 0;
+      bar.style.top = (ribbonH + h.offsetHeight) + 'px';
+    }
   }
 
   function clienteTemBrutosLiberados(cli) {
@@ -1219,7 +935,7 @@
       temPrata, banhoPrata: c.banhoPrata || 'Prata 30', precoPrata, qtdPrata: Math.max(0, Number(qtdPrata || 0)),
       fotosPrata: Array.isArray(c.fotosPrata) && c.fotosPrata.length ? c.fotosPrata : (p.fotoPrataUrl ? [p.fotoPrataUrl] : []),
       fotosBruto: Array.isArray(c.fotosBruto) && c.fotosBruto.length ? c.fotosBruto : (p.fotoUrl ? [p.fotoUrl] : []),
-      promoAtiva, promoTag: (c.promoTag || 'Promoção').trim(),
+      promoAtiva, promoTag: (c.promoTag || 'Promoção de Natal').trim(),
       promoPreco,
       promoPrecoPrata: c.promoPrecoPrata !== undefined && c.promoPrecoPrata !== '' ? Number(c.promoPrecoPrata) : null
     };
@@ -1249,7 +965,7 @@
     const linhaProd = p.linha || 'Banhada', cfg = normalizarConfig(p);
     if (linhaProd === 'Bruto') {
       const precoBase = Number(p.preco || 0), emPromo = cfg.promoAtiva && cfg.promoPreco > 0;
-      const fotos = cfg.fotosBruto.length ? cfg.fotosBruto : ['https://via.placeholder.com/400x400/F2ECE3/57534E?text=Sem+Foto'];
+      const fotos = cfg.fotosBruto.length ? cfg.fotosBruto : ['https://via.placeholder.com/400x400/F5EDE3/534A43?text=Sem+Foto'];
       const idx = (indiceFotoPorVariante[`${p.codigo}::Bruto`] || 0) % fotos.length;
       return { metalKey: 'Bruto', fotos, foto: fotos[idx], fotoIndex: idx, estoque: Number(p.quantidade || 0), preco: emPromo ? cfg.promoPreco : precoBase, precoAntigo: emPromo ? precoBase : null, emPromo, promoTag: cfg.promoTag, rotulo: 'Bruto', banho: 'Peça Bruta' };
     }
@@ -1261,7 +977,7 @@
       return { metalKey: 'Prata', fotos, foto: fotos[idx], fotoIndex: idx, estoque: cfg.qtdPrata, preco: precoPromo || precoBase, precoAntigo: precoPromo ? precoBase : null, emPromo: Boolean(precoPromo), promoTag: cfg.promoTag, rotulo: `Prata — ${cfg.banhoPrata}`, banho: cfg.banhoPrata };
     }
     const precoBase = cfg.precoDourado, emPromo = cfg.promoAtiva && cfg.promoPreco > 0;
-    const fotos = cfg.fotosDourado.length ? cfg.fotosDourado : ['https://via.placeholder.com/400x400/F2ECE3/8F6720?text=Dourado'];
+    const fotos = cfg.fotosDourado.length ? cfg.fotosDourado : ['https://via.placeholder.com/400x400/F5EDE3/8E6319?text=Dourado'];
     const idx = (indiceFotoPorVariante[`${p.codigo}::Dourado`] || 0) % fotos.length;
     return { metalKey: 'Dourado', fotos, foto: fotos[idx], fotoIndex: idx, estoque: cfg.qtdDourado, preco: emPromo ? cfg.promoPreco : precoBase, precoAntigo: emPromo ? precoBase : null, emPromo, promoTag: cfg.promoTag, rotulo: `Dourado — ${cfg.banhoDourado}`, banho: cfg.banhoDourado };
   }
@@ -1558,7 +1274,7 @@
     const linha = document.getElementById('prodLinha').value, tipo = document.getElementById('prodTipo').value;
     const subcategoria = (document.getElementById('prodSubcatCustom').value.trim() || document.getElementById('prodSubcat').value || '').trim();
     const descricao = document.getElementById('prodDesc').value.trim();
-    const promoAtiva = document.getElementById('cadPromoAtiva').checked, promoTag = document.getElementById('cadPromoTag').value.trim() || 'Promoção';
+    const promoAtiva = document.getElementById('cadPromoAtiva').checked, promoTag = document.getElementById('cadPromoTag').value.trim() || 'Promoção de Natal';
     const promoPrecoVal = parseFloat(document.getElementById('cadPromoPreco').value), promoPrecoPrataVal = parseFloat(document.getElementById('cadPromoPrecoPrata').value);
     if (!descricao) return alert('Preencha a descrição.');
     if (promoAtiva && (isNaN(promoPrecoVal) || promoPrecoVal <= 0)) return alert('Informe o preço promocional.');
@@ -1618,7 +1334,7 @@
     const linha = document.getElementById('editLinha').value, tipo = document.getElementById('editTipo').value;
     const subcategoria = (document.getElementById('editSubcatCustom').value.trim() || document.getElementById('editSubcat').value || '').trim();
     const descricao = document.getElementById('editDesc').value.trim();
-    const promoAtiva = document.getElementById('editPromoAtiva').checked, promoTag = document.getElementById('editPromoTag').value.trim() || 'Promoção';
+    const promoAtiva = document.getElementById('editPromoAtiva').checked, promoTag = document.getElementById('editPromoTag').value.trim() || 'Promoção de Natal';
     const promoPrecoVal = parseFloat(document.getElementById('editPromoPreco').value), promoPrecoPrataVal = parseFloat(document.getElementById('editPromoPrecoPrata').value);
     let precoPrincipal = 0, qtdTotal = 0, config = {}, removerFotoPrata = false;
     if (linha === 'Bruto') {
@@ -1659,12 +1375,12 @@
   function renderPedidosAdmin() {
     const div = document.getElementById('listaPedidos'), fSt = document.getElementById('filtroStatusPedido').value, fCli = document.getElementById('filtroClientePedido').value;
     const list = pedidosCache.filter(ped => (!fCli || ped.cliente === fCli) && (fSt !== 'Em Aberto' || statusEhAberto(ped.status)) && (fSt !== 'Finalizado' || statusEhFinalizado(ped.status)) && (fSt !== 'Cancelado' || ped.status === 'Cancelado'));
-    div.innerHTML = list.length ? list.map(ped => `<div class="pedido-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong><span class="mono" style="color:var(--gold-dark);">${ped.idPedido}</span> — ${ped.cliente}</strong><span class="status-badge status-${ped.status}">${statusEhFinalizado(ped.status) ? 'Finalizado (Pago)' : ped.status}</span></div><div style="font-size:0.95rem;color:var(--ink-secondary);margin:6px 0;">${ped.data} | ${ped.whatsapp || '-'} | ${ped.endereco || '-'}</div><ul style="margin-left:18px;margin-bottom:8px;">${(ped.itens || []).map(i => `<li><strong>${i.codigo}</strong> — ${i.descricao} [${i.acabamento || 'Padrão'}] (${i.qtd}x R$ ${Number(i.preco).toFixed(2).replace('.', ',')})</li>`).join('')}</ul><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><strong class="mono">Total: R$ ${Number(ped.total || 0).toFixed(2).replace('.', ',')}</strong><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-surface btn-sm" onclick="gerarPdfPedido('${ped.idPedido}')">PDF Pedido</button>${statusEhFinalizado(ped.status) ? `<button class="btn btn-gold btn-sm" onclick="gerarPdfCompraGarantia('${ped.idPedido}')">PDF Compra + Garantia</button>` : ''}${!statusEhFinalizado(ped.status) && ped.status !== 'Cancelado' ? `<button class="btn btn-success btn-sm" onclick="marcarPedidoPago('${ped.idPedido}')">Marcar Pago</button>` : ''}${ped.status !== 'Cancelado' ? `<button class="btn btn-danger btn-sm" onclick="cancelarPedidoAdmin('${ped.idPedido}')">Cancelar</button>` : ''}</div></div></div>`).join('') : '<p>Nenhum pedido.</p>';
+    div.innerHTML = list.length ? list.map(ped => `<div class="pedido-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong><span class="mono" style="color:var(--xmas-red);">${ped.idPedido}</span> — ${ped.cliente}</strong><span class="status-badge status-${ped.status}">${statusEhFinalizado(ped.status) ? 'Finalizado (Pago)' : ped.status}</span></div><div style="font-size:0.95rem;color:var(--ink-secondary);margin:6px 0;">${ped.data} | ${ped.whatsapp || '-'} | ${ped.endereco || '-'}</div><ul style="margin-left:18px;margin-bottom:8px;">${(ped.itens || []).map(i => `<li><strong>${i.codigo}</strong> — ${i.descricao} [${i.acabamento || 'Padrão'}] (${i.qtd}x R$ ${Number(i.preco).toFixed(2).replace('.', ',')})</li>`).join('')}</ul><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><strong class="mono">Total: R$ ${Number(ped.total || 0).toFixed(2).replace('.', ',')}</strong><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-surface btn-sm" onclick="gerarPdfPedido('${ped.idPedido}')">PDF Pedido</button>${statusEhFinalizado(ped.status) ? `<button class="btn btn-gold btn-sm" onclick="gerarPdfCompraGarantia('${ped.idPedido}')">PDF Compra + Garantia</button>` : ''}${!statusEhFinalizado(ped.status) && ped.status !== 'Cancelado' ? `<button class="btn btn-success btn-sm" onclick="marcarPedidoPago('${ped.idPedido}')">Marcar Pago</button>` : ''}${ped.status !== 'Cancelado' ? `<button class="btn btn-danger btn-sm" onclick="cancelarPedidoAdmin('${ped.idPedido}')">Cancelar</button>` : ''}</div></div></div>`).join('') : '<p>Nenhum pedido.</p>';
   }
   async function marcarPedidoPago(idPedido) { const f = prompt('Forma de pagamento:', 'À vista ou em até 3x sem juros no cartão'); if (f === null) return; showLoader('Atualizando...'); const d = await pedirApi({ action: 'updatePedido', idPedido, novoStatus: 'Pago', formaPagamento: f }); hideLoader(); if (d.status === 'ok') { await carregarPedidos(); gerarPdfCompraGarantia(idPedido); } }
   async function cancelarPedidoAdmin(idPedido) { if (!confirm('Cancelar ' + idPedido + '?')) return; showLoader('Cancelando...'); const d = await pedirApi({ action: 'cancelarPedido', idPedido }); hideLoader(); if (d.status === 'ok') { await carregarPedidos(); await carregarProdutos(true); } }
 
-  function abrirJanelaImpressaoHtml(t, h) { const w = window.open('', '_blank', 'width=820,height=900'); if (!w) return alert('Permita pop-ups.'); w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${t}</title><style>body{font-family:Georgia,serif;color:#1C1917;padding:32px;max-width:760px;margin:0 auto}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border-bottom:1px solid #E5DFD5;padding:8px;text-align:left}.aviso,.garantia{background:#FAF7F2;border:1px solid #B58938;border-radius:10px;padding:14px;margin-top:16px}@media print{.noprint{display:none}}</style></head><body><button class="noprint" onclick="window.print()" style="padding:8px 16px;background:#B58938;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-bottom:14px;">Salvar / Imprimir PDF</button>${h}</body></html>`); w.document.close(); }
+  function abrirJanelaImpressaoHtml(t, h) { const w = window.open('', '_blank', 'width=820,height=900'); if (!w) return alert('Permita pop-ups.'); w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${t}</title><style>body{font-family:Georgia,serif;color:#1F1A17;padding:32px;max-width:760px;margin:0 auto}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border-bottom:1px solid #E5DFD5;padding:8px;text-align:left}.aviso,.garantia{background:#FDF9F4;border:1px solid #8F1D24;border-radius:10px;padding:14px;margin-top:16px}@media print{.noprint{display:none}}</style></head><body><button class="noprint" onclick="window.print()" style="padding:8px 16px;background:#8F1D24;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-bottom:14px;">Salvar / Imprimir PDF</button>${h}</body></html>`); w.document.close(); }
   function gerarPdfPedido(id) { const p = pedidosCache.find(x => x.idPedido === id); if (!p) return; abrirJanelaImpressaoHtml(id, `<h2>Lima Fracaroli Joias — Pedido ${p.idPedido}</h2><p><strong>Cliente:</strong> ${p.cliente} | <strong>Data:</strong> ${p.data}</p><table><thead><tr><th>Código</th><th>Descrição</th><th>Acabamento</th><th>Qtd</th><th>Subtotal</th></tr></thead><tbody>${(p.itens||[]).map(i=>`<tr><td>${i.codigo}</td><td>${i.descricao}</td><td>${i.acabamento||''}</td><td>${i.qtd}</td><td>R$ ${(Number(i.preco)*Number(i.qtd)).toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table><p><strong>Total:</strong> R$ ${Number(p.total||0).toFixed(2).replace('.',',')}</p><div class="aviso">A equipe LF entra em contato para fechar o pedido (24h, à vista ou até 3x sem juros) e agendar a entrega. Limeira: grátis acima de R$ 50,00 (senão R$ 15,00). Fora de Limeira: SEDEX/PAC sob consulta.</div>`); }
   function gerarPdfCompraGarantia(id) { const p = pedidosCache.find(x => x.idPedido === id); if (!p) return; abrirJanelaImpressaoHtml(id, `<h2>Lima Fracaroli Joias — Compra & Garantia ${p.idPedido}</h2><p><strong>Cliente:</strong> ${p.cliente} | <strong>Status:</strong> PAGO</p><table><thead><tr><th>Código</th><th>Peça</th><th>Acabamento</th><th>Qtd</th><th>Valor</th></tr></thead><tbody>${(p.itens||[]).map(i=>`<tr><td>${i.codigo}</td><td>${i.descricao}</td><td>${i.acabamento||''}</td><td>${i.qtd}</td><td>R$ ${(Number(i.preco)*Number(i.qtd)).toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table><div class="garantia"><strong>Garantia de 1 Ano</strong> (apresentar este PDF). Evite lavar as mãos, banho, praia ou piscina usando as peças.</div>`); }
 
@@ -1708,7 +1424,7 @@
     div.innerHTML = clientesCache.map(cli => {
       const lib = clienteTemBrutosLiberados(cli);
       const contatoKey = (cli.nome || cli.whatsapp || cli.id || '').replace(/'/g, "\\'");
-      return `<div class="cliente-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong style="font-size:1.15rem;color:var(--gold-dark);">${cli.nome}</strong><div style="font-size:0.95rem;color:var(--ink-secondary);">${cli.whatsapp || '-'} • ${cli.cidade || '-'}/${cli.estado || '-'}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn ${lib ? 'btn-success' : 'btn-ghost'} btn-sm" onclick="alternarBrutosCliente('${contatoKey}', ${!lib})">${lib ? 'Brutos Liberados ✓' : 'Liberar Brutos'}</button><button class="btn btn-surface btn-sm" onclick="prepararEdicaoCliente('${contatoKey}')">Editar</button></div></div></div>`;
+      return `<div class="cliente-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong style="font-size:1.15rem;color:var(--xmas-red);">${cli.nome}</strong><div style="font-size:0.95rem;color:var(--ink-secondary);">${cli.whatsapp || '-'} • ${cli.cidade || '-'}/${cli.estado || '-'}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn ${lib ? 'btn-success' : 'btn-ghost'} btn-sm" onclick="alternarBrutosCliente('${contatoKey}', ${!lib})">${lib ? 'Brutos Liberados ✓' : 'Liberar Brutos'}</button><button class="btn btn-surface btn-sm" onclick="prepararEdicaoCliente('${contatoKey}')">Editar</button></div></div></div>`;
     }).join('');
   }
 
@@ -1771,7 +1487,7 @@
     const ld = document.getElementById('linhaDescontoCupom');
     if (cupomAplicado && desc > 0) { ld.classList.remove('hidden'); document.getElementById('labelCupomAplicado').innerText = `${cupomAplicado.codigo} -${pct}%`; document.getElementById('modalCartDesconto').innerText = '- R$ ' + desc.toFixed(2).replace('.', ','); } else ld.classList.add('hidden');
     document.getElementById('modalCartTotal').innerText = 'R$ ' + tot.toFixed(2).replace('.', ',');
-    document.getElementById('cartItemsList').innerHTML = carrinho.map(i => `<div class="cart-item"><div><strong class="mono" style="color:var(--gold-dark);">${i.codigo}</strong> — ${i.descricao}<br><span style="color:var(--ink-secondary);">${i.acabamento} • ${i.qtd}x R$ ${i.preco.toFixed(2).replace('.', ',')}</span></div><div style="display:flex;align-items:center;gap:6px;"><div class="qty-stepper"><button type="button" onclick="alterarQtdCard('${i.chave}', -1)">−</button><span class="mono">${i.qtd}</span><button type="button" onclick="alterarQtdCard('${i.chave}', 1)">+</button></div><button type="button" class="btn btn-danger btn-sm" onclick="removerCarrinho('${i.chave}')">Remover</button></div></div>`).join('');
+    document.getElementById('cartItemsList').innerHTML = carrinho.map(i => `<div class="cart-item"><div><strong class="mono" style="color:var(--xmas-red);">${i.codigo}</strong> — ${i.descricao}<br><span style="color:var(--ink-secondary);">${i.acabamento} • ${i.qtd}x R$ ${i.preco.toFixed(2).replace('.', ',')}</span></div><div style="display:flex;align-items:center;gap:6px;"><div class="qty-stepper"><button type="button" onclick="alterarQtdCard('${i.chave}', -1)">−</button><span class="mono">${i.qtd}</span><button type="button" onclick="alterarQtdCard('${i.chave}', 1)">+</button></div><button type="button" class="btn btn-danger btn-sm" onclick="removerCarrinho('${i.chave}')">Remover</button></div></div>`).join('');
   }
   async function enviarPedido() {
     if (!clienteLogado) { closeModal('modalCarrinho'); openModal('modalCliente'); return alert('Faça seu login ou cadastro.'); }
@@ -1786,4 +1502,3 @@
 </script>
 </body>
 </html>
-<div class="container">
