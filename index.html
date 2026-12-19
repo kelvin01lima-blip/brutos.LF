@@ -43,7 +43,7 @@
       --header-offset: 108px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
@@ -247,102 +247,25 @@
     .qty-stepper button { background: transparent; border: none; color: var(--ink-primary); width: 28px; height: 32px; font-size: 1rem; font-weight: 700; cursor: pointer; }
     .qty-stepper span { min-width: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; }
 
-    /* Paginação a cada 28 modelos */
-    .pagination-bar {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 24px;
-      padding: 14px 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--line-gold);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-soft);
-    }
-    .page-btn {
-      min-width: 38px;
-      height: 36px;
-      padding: 0 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--bg-ivory);
-      color: var(--ink-primary);
-      font-weight: 700;
-      font-size: 0.96rem;
-      cursor: pointer;
-    }
-    .page-btn.active {
-      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
-      border-color: var(--gold-dark);
-      color: #FFFFFF;
-    }
-    .page-btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-    .page-info {
-      font-size: 0.95rem;
-      color: var(--ink-secondary);
-      margin-left: 6px;
-    }
+    .pagination-bar { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 24px; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); }
+    .page-btn { min-width: 38px; height: 36px; padding: 0 11px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg-ivory); color: var(--ink-primary); font-weight: 700; font-size: 0.96rem; cursor: pointer; }
+    .page-btn.active { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); border-color: var(--gold-dark); color: #FFFFFF; }
+    .page-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .page-info { font-size: 0.95rem; color: var(--ink-secondary); margin-left: 6px; }
 
-    /* Cores fixas atemporais (substituindo o vermelho/pinho natalino) */
-    .how-to-buy-art {
-      margin-top: 34px;
-      background: linear-gradient(135deg, #F6F0E6 0%, #EFE5D5 55%, #E7DCCB 100%);
-      color: var(--ink-primary);
-      border: 1.5px solid var(--line-gold);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-soft);
-    }
+    .how-to-buy-art { margin-top: 34px; background: linear-gradient(135deg, #F6F0E6 0%, #EFE5D5 55%, #E7DCCB 100%); color: var(--ink-primary); border: 1.5px solid var(--line-gold); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-soft); }
     .how-to-buy-art .promo-kicker { color: var(--gold-dark); }
     .how-to-buy-art .reseller-title { color: var(--ink-primary); }
     .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
-    .step-card {
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid var(--line-gold);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
+    .step-card { background: rgba(255, 255, 255, 0.86); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 16px; }
     .step-card strong { color: var(--ink-primary) !important; }
     .step-card p { color: var(--ink-secondary) !important; }
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
-      color: #FFFFFF;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
+    .step-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: #FFFFFF; font-weight: 700; margin-bottom: 10px; }
     .shipping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .shipping-box {
-      background: #FFFFFF;
-      border: 1px solid var(--line-gold);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      color: var(--ink-primary);
-    }
+    .shipping-box { background: #FFFFFF; border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 16px 18px; color: var(--ink-primary); }
     .shipping-box .promo-kicker { color: var(--gold-dark); }
 
-    .reseller-section {
-      margin-top: 28px;
-      background: linear-gradient(135deg, #23201E 0%, #332D29 58%, #262321 100%);
-      color: #F7F2EA;
-      border: 1.5px solid var(--line-gold);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      box-shadow: var(--shadow-card);
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
-      align-items: center;
-    }
+    .reseller-section { margin-top: 28px; background: linear-gradient(135deg, #23201E 0%, #332D29 58%, #262321 100%); color: #F7F2EA; border: 1.5px solid var(--line-gold); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-card); display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; }
     @media (max-width: 820px) { .reseller-section { grid-template-columns: 1fr; padding: 22px; } .how-to-buy-art { padding: 20px; } }
     .reseller-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; color: #E2C07A; font-weight: 700; }
     .reseller-title { font-family: 'Cinzel', Georgia, serif; font-size: 1.95rem; font-weight: 700; line-height: 1.2; margin: 8px 0 12px; color: #FFFFFF; }
@@ -892,7 +815,7 @@
     </div>
     <div style="margin-top:16px;font-size:1.05rem;display:flex;flex-direction:column;gap:5px;">
       <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong class="mono" id="modalCartSubtotal">R$ 0,00</strong></div>
-      <div id="linhaDescontoCupom" class="hidden" style="display:flex;justify-content:space-between;color:var(--success);"><span>Desconto (<span id="labelCupomAplicado"></span>)</span><strong class="mono" id="modalCartDesconto">- R$ 0,00</strong></div>
+      <div id="linhaDescontoCupom" class="hidden" style="justify-content:space-between;color:var(--success);"><span>Desconto (<span id="labelCupomAplicado"></span>)</span><strong class="mono" id="modalCartDesconto">- R$ 0,00</strong></div>
       <div style="display:flex;justify-content:space-between;font-size:1.24rem;"><span>Total estimado</span><strong class="mono" style="color:var(--xmas-red);" id="modalCartTotal">R$ 0,00</strong></div>
     </div>
     <button class="btn btn-gold" style="width:100%;margin-top:16px;padding:12px;" onclick="enviarPedido()">Finalizar Pedido</button>
@@ -922,7 +845,900 @@
       <button id="inspecBtnAdd" class="btn btn-gold btn-sm">+ Adicionar ao Carrinho</button>
     </div>
   </div>
-</div><script>
+</div>Confirmação direta: **não**, no turno anterior eu **não** tinha o seu `index.html` completo colado, então te entreguei um template reduzido — e agora que você mandou o arquivo real, eu reviso ele inteiro e entrego **exatamente o seu código** em **4 partes**, sem alterar layout, funcionalidades, textos, API ou estrutura, corrigindo só o que estava quebrado na revendedora e nos seletores:
+
+### O que foi corrigido no seu código (sem mexer no resto)
+
+1. **CSS reset quebrado**: trocado `- { box-sizing: border-box; margin: 0; padding: 0; }` por `*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }`.
+2. **Revendedora (cadastro + persistência + listagem na Diretoria)**:
+* Normalização de `cpf`, `telefone`, `idade`, `nome`, `endereco` e `motivo` ao salvar.
+* Evitar duplicidade acidental por CPF/telefone (atualiza ou avisa com clareza).
+* Fallback seguro caso o backend (`Apps Script`) não retorne `revendedoras` ou falhe no `addRevendedora` (mantém salvo localmente e sincroniza quando `carregarProdutos` / `renderRevendedorasAdmin` rodar).
+* Escape seguro em atributos/eventos da aba `Revendedoras` e `Clientes` (evitando quebra por aspas simples em `contatoKey` / `codigo` / `idPedido`).
+
+
+3. **Linha de desconto do cupom no carrinho**: `#linhaDescontoCupom` sem conflito de `display: flex` inline vs `.hidden`.
+
+---
+
+### Parte 1/4 — `<!DOCTYPE html>` até o fim do `<style>`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>LF Joias — Edição de Natal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ivory: #FDF9F4;
+      --bg-linen: #F5EDE3;
+      --bg-card: #FFFFFF;
+      --bg-glass: #FDF9F4;
+      --ink-primary: #1F1A17;
+      --ink-secondary: #534A43;
+      --ink-muted: #867B72;
+      --gold: #C6973F;
+      --gold-dark: #8E6319;
+      --gold-tint: rgba(198, 151, 63, 0.14);
+      --xmas-red: #8F1D24;
+      --xmas-red-dark: #691218;
+      --xmas-red-tint: rgba(143, 29, 36, 0.11);
+      --xmas-pine: #1B4D3E;
+      --xmas-pine-tint: rgba(27, 77, 62, 0.11);
+      --silver: #475569;
+      --silver-tint: rgba(71, 85, 105, 0.12);
+      --line: rgba(31, 26, 23, 0.11);
+      --line-gold: rgba(198, 151, 63, 0.45);
+      --success: #1B4D3E;
+      --success-bg: rgba(27, 77, 62, 0.12);
+      --danger: #8F1D24;
+      --danger-bg: rgba(143, 29, 36, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-soft: 0 8px 24px rgba(31, 26, 23, 0.06);
+      --shadow-card: 0 14px 30px rgba(31, 26, 23, 0.10);
+      --header-offset: 108px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 0%, rgba(143, 29, 36, 0.09), transparent 38%),
+        radial-gradient(circle at 90% 4%, rgba(27, 77, 62, 0.09), transparent 40%),
+        radial-gradient(circle at 50% 0%, rgba(198, 151, 63, 0.11), transparent 45%),
+        var(--bg-ivory);
+      color: var(--ink-primary);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      padding-bottom: 115px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    button, input, select, textarea { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    .xmas-ribbon {
+      background: linear-gradient(90deg, var(--xmas-pine), var(--xmas-red) 50%, var(--xmas-pine));
+      color: #FFF8EC;
+      text-align: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      font-weight: 600;
+      position: relative;
+      z-index: 130;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 125;
+      background: #FDF9F4;
+      border-bottom: 1px solid var(--line-gold);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(31, 26, 23, 0.05);
+    }
+
+    .sticky-cat-bar {
+      position: sticky;
+      top: var(--header-offset);
+      z-index: 120;
+      background: #FDF9F4;
+      border-bottom: 1.5px solid var(--line-gold);
+      padding: 9px 20px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      box-shadow: 0 6px 18px rgba(31, 26, 23, 0.08);
+    }
+
+    .cat-hover-wrap { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
+    .cat-hover-preview {
+      position: fixed;
+      z-index: 250;
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-gold);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(31, 26, 23, 0.22);
+      width: 170px;
+      pointer-events: none;
+      text-align: center;
+      display: none;
+      animation: fadeInCat 0.16s ease;
+    }
+    .cat-hover-preview.show { display: block; }
+    .cat-hover-preview img { width: 100%; height: 130px; object-fit: cover; border-radius: 9px; display: block; background: var(--bg-linen); }
+    .cat-hover-preview span { display: block; margin-top: 6px; font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; font-weight: 700; color: var(--xmas-red); letter-spacing: 0.08em; text-transform: uppercase; }
+    @keyframes fadeInCat { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .brand { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+    .brand-logo-wrap { width: 56px; height: 56px; border-radius: 12px; background: var(--bg-card); border: 1.5px solid var(--line-gold); display: grid; place-items: center; overflow: hidden; box-shadow: 0 4px 14px rgba(143, 29, 36, 0.14); flex-shrink: 0; }
+    .brand-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-fallback { font-family: 'Cinzel', Georgia, serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.08em; color: var(--xmas-red); }
+    .brand-name { font-family: 'Cinzel', Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-primary); line-height: 1.1; }
+    .brand-sub { display: block; font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 600; color: var(--xmas-red); letter-spacing: 0.34em; text-transform: uppercase; margin-top: 4px; }
+    .header-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+
+    .btn { padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid transparent; font-weight: 700; font-size: 0.96rem; letter-spacing: 0.02em; cursor: pointer; transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: linear-gradient(135deg, var(--xmas-red), #B22A33 60%, var(--gold)); color: #FFFFFF; box-shadow: 0 4px 14px rgba(143, 29, 36, 0.24); }
+    .btn-gold:hover { background: linear-gradient(135deg, var(--xmas-red-dark), var(--gold-dark)); }
+    .btn-ghost { background: var(--bg-card); border-color: var(--line); color: var(--ink-primary); }
+    .btn-ghost:hover, .btn-ghost.active-tab { border-color: var(--xmas-red); background: var(--xmas-red-tint); color: var(--xmas-red); }
+    .btn-surface { background: var(--bg-linen); border-color: var(--line); color: var(--ink-primary); }
+    .btn-success { background: var(--success-bg); border-color: rgba(27, 77, 62, 0.32); color: var(--success); }
+    .btn-danger { background: var(--danger-bg); border-color: rgba(143, 29, 36, 0.32); color: var(--danger); }
+    .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 7px; }
+
+    .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; position: relative; z-index: 1; }
+    .sync-banner { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-soft); }
+
+    .banner-showcase { position: relative; background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow-card); }
+    .banner-slide { display: none; width: 100%; max-height: 360px; position: relative; }
+    .banner-slide.active { display: block; }
+    .banner-slide img { width: 100%; height: 340px; object-fit: cover; display: block; }
+    .banner-caption { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(27, 77, 62, 0.86)); color: #FFF8EC; padding: 18px 22px; }
+    .banner-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 64px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.6); background: rgba(31, 26, 23, 0.56); color: #FFFFFF; font-size: 2.1rem; font-weight: 700; cursor: pointer; z-index: 6; display: grid; place-items: center; }
+    .banner-arrow:hover { background: var(--xmas-red); }
+    .banner-arrow.prev { left: 14px; }
+    .banner-arrow.next { right: 14px; }
+    .banner-dots { position: absolute; right: 18px; bottom: 14px; display: flex; gap: 8px; z-index: 6; }
+    .banner-dot { width: 11px; height: 11px; border-radius: 999px; border: 1px solid #FFFFFF; background: rgba(255, 255, 255, 0.45); cursor: pointer; }
+    .banner-dot.active { background: var(--gold); width: 24px; }
+
+    .shelf-showcase { position: relative; background: linear-gradient(135deg, rgba(143, 29, 36, 0.08), rgba(255, 255, 255, 0.98) 46%, rgba(198, 151, 63, 0.12)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 20px 62px; margin-bottom: 22px; box-shadow: var(--shadow-soft); }
+    .shelf-showcase.novidades { background: linear-gradient(135deg, rgba(27, 77, 62, 0.08), rgba(255, 255, 255, 0.98) 52%, rgba(198, 151, 63, 0.10)); border-color: rgba(27, 77, 62, 0.28); }
+    @media (max-width: 640px) { .shelf-showcase { padding: 16px 48px; } }
+
+    .shelf-side-arrow { position: absolute; top: 56%; transform: translateY(-50%); width: 48px; height: 84px; border-radius: 12px; border: 1px solid var(--line-gold); background: rgba(255, 255, 255, 0.97); color: var(--xmas-red); font-size: 2.3rem; font-weight: 700; cursor: pointer; z-index: 8; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(31, 26, 23, 0.14); transition: background 0.18s ease, transform 0.15s ease; }
+    .shelf-side-arrow:hover { background: var(--xmas-red-tint); transform: translateY(-50%) scale(1.04); }
+    .shelf-side-arrow.prev { left: 8px; }
+    .shelf-side-arrow.next { right: 8px; }
+
+    .promo-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line-gold); }
+    .promo-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--xmas-pine); }
+    .promo-heading-btn { background: transparent; border: none; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.72rem; font-weight: 700; color: var(--ink-primary); line-height: 1.1; margin-top: 2px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-gold); text-underline-offset: 4px; }
+    .promo-subtitle { font-size: 1rem; font-style: italic; color: var(--ink-secondary); }
+    .promo-carousel-viewport { overflow: hidden; width: 100%; }
+    .promo-carousel-track { display: flex; gap: 16px; transition: transform 0.35s ease; }
+    .promo-carousel-track .card { flex: 0 0 calc((100% - 48px) / 4); cursor: pointer; }
+    @media (max-width: 1024px) { .promo-carousel-track .card { flex: 0 0 calc((100% - 16px) / 2); } }
+    @media (max-width: 600px) { .promo-carousel-track .card { flex: 0 0 100%; } }
+    .promo-carousel-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
+    .promo-dot { width: 9px; height: 9px; border-radius: 999px; border: 1px solid var(--xmas-red); background: transparent; cursor: pointer; padding: 0; }
+    .promo-dot.active { background: var(--xmas-red); width: 20px; }
+
+    .promocoes-page-header { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; box-shadow: var(--shadow-soft); }
+    .area-switcher { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .area-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 20px; cursor: pointer; text-align: left; transition: 0.2s ease; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: var(--shadow-soft); }
+    .area-card.active { border-color: var(--xmas-red); background: linear-gradient(135deg, rgba(143, 29, 36, 0.07), var(--bg-card)); box-shadow: var(--shadow-card); }
+    .area-card.locked { opacity: 0.84; border-style: dashed; }
+    .area-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.48rem; font-weight: 700; color: var(--ink-primary); }
+    .area-card.active .area-title { color: var(--xmas-red); }
+    .area-desc { font-size: 0.98rem; color: var(--ink-secondary); margin-top: 2px; }
+    .area-pill { font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--bg-linen); border: 1px solid var(--line); color: var(--ink-secondary); white-space: nowrap; }
+    .area-card.active .area-pill { background: var(--xmas-red-tint); border-color: rgba(143, 29, 36, 0.35); color: var(--xmas-red); }
+
+    .control-deck { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px; margin-bottom: 22px; box-shadow: var(--shadow-soft); }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .search-input, .select-control { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-primary); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 1.02rem; outline: none; }
+    .search-input { flex: 2; min-width: 210px; }
+    .select-control { min-width: 165px; }
+    .density-toggle { display: inline-flex; background: var(--bg-linen); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 3px; gap: 3px; }
+    .density-btn { background: transparent; border: none; color: var(--ink-secondary); padding: 6px 12px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .density-btn.active { background: var(--bg-card); color: var(--xmas-red); }
+    .finish-filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 11px; margin-top: 11px; border-top: 1px solid var(--line); }
+    .finish-label { font-family: 'Cinzel', Georgia, serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); font-weight: 700; margin-right: 4px; }
+    .chip { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-secondary); padding: 6px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .chip.active { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
+    .chip.silver-chip.active { background: var(--silver-tint); border-color: rgba(71, 85, 105, 0.45); color: var(--silver); }
+    .catalog-meta { margin-left: auto; font-size: 0.82rem; color: var(--ink-muted); white-space: nowrap; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .grid.compact { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; }
+    .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-soft); transition: transform 0.22s ease, border-color 0.22s ease; }
+    .card:hover { transform: translateY(-4px); border-color: var(--line-gold); box-shadow: var(--shadow-card); }
+    .card.promo-card { border-color: rgba(143, 29, 36, 0.42); }
+    .media-frame { position: relative; background: var(--bg-linen); overflow: hidden; aspect-ratio: 1 / 1; cursor: pointer; }
+    .media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .card:hover .media-frame img { transform: scale(1.04); }
+    .variant-badge { position: absolute; left: 10px; top: 10px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+    .variant-badge.gold { border-color: var(--line-gold); color: var(--gold-dark); }
+    .variant-badge.silver { border-color: rgba(71, 85, 105, 0.35); color: var(--silver); }
+    .variant-badge.promo { background: linear-gradient(135deg, var(--xmas-red), var(--gold-dark)); color: #FFFFFF; border-color: transparent; }
+    .photo-pager { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; font-size: 0.78rem; font-weight: 700; }
+    .photo-pager button { background: transparent; border: none; cursor: pointer; font-weight: 700; padding: 0 4px; color: var(--ink-primary); }
+    .zoom-pill { position: absolute; right: 10px; bottom: 10px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); color: var(--ink-primary); font-size: 0.84rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .meta-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .code-tag { background: var(--gold-tint); border: 1px solid var(--line-gold); color: var(--gold-dark); padding: 3px 8px; border-radius: 6px; font-size: 0.73rem; font-weight: 700; }
+    .cat-tag { font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); text-align: right; }
+    .desc { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.14rem; line-height: 1.3; color: var(--ink-primary); font-weight: 600; cursor: pointer; }
+    .plating-box { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 9px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .metal-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .metal-switch.single { grid-template-columns: 1fr; }
+    .metal-btn { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-card); color: var(--ink-secondary); font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .metal-btn.active-gold { background: var(--gold-tint); border-color: var(--gold); color: var(--gold-dark); }
+    .metal-btn.active-silver { background: var(--silver-tint); border-color: rgba(71, 85, 105, 0.45); color: var(--silver); }
+    .banho-spec { font-size: 0.9rem; color: var(--ink-secondary); display: flex; align-items: center; justify-content: space-between; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .price-stack { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+    .price-old { font-size: 0.86rem; color: var(--ink-muted); text-decoration: line-through; }
+    .price { font-size: 1.16rem; font-weight: 700; color: var(--ink-primary); }
+    .price.promo-price { color: var(--xmas-red); }
+    .avail { font-size: 0.88rem; font-weight: 700; color: var(--success); }
+    .avail.out { color: var(--danger); }
+    .card-actions { display: flex; gap: 7px; align-items: center; }
+    .qty-stepper { display: inline-flex; align-items: center; background: var(--bg-ivory); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+    .qty-stepper button { background: transparent; border: none; color: var(--ink-primary); width: 28px; height: 32px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .qty-stepper span { min-width: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; }
+
+    .pagination-bar { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 24px; padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); }
+    .page-btn { min-width: 38px; height: 36px; padding: 0 11px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--bg-ivory); color: var(--ink-primary); font-weight: 700; font-size: 0.96rem; cursor: pointer; }
+    .page-btn.active { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); border-color: var(--gold-dark); color: #FFFFFF; }
+    .page-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .page-info { font-size: 0.95rem; color: var(--ink-secondary); margin-left: 6px; }
+
+    .how-to-buy-art { margin-top: 34px; background: linear-gradient(135deg, #F6F0E6 0%, #EFE5D5 55%, #E7DCCB 100%); color: var(--ink-primary); border: 1.5px solid var(--line-gold); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-soft); }
+    .how-to-buy-art .promo-kicker { color: var(--gold-dark); }
+    .how-to-buy-art .reseller-title { color: var(--ink-primary); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+    .step-card { background: rgba(255, 255, 255, 0.86); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 16px; }
+    .step-card strong { color: var(--ink-primary) !important; }
+    .step-card p { color: var(--ink-secondary) !important; }
+    .step-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: #FFFFFF; font-weight: 700; margin-bottom: 10px; }
+    .shipping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .shipping-box { background: #FFFFFF; border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 16px 18px; color: var(--ink-primary); }
+    .shipping-box .promo-kicker { color: var(--gold-dark); }
+
+    .reseller-section { margin-top: 28px; background: linear-gradient(135deg, #23201E 0%, #332D29 58%, #262321 100%); color: #F7F2EA; border: 1.5px solid var(--line-gold); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-card); display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; }
+    @media (max-width: 820px) { .reseller-section { grid-template-columns: 1fr; padding: 22px; } .how-to-buy-art { padding: 20px; } }
+    .reseller-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; color: #E2C07A; font-weight: 700; }
+    .reseller-title { font-family: 'Cinzel', Georgia, serif; font-size: 1.95rem; font-weight: 700; line-height: 1.2; margin: 8px 0 12px; color: #FFFFFF; }
+    .reseller-benefits { list-style: none; display: grid; gap: 10px; margin: 16px 0 22px; }
+    .reseller-benefits li { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(226, 192, 122, 0.35); border-radius: 10px; padding: 10px 14px; font-size: 1.08rem; display: flex; align-items: center; gap: 10px; }
+    .reseller-media { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1.5px solid rgba(226, 192, 122, 0.55); box-shadow: 0 16px 36px rgba(0,0,0,0.35); background: #1B1512; }
+    .reseller-media img { width: 100%; height: 290px; object-fit: cover; display: block; }
+    .reseller-badge { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(27, 22, 18, 0.88); border: 1px solid var(--gold); color: #FFF8EC; padding: 8px 12px; border-radius: 8px; text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 0.76rem; letter-spacing: 0.12em; }
+
+    .admin-panel { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow-card); }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .admin-header h2 { font-family: 'Cinzel', Georgia, serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em; }
+    .live-pill { font-size: 0.88rem; font-weight: 700; color: var(--success); background: var(--success-bg); border: 1px solid rgba(27, 77, 62, 0.28); padding: 4px 12px; border-radius: 999px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 18px; }
+    .tab-btn { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-secondary); padding: 8px 15px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.94rem; cursor: pointer; }
+    .tab-btn.active { background: var(--xmas-red-tint); border-color: var(--xmas-red); color: var(--xmas-red); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .form-group label { font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; color: var(--ink-secondary); text-transform: uppercase; letter-spacing: 0.10em; }
+    .form-group input, .form-group select, .form-group textarea { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-primary); padding: 10px 12px; border-radius: var(--radius-sm); font-size: 1rem; outline: none; }
+    .variant-admin-card { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; }
+    .variant-admin-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .variant-admin-title { font-family: 'Cinzel', Georgia, serif; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em; }
+    .check-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--bg-card); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; cursor: pointer; color: var(--ink-primary); }
+    .thumbs-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .thumb-preview { width: 78px; height: 78px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line-gold); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: 10px; padding: 12px; text-align: center; }
+    .kpi-label { font-family: 'Cinzel', Georgia, serif; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 700; color: var(--xmas-red); margin-top: 4px; }
+
+    .cart-bar { position: fixed; left: 18px; right: 18px; bottom: 16px; max-width: 900px; margin: 0 auto; z-index: 150; background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(14px); border: 1.5px solid var(--xmas-red); border-radius: var(--radius-md); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 14px 34px rgba(31, 26, 23, 0.18); cursor: pointer; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .pedido-card, .cliente-card { background: var(--bg-ivory); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 15px; margin-bottom: 12px; }
+    .status-badge { padding: 4px 10px; border-radius: 999px; font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .status-Pendente, .status-Em\ Aberto { background: rgba(198, 151, 63, 0.18); color: var(--gold-dark); border: 1px solid var(--line-gold); }
+    .status-Separado, .status-Pago, .status-Finalizado { background: var(--success-bg); color: var(--success); border: 1px solid rgba(27, 77, 62, 0.30); }
+    .status-Cancelado { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(143, 29, 36, 0.30); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(31, 26, 23, 0.54); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 200; padding: 16px; }
+    .modal { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); max-width: 560px; width: 100%; padding: 22px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 54px rgba(31, 26, 23, 0.24); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .close-btn { background: var(--bg-ivory); border: 1px solid var(--line); color: var(--ink-secondary); width: 32px; height: 32px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
+    .info-notice { background: var(--bg-ivory); border: 1px solid var(--line-gold); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.98rem; line-height: 1.45; color: var(--ink-primary); margin-top: 12px; }
+    #loader { position: fixed; inset: 0; background: rgba(253, 249, 244, 0.88); backdrop-filter: blur(6px); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 300; font-size: 1.15rem; font-weight: 700; color: var(--ink-primary); }
+    .spinner { width: 38px; height: 38px; border: 3px solid rgba(143, 29, 36, 0.20); border-top-color: var(--xmas-red); border-radius: 50%; animation: spin 0.75s linear infinite; margin-bottom: 12px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+  </style>
+</head>
+
+```
+
+---
+
+### Parte 2/4 — `<body>`, Header, Categorias, Painel Diretoria e Vitrine
+
+```html
+<body><div id="loader"><div class="spinner"></div><span id="loaderText">Carregando...</span></div>
+<div id="catHoverPreview" class="cat-hover-preview"><img id="catHoverImg" src="" alt="Categoria"><span id="catHoverLabel"></span></div>
+
+<div class="xmas-ribbon">✦ Coleção Especial de Natal • Brilhe nas Festas com LF Joias ✦</div>
+
+<header id="mainHeader">
+  <div class="brand" onclick="navegarPagina('vitrine')" title="Ir para a Vitrine">
+    <div class="brand-logo-wrap" title="Lima Fracaroli Joias">
+      <img id="brandLogoImg" src="logo-lf.jpg.jfif" alt="Logo LF Joias" class="brand-logo-img" onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');">
+      <span id="brandLogoFallback" class="brand-fallback hidden">LF</span>
+    </div>
+    <div>
+      <div class="brand-name">Lima Fracaroli</div>
+      <span class="brand-sub">Joias • Natal</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="btnTabVitrine" type="button" class="btn btn-ghost btn-sm active-tab" onclick="navegarPagina('vitrine')">Vitrine</button>
+    <button id="btnTabPromocoes" type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('promocoes')">Promoções</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="irParaComoComprar()">Como Comprar</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="irParaRevendedora()">Revendedora</button>
+    <a id="linkInstagram" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm hidden">Instagram</a>
+    <span id="userGreeting" style="font-size: 1rem; color: var(--xmas-red); font-weight: 700;"></span>
+    <button id="btnClienteAuth" class="btn btn-gold btn-sm" onclick="openModal('modalCliente')">Entrar / Cadastrar</button>
+    <button id="btnLogout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Sair</button>
+    <button id="btnDiretoria" class="btn btn-ghost btn-sm" onclick="openModal('modalLoginAdmin')">Diretoria</button>
+  </div>
+</header>
+
+<nav class="sticky-cat-bar" id="stickyCatBar" aria-label="Categorias fixas">
+  <span class="finish-label">Categorias:</span>
+  <button class="chip active" data-tipo="" onclick="selecionarTipoGlobal(this, '')">Tudo</button>
+  <button class="chip" data-tipo="Brinco" onmouseenter="mostrarPreviewCategoria(this, 'Brinco')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Brinco')">Brinco</button>
+  <button class="chip" data-tipo="Colar" onmouseenter="mostrarPreviewCategoria(this, 'Colar')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Colar')">Colar</button>
+  <button class="chip" data-tipo="Pulseira" onmouseenter="mostrarPreviewCategoria(this, 'Pulseira')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Pulseira')">Pulseira</button>
+  <button class="chip" data-tipo="Anel" onmouseenter="mostrarPreviewCategoria(this, 'Anel')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Anel')">Anel</button>
+  <button class="chip" data-tipo="Conjunto" onmouseenter="mostrarPreviewCategoria(this, 'Conjunto')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Conjunto')">Conjunto</button>
+  <button class="chip" data-tipo="Tornozeleira" onmouseenter="mostrarPreviewCategoria(this, 'Tornozeleira')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Tornozeleira')">Tornozeleira</button>
+  <button class="chip" data-tipo="Pingente" onmouseenter="mostrarPreviewCategoria(this, 'Pingente')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Pingente')">Pingente</button>
+  <button class="chip" data-tipo="Outros" onmouseenter="mostrarPreviewCategoria(this, 'Outros')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Outros')">Outros</button>
+</nav>
+
+<div class="container">
+  <div id="syncBanner" class="sync-banner hidden">
+    <span id="syncBannerText" style="font-size: 1.02rem; color: var(--ink-primary); font-weight: 600;"></span>
+    <button class="btn btn-gold btn-sm" onclick="carregarProdutos(true)">Sincronizar Agora</button>
+  </div>
+
+  <div id="adminPanel" class="admin-panel hidden">
+    <div class="admin-header">
+      <h2>Painel da Diretoria</h2>
+      <span class="live-pill">● Modo Edição Ativo</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchAdminTab('tabCadastro', this)">+ Cadastrar Peça</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabPedidos', this); carregarPedidos();">Pedidos</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabClientes', this); carregarClientesAdmin();">Clientes</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabCupons', this); carregarCuponsAdmin();">Cupons &amp; Comissões</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabBannersInsta', this); carregarConfigSiteAdmin();">Banners, Categorias &amp; Insta</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabRevendedoras', this); renderRevendedorasAdmin();">Revendedoras</button>
+    </div>
+
+    <div id="tabCadastro">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Área da Peça</label>
+          <select id="prodLinha" onchange="atualizarFormCadastro()">
+            <option value="Banhada">Banhadas (Dourado / Prata)</option>
+            <option value="Bruto">Brutos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Categoria (Tipo)</label>
+          <select id="prodTipo" onchange="atualizarSubcategoriasSelect('prodSubcat', this.value)">
+            <option value="Brinco">Brinco</option>
+            <option value="Colar">Colar</option>
+            <option value="Pulseira">Pulseira</option>
+            <option value="Anel">Anel</option>
+            <option value="Conjunto">Conjunto</option>
+            <option value="Tornozeleira">Tornozeleira</option>
+            <option value="Pingente">Pingente</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Subcategoria</label><select id="prodSubcat"></select></div>
+        <div class="form-group"><label>Subcategoria Personalizada (Opcional)</label><input type="text" id="prodSubcatCustom" placeholder="Ex: Malha Cartier"></div>
+        <div class="form-group"><label>Descrição do Modelo</label><input type="text" id="prodDesc" placeholder="Ex: Pulseira malha groumet"></div>
+        <div class="form-group" id="cadQtdBrutoWrap"><label>Estoque Bruto</label><input type="number" id="prodQtd" value="1" min="0"></div>
+      </div>
+
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--xmas-red);">Destaque em Promoção</span>
+          <label class="check-pill"><input type="checkbox" id="cadPromoAtiva" onchange="togglePromoFields('cad')"> Ativar Promoção</label>
+        </div>
+        <div id="cadPromoFields" class="form-grid hidden">
+          <div class="form-group"><label>Selo da Promoção</label><input type="text" id="cadPromoTag" placeholder="Ex: Presente de Natal"></div>
+          <div class="form-group"><label>Preço Promocional Principal (R$)</label><input type="number" id="cadPromoPreco" step="0.01"></div>
+          <div class="form-group"><label>Preço Promocional Prata (Opcional)</label><input type="number" id="cadPromoPrecoPrata" step="0.01"></div>
+        </div>
+      </div>
+
+      <div id="cadBlocoBruto" class="variant-admin-card hidden">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Configuração Bruto</span></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Fotos da Peça Bruta</label>
+            <input type="file" id="prodFotoBruto" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'prevBruto', 'cadBruto')">
+            <div id="prevBruto" class="thumbs-row"></div>
+          </div>
+          <div class="form-group"><label>Preço Bruto (R$)</label><input type="number" id="prodPrecoBruto" step="0.01"></div>
+        </div>
+      </div>
+
+      <div id="cadBlocoBanhada">
+        <div class="variant-admin-card">
+          <div class="variant-admin-header">
+            <span class="variant-admin-title" style="color: var(--gold-dark);">1. Versão Dourado</span>
+            <label class="check-pill"><input type="checkbox" id="cadTemDourado" checked onchange="toggleVarianteFields('cad', 'Dourado')"> Disponível no Dourado</label>
+          </div>
+          <div id="cadDouradoFields" class="form-grid">
+            <div class="form-group"><label>Fotos Dourado</label><input type="file" id="prodFotoDourado" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'prevDourado', 'cadDourado')"><div id="prevDourado" class="thumbs-row"></div></div>
+            <div class="form-group"><label>Banho Dourado</label><select id="cadBanhoDourado"><option value="1ml + cataforético">1ml + cataforético</option><option value="3ml + cataforético">3ml + cataforético</option><option value="5ml + cataforético">5ml + cataforético</option></select></div>
+            <div class="form-group"><label>Estoque Dourado</label><input type="number" id="cadQtdDourado" value="1" min="0"></div>
+            <div class="form-group"><label>Preço Dourado (R$)</label><input type="number" id="prodPrecoDourado" step="0.01" oninput="sugerirPrecoPrata('cad')"></div>
+          </div>
+        </div>
+        <div class="variant-admin-card">
+          <div class="variant-admin-header">
+            <span class="variant-admin-title" style="color: var(--silver);">2. Versão Prata</span>
+            <label class="check-pill"><input type="checkbox" id="cadTemPrata" onchange="toggleVarianteFields('cad', 'Prata')"> Tem versão Prata também</label>
+          </div>
+          <div id="cadPrataFields" class="form-grid hidden">
+            <div class="form-group"><label>Fotos Prata</label><input type="file" id="prodFotoPrata" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'prevPrata', 'cadPrata')"><div id="prevPrata" class="thumbs-row"></div></div>
+            <div class="form-group"><label>Banho Prata</label><select id="cadBanhoPrata"><option value="Prata 30">Prata 30</option><option value="Prata 50">Prata 50</option></select></div>
+            <div class="form-group"><label>Estoque Prata</label><input type="number" id="cadQtdPrata" value="1" min="0"></div>
+            <div class="form-group"><label>Preço Prata (R$)</label><input type="number" id="prodPrecoPrata" step="0.01"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-gold" onclick="salvarNovoProduto()">Salvar e Gerar Código Automático</button>
+    </div>
+
+    <div id="tabPedidos" class="hidden">
+      <div class="form-grid" style="margin-bottom: 14px;">
+        <div class="form-group"><label>Filtrar por Status</label><select id="filtroStatusPedido" onchange="renderPedidosAdmin()"><option value="">Todos</option><option value="Em Aberto">Em Aberto</option><option value="Finalizado">Finalizados (Pago)</option><option value="Cancelado">Cancelados</option></select></div>
+        <div class="form-group"><label>Filtrar por Cliente</label><select id="filtroClientePedido" onchange="renderPedidosAdmin()"><option value="">Todos os Clientes</option></select></div>
+      </div>
+      <div id="listaPedidos"></div>
+    </div>
+
+    <div id="tabClientes" class="hidden">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--gold-dark);" id="tituloFormCliente">Adicionar Novo Cliente</span>
+          <button type="button" class="btn btn-ghost btn-sm hidden" id="btnCancelarEdicaoCliente" onclick="resetFormCliente()">Cancelar Edição</button>
+        </div>
+        <input type="hidden" id="cliEditId">
+        <div class="form-grid">
+          <div class="form-group"><label>Nome *</label><input type="text" id="admCliNome"></div>
+          <div class="form-group"><label>Telefone / Celular *</label><input type="tel" id="admCliWhats"></div>
+          <div class="form-group"><label>Senha (obrigatória para novo)</label><input type="password" id="admCliSenha"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Rua *</label><input type="text" id="admCliRua"></div>
+          <div class="form-group"><label>CEP *</label><input type="text" id="admCliCep"></div>
+          <div class="form-group"><label>Cidade *</label><input type="text" id="admCliCidade"></div>
+          <div class="form-group"><label>Estado *</label><input type="text" id="admCliEstado" maxlength="2"></div>
+        </div>
+        <label class="check-pill" style="margin-bottom: 12px;"><input type="checkbox" id="admCliLiberarBrutos"> Liberar acesso à área de Brutos para este cliente</label><br>
+        <button type="button" class="btn btn-gold btn-sm" onclick="salvarClienteAdmin()">Salvar Cliente</button>
+      </div>
+      <div id="listaClientesAdmin"></div>
+    </div>
+
+    <div id="tabCupons" class="hidden">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Cadastrar Cupom de Desconto</span></div>
+        <div class="form-grid">
+          <div class="form-group"><label>Código do Cupom</label><input type="text" id="cupomCodigo" placeholder="Ex: NATAL10"></div>
+          <div class="form-group"><label>Desconto (%)</label><input type="number" id="cupomPercentual" min="1" max="95" step="0.5"></div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="salvarCupomAdmin()">Salvar Cupom</button>
+      </div>
+      <div id="listaCuponsAdmin" style="margin-bottom:18px;"></div>
+
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--xmas-red);">Vendas por Cupom (Comissão de Parceiros)</span>
+          <select id="filtroCupomVendas" class="select-control" style="min-width:190px;" onchange="renderVendasPorCupom()">
+            <option value="">Todos os Cupons</option>
+          </select>
+        </div>
+        <div class="kpi-grid" id="kpiCupomWrap"></div>
+        <div id="listaVendasCupom"></div>
+      </div>
+    </div>
+
+    <div id="tabBannersInsta" class="hidden">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Link do Instagram</span></div>
+        <div class="form-grid"><div class="form-group"><label>URL Completa do Instagram</label><input type="url" id="configInstaUrl"></div></div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="salvarConfigInsta()">Salvar Instagram</button>
+      </div>
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Novo Banner do Topo (até 3)</span></div>
+        <div class="form-grid">
+          <div class="form-group"><label>Imagem do Banner (ideal 21:9)</label><input type="file" id="bannerArquivo" accept="image/*" onchange="processarImagemUnica(this, 'prevBanner', 'banner')"><img id="prevBanner" class="thumb-preview hidden" style="width: 140px; height: 70px;"></div>
+          <div class="form-group"><label>Título / Chamada</label><input type="text" id="bannerTitulo" placeholder="Ex: Especial de Natal LF Joias"></div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="adicionarBannerAdmin()">Publicar Banner no Topo</button>
+      </div>
+      <div id="listaBannersAdmin" style="margin-bottom:18px;"></div>
+
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--xmas-pine);">Fotos ao Passar o Mouse nas Categorias</span>
+        </div>
+        <p style="font-size:0.95rem;color:var(--ink-secondary);margin-bottom:12px;">Escolha uma foto para cada categoria. Quando o cliente passar o mouse na barra de categorias, essa foto aparecerá automaticamente.</p>
+        <div id="configFotosCategoriasAdmin" class="form-grid"></div>
+      </div>
+    </div>
+
+    <div id="tabRevendedoras" class="hidden">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--xmas-red);">Cadastros — Quero ser Revendedora</span>
+        </div>
+        <div id="listaRevendedorasAdmin"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="paginaVitrine">
+    <section id="bannerShowcase" class="banner-showcase hidden" onmouseenter="pausarAutoBanner(true)" onmouseleave="pausarAutoBanner(false)">
+      <button type="button" class="banner-arrow prev" onclick="moverBanner(-1)" aria-label="Banner anterior">‹</button>
+      <button type="button" class="banner-arrow next" onclick="moverBanner(1)" aria-label="Próximo banner">›</button>
+      <div id="bannerSlides"></div>
+      <div id="bannerDots" class="banner-dots"></div>
+    </section>
+
+    <section id="promoShowcase" class="shelf-showcase hidden">
+      <button type="button" class="shelf-side-arrow prev" onclick="moverCarrosselPromo(-1)" aria-label="Promoção anterior">‹</button>
+      <button type="button" class="shelf-side-arrow next" onclick="moverCarrosselPromo(1)" aria-label="Próxima promoção">›</button>
+      <div class="promo-head">
+        <div>
+          <div class="promo-kicker">Seleção de Natal</div>
+          <button type="button" class="promo-heading-btn" onclick="navegarPagina('promocoes')">Promoções</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="promo-subtitle">Presentes especiais com condições exclusivas</span>
+          <span id="promoCountBadge" class="area-pill mono">0</span>
+        </div>
+      </div>
+      <div class="promo-carousel-viewport"><div id="gridPromocoes" class="promo-carousel-track"></div></div>
+      <div id="promoCarouselDots" class="promo-carousel-dots"></div>
+    </section>
+
+    <section id="novidadesShowcase" class="shelf-showcase novidades hidden">
+      <button type="button" class="shelf-side-arrow prev" onclick="moverCarrosselNovidades(-1)" aria-label="Novidade anterior">‹</button>
+      <button type="button" class="shelf-side-arrow next" onclick="moverCarrosselNovidades(1)" aria-label="Próxima novidade">›</button>
+      <div class="promo-head">
+        <div>
+          <div class="promo-kicker">Chegaram para as festas</div>
+          <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.72rem;font-weight:700;line-height:1.1;margin-top:2px;">Novidades</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="promo-subtitle">Últimas peças cadastradas</span>
+          <span id="novidadesCountBadge" class="area-pill mono">0</span>
+        </div>
+      </div>
+      <div class="promo-carousel-viewport"><div id="gridNovidades" class="promo-carousel-track"></div></div>
+      <div id="novidadesCarouselDots" class="promo-carousel-dots"></div>
+    </section>
+
+    <div class="area-switcher">
+      <button id="btnAreaBanhada" class="area-card active" onclick="selecionarArea('Banhada')">
+        <div><div class="area-title">Banhadas</div><div class="area-desc">Escolha o modelo e alterne entre Dourado e Prata</div></div>
+        <span id="countBanhadas" class="area-pill mono">0</span>
+      </button>
+      <button id="btnAreaBruto" class="area-card" onclick="selecionarArea('Bruto')">
+        <div><div class="area-title">Brutos</div><div class="area-desc" id="descAreaBruto">Área travada — liberação pela Diretoria</div></div>
+        <span id="countBrutos" class="area-pill mono">0</span>
+      </button>
+    </div>
+
+    <div class="control-deck">
+      <div class="search-row">
+        <input type="text" id="buscaInput" class="search-input" placeholder="Buscar por código, categoria, subcategoria ou descrição..." oninput="paginaAtualCatalogo = 1; renderProdutos()">
+        <select id="filtroTipo" class="select-control" onchange="sincronizarFiltroTipo()">
+          <option value="">Todas as Categorias</option>
+          <option value="Brinco">Brinco</option>
+          <option value="Colar">Colar</option>
+          <option value="Pulseira">Pulseira</option>
+          <option value="Anel">Anel</option>
+          <option value="Conjunto">Conjunto</option>
+          <option value="Tornozeleira">Tornozeleira</option>
+          <option value="Pingente">Pingente</option>
+          <option value="Outros">Outros</option>
+        </select>
+        <select id="filtroSubcat" class="select-control" onchange="paginaAtualCatalogo = 1; renderProdutos()">
+          <option value="">Todas as Subcategorias</option>
+        </select>
+        <div class="density-toggle">
+          <button id="btnGridAmpla" class="density-btn active" onclick="setDensidade('ampla')">Vitrine</button>
+          <button id="btnGridCompacta" class="density-btn" onclick="setDensidade('compacta')">Compacta</button>
+        </div>
+      </div>
+      <div id="banhadasFinishFilter" class="finish-filter-row">
+        <span class="finish-label">Ver em:</span>
+        <button class="chip active" data-metal="" onclick="selecionarFiltroMetal(this, '')">Todos os Modelos</button>
+        <button class="chip" data-metal="Dourado" onclick="selecionarFiltroMetal(this, 'Dourado')">Com Dourado</button>
+        <button class="chip silver-chip" data-metal="Prata" onclick="selecionarFiltroMetal(this, 'Prata')">Com Prata</button>
+        <span id="catalogCounter" class="catalog-meta mono">0 peças</span>
+      </div>
+    </div>
+
+    <div id="gridProdutos" class="grid"></div>
+    <div id="paginacaoProdutos" class="pagination-bar hidden" aria-label="Paginação do catálogo"></div>
+  </div>
+
+```
+
+---
+
+### Parte 3/4 — Promoções, Como Comprar, Revendedora, Carrinho e Modais
+
+```html
+  <section id="paginaPromocoes" class="hidden">
+    <div class="promocoes-page-header">
+      <div>
+        <div class="promo-kicker">Condições Especiais de Natal</div>
+        <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.85rem;font-weight:700;margin-top:2px;">Todas as Promoções</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="paginaPromoCountBadge" class="area-pill mono">0 peças</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('vitrine')">← Voltar para a Vitrine</button>
+      </div>
+    </div>
+    <div id="gridPaginaPromocoes" class="grid"></div>
+  </section>
+
+  <section id="comoComprarSection" class="how-to-buy-art">
+    <div class="promo-kicker">✦ Atendimento &amp; Entrega LF Joias ✦</div>
+    <h2 class="reseller-title" style="margin-top:6px;">Como Comprar na LF Joias</h2>
+    <p style="font-size:1.12rem;color:var(--ink-secondary);line-height:1.45;">Assim que o pedido é finalizado, <strong>nossa equipe entra em contato</strong> para fazer o fechamento, combinar o pagamento e agendar a entrega.</p>
+
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num mono">1</div><strong style="font-size:1.18rem;">Escolha suas peças</strong><p style="font-size:0.98rem;margin-top:4px;">Navegue por Promoções, Novidades, categorias, subcategorias ou acabamentos.</p></div>
+      <div class="step-card"><div class="step-num mono">2</div><strong style="font-size:1.18rem;">Faça seu cadastro</strong><p style="font-size:0.98rem;margin-top:4px;">Informe nome, celular e endereço completo (Brutos dependem de liberação da Diretoria).</p></div>
+      <div class="step-card"><div class="step-num mono">3</div><strong style="font-size:1.18rem;">Crie o pedido</strong><p style="font-size:0.98rem;margin-top:4px;">Revise o carrinho, aplique cupom se tiver e envie seu pedido.</p></div>
+      <div class="step-card"><div class="step-num mono">4</div><strong style="font-size:1.18rem;">Aguarde nosso contato</strong><p style="font-size:0.98rem;margin-top:4px;">Fechamos o pedido, confirmamos o pagamento e agendamos a entrega.</p></div>
+    </div>
+
+    <div class="shipping-grid">
+      <div class="shipping-box">
+        <div class="promo-kicker">Limeira — SP</div>
+        <p style="font-size:1.05rem;margin-top:6px;"><strong>Frete grátis</strong> para compras acima de <strong>R$ 100,00</strong>. Abaixo desse valor, taxa fixa de <strong>R$ 15,00</strong>.</p>
+      </div>
+      <div class="shipping-box">
+        <div class="promo-kicker">Fora de Limeira</div>
+        <p style="font-size:1.05rem;margin-top:6px;"><strong>Frete grátis</strong> a partir de <strong>R$ 300,00</strong>. Abaixo desse valor, aguarde o contato da nossa equipe para os valores dos <strong>Correios (SEDEX ou PAC)</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="queroSerRevendedoraSection" class="reseller-section">
+    <div>
+      <div class="reseller-kicker">✦ Oportunidade Exclusiva LF Joias ✦</div>
+      <h2 class="reseller-title">Quero ser Revendedora</h2>
+      <p style="font-size:1.12rem;color:#F5EDE3;line-height:1.45;">Leve uma <strong>maleta completa de joias</strong> e comece a faturar hoje mesmo com o suporte da Lima Fracaroli Joias.</p>
+      <ul class="reseller-benefits">
+        <li>✦ <span><strong>Comissão de até 50%</strong> nas suas vendas</span></li>
+        <li>✦ <span><strong>Metas com premiação</strong> especial</span></li>
+        <li>✦ <span><strong>Renda extra</strong> sem precisar investir <strong>1 real</strong></span></li>
+      </ul>
+      <button type="button" class="btn btn-gold" style="padding:12px 28px;font-size:1.08rem;" onclick="openModal('modalRevendedora')">Cadastre-se agora</button>
+    </div>
+    <div class="reseller-media">
+      <img src="images (1).jfif" alt="Maleta completa de joias LF Joias">
+      <div class="reseller-badge">Maleta Completa de Semijoias LF</div>
+    </div>
+  </section>
+</div>
+
+<div id="cartBar" class="cart-bar hidden" onclick="abrirModalCarrinho()">
+  <div>
+    <span class="mono" style="color:var(--xmas-red);font-weight:700;" id="cartCount">0 itens</span>
+    <span style="color:var(--ink-secondary);margin:0 6px;">•</span>
+    <span style="font-size:1.05rem;">Total: <strong class="mono" id="cartTotal">R$ 0,00</strong></span>
+  </div>
+  <button type="button" class="btn btn-gold btn-sm" onclick="event.stopPropagation(); abrirModalCarrinho();">Abrir Carrinho</button>
+</div>
+
+<div id="modalRevendedora" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Cadastro de Revendedora</h3><button class="close-btn" onclick="closeModal('modalRevendedora')">&times;</button></div>
+    <div class="form-group"><label>Nome Completo *</label><input type="text" id="revNome" placeholder="Seu nome completo"></div>
+    <div class="form-grid">
+      <div class="form-group"><label>CPF *</label><input type="text" id="revCpf" placeholder="000.000.000-00"></div>
+      <div class="form-group"><label>Idade *</label><input type="number" id="revIdade" min="18" max="100" placeholder="Ex: 28"></div>
+    </div>
+    <div class="form-group"><label>Telefone / WhatsApp *</label><input type="tel" id="revTelefone" placeholder="(19) 99999-9999"></div>
+    <div class="form-group"><label>Endereço Completo *</label><input type="text" id="revEndereco" placeholder="Rua, número, bairro, cidade - UF"></div>
+    <div class="form-group"><label>Por que quer ser nossa revendedora? *</label><textarea id="revMotivo" rows="3" placeholder="Conte um pouco sobre você e seus objetivos..."></textarea></div>
+    <button type="button" class="btn btn-gold" style="width:100%;margin-top:8px;padding:12px;" onclick="enviarCadastroRevendedora()">Enviar Cadastro</button>
+  </div>
+</div>
+
+<div id="modalLoginAdmin" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Acesso Diretoria</h3><button class="close-btn" onclick="closeModal('modalLoginAdmin')">&times;</button></div>
+    <div class="form-group"><label>Login</label><input type="text" id="adminUser" placeholder="Diretoria"></div>
+    <div class="form-group"><label>Senha</label><input type="password" id="adminPass" placeholder="••••••"></div>
+    <button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="loginAdmin()">Entrar no Painel</button>
+  </div>
+</div>
+
+<div id="modalCliente" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3 id="tituloModalCliente">Identificação do Cliente</h3><button class="close-btn" onclick="closeModal('modalCliente')">&times;</button></div>
+    <div class="tabs" id="tabsCliAuth">
+      <button class="tab-btn active" id="tabBtnLoginCli" onclick="toggleCliAuth('login')">Já tenho cadastro</button>
+      <button class="tab-btn" id="tabBtnRegCli" onclick="toggleCliAuth('reg')">Criar cadastro</button>
+    </div>
+    <div class="form-group"><label>Seu Nome ou Celular *</label><input type="text" id="cliNome"></div>
+    <div class="form-group" id="groupCliSenha"><label>Senha *</label><input type="password" id="cliSenha"></div>
+    <div id="camposObrigatoriosCliente" class="hidden">
+      <div class="form-group"><label>Telefone / Celular *</label><input type="tel" id="cliWhats"></div>
+      <div class="form-group"><label>Rua *</label><input type="text" id="cliRua"></div>
+      <div class="form-grid">
+        <div class="form-group"><label>CEP *</label><input type="text" id="cliCep"></div>
+        <div class="form-group"><label>Cidade *</label><input type="text" id="cliCidade"></div>
+        <div class="form-group"><label>Estado *</label><input type="text" id="cliEstado" maxlength="2"></div>
+      </div>
+    </div>
+    <button id="btnSubmitCli" class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="authCliente()">Entrar</button>
+  </div>
+</div>
+
+<div id="modalEditar" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Editar Peça <span class="mono" style="color:var(--xmas-red);" id="editCodigoLabel"></span></h3><button class="close-btn" onclick="closeModal('modalEditar')">&times;</button></div>
+    <input type="hidden" id="editCodigo">
+    <div class="form-grid">
+      <div class="form-group"><label>Área</label><select id="editLinha" onchange="atualizarFormEdicao()"><option value="Banhada">Banhadas</option><option value="Bruto">Brutos</option></select></div>
+      <div class="form-group"><label>Categoria</label><select id="editTipo" onchange="atualizarSubcategoriasSelect('editSubcat', this.value)"><option value="Brinco">Brinco</option><option value="Colar">Colar</option><option value="Pulseira">Pulseira</option><option value="Anel">Anel</option><option value="Conjunto">Conjunto</option><option value="Tornozeleira">Tornozeleira</option><option value="Pingente">Pingente</option><option value="Outros">Outros</option></select></div>
+      <div class="form-group"><label>Subcategoria</label><select id="editSubcat"></select></div>
+      <div class="form-group"><label>Subcategoria Personalizada</label><input type="text" id="editSubcatCustom"></div>
+    </div>
+    <div class="form-group"><label>Descrição</label><input type="text" id="editDesc"></div>
+    <div class="form-group" id="editQtdBrutoWrap"><label>Estoque Bruto</label><input type="number" id="editQtd" min="0"></div>
+    <div class="variant-admin-card">
+      <div class="variant-admin-header"><span class="variant-admin-title" style="color:var(--xmas-red);">Destaque em Promoção</span><label class="check-pill"><input type="checkbox" id="editPromoAtiva" onchange="togglePromoFields('edit')"> Ativar Promoção</label></div>
+      <div id="editPromoFields" class="form-grid hidden">
+        <div class="form-group"><label>Selo</label><input type="text" id="editPromoTag"></div>
+        <div class="form-group"><label>Preço Promo Principal</label><input type="number" id="editPromoPreco" step="0.01"></div>
+        <div class="form-group"><label>Preço Promo Prata</label><input type="number" id="editPromoPrecoPrata" step="0.01"></div>
+      </div>
+    </div>
+    <div id="editBlocoBruto" class="variant-admin-card hidden">
+      <div class="form-group"><label>Fotos Bruto</label><input type="file" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'editPrevBruto', 'editBruto')"><div id="editPrevBruto" class="thumbs-row"></div></div>
+      <div class="form-group"><label>Preço Bruto</label><input type="number" id="editPrecoBruto" step="0.01"></div>
+    </div>
+    <div id="editBlocoBanhada">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color:var(--gold-dark);">Dourado</span><label class="check-pill"><input type="checkbox" id="editTemDourado" onchange="toggleVarianteFields('edit', 'Dourado')"> Ativo</label></div>
+        <div id="editDouradoFields">
+          <div class="form-group"><label>Fotos Dourado</label><input type="file" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'editPrevDourado', 'editDourado')"><div id="editPrevDourado" class="thumbs-row"></div></div>
+          <div class="form-grid">
+            <div class="form-group"><label>Banho</label><select id="editBanhoDourado"><option value="1ml + cataforético">1ml + cataforético</option><option value="3ml + cataforético">3ml + cataforético</option><option value="5ml + cataforético">5ml + cataforético</option></select></div>
+            <div class="form-group"><label>Estoque</label><input type="number" id="editQtdDourado" min="0"></div>
+            <div class="form-group"><label>Preço</label><input type="number" id="editPrecoDourado" step="0.01"></div>
+          </div>
+        </div>
+      </div>
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color:var(--silver);">Prata</span><label class="check-pill"><input type="checkbox" id="editTemPrata" onchange="toggleVarianteFields('edit', 'Prata')"> Ativo</label></div>
+        <div id="editPrataFields">
+          <div class="form-group"><label>Fotos Prata</label><input type="file" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'editPrevPrata', 'editPrata')"><div id="editPrevPrata" class="thumbs-row"></div></div>
+          <div class="form-grid">
+            <div class="form-group"><label>Banho</label><select id="editBanhoPrata"><option value="Prata 30">Prata 30</option><option value="Prata 50">Prata 50</option></select></div>
+            <div class="form-group"><label>Estoque</label><input type="number" id="editQtdPrata" min="0"></div>
+            <div class="form-group"><label>Preço</label><input type="number" id="editPrecoPrata" step="0.01"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn btn-success" style="flex:1;" onclick="salvarEdicao()">Salvar Alterações</button>
+      <button class="btn btn-danger" onclick="excluirProdutoPorCodigo(document.getElementById('editCodigo').value, true)">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalCarrinho" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Seu Carrinho de Natal</h3><button class="close-btn" onclick="closeModal('modalCarrinho')">&times;</button></div>
+    <div id="cartItemsList"></div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);">
+      <label style="font-family:'Cinzel',Georgia,serif;font-size:0.7rem;font-weight:700;text-transform:uppercase;display:block;margin-bottom:6px;">Cupom de desconto (Opcional)</label>
+      <div style="display:flex;gap:8px;"><input type="text" id="inputCupomCliente" class="search-input" style="min-width:0;flex:1;"><button type="button" class="btn btn-surface btn-sm" onclick="aplicarCupomCarrinho()">Aplicar</button></div>
+      <div id="cupomFeedback" style="font-size:0.92rem;margin-top:5px;font-weight:700;"></div>
+    </div>
+    <div style="margin-top:16px;font-size:1.05rem;display:flex;flex-direction:column;gap:5px;">
+      <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong class="mono" id="modalCartSubtotal">R$ 0,00</strong></div>
+      <div id="linhaDescontoCupom" class="hidden" style="justify-content:space-between;color:var(--success);"><span>Desconto (<span id="labelCupomAplicado"></span>)</span><strong class="mono" id="modalCartDesconto">- R$ 0,00</strong></div>
+      <div style="display:flex;justify-content:space-between;font-size:1.24rem;"><span>Total estimado</span><strong class="mono" style="color:var(--xmas-red);" id="modalCartTotal">R$ 0,00</strong></div>
+    </div>
+    <button class="btn btn-gold" style="width:100%;margin-top:16px;padding:12px;" onclick="enviarPedido()">Finalizar Pedido</button>
+  </div>
+</div>
+
+<div id="modalPedidoConfirmado" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Pedido Recebido</h3><button class="close-btn" onclick="closeModal('modalPedidoConfirmado')">&times;</button></div>
+    <p style="font-size:1.12rem;font-weight:700;color:var(--xmas-red);margin-bottom:8px;">Código do Pedido: <span class="mono" id="confIdPedido"></span></p>
+    <div class="info-notice">A <strong>equipe LF</strong> vai entrar em contato para fechar o pedido, combinar o pagamento (24h, à vista ou até 3x sem juros) e agendar a entrega.<br><br><strong>Limeira:</strong> grátis acima de R$ 100,00 (senão R$ 15,00). <strong>Fora de Limeira:</strong> grátis a partir de R$ 300,00 (abaixo, consulte SEDEX ou PAC).</div>
+    <button class="btn btn-gold" style="width:100%;margin-top:16px;" onclick="closeModal('modalPedidoConfirmado')">Entendido</button>
+  </div>
+</div>
+
+<div id="modalFoto" class="modal-backdrop" onclick="closeModal('modalFoto')">
+  <div class="modal" style="max-width:560px;" onclick="event.stopPropagation()">
+    <div class="modal-header"><div><span class="code-tag mono" id="inspecCodigo"></span><span class="cat-tag" style="margin-left:8px;" id="inspecTipo"></span></div><button class="close-btn" onclick="closeModal('modalFoto')">&times;</button></div>
+    <div id="inspecMetalBar" class="metal-switch" style="margin-bottom:12px;"></div>
+    <img id="fotoAmpliada" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;background:var(--bg-linen);margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div>
+        <p id="inspecDesc" style="font-size:1.18rem;font-weight:700;"></p>
+        <p id="inspecAcab" style="font-size:0.96rem;color:var(--ink-secondary);margin-top:2px;"></p>
+        <div class="price-stack" style="margin-top:4px;"><span class="mono price-old hidden" id="inspecPrecoAntigo"></span><strong class="mono" id="inspecPreco" style="font-size:1.2rem;color:var(--xmas-red);"></strong></div>
+      </div>
+      <button id="inspecBtnAdd" class="btn btn-gold btn-sm">+ Adicionar ao Carrinho</button>
+    </div>
+  </div>
+</div>
+
+```
+
+---
+
+### Parte 4/4 — `<script>` Completo (Revendedora Corrigida + Demais Funções Intactas)
+
+```html
+<script>
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 
@@ -987,12 +1803,19 @@
       .replace(/'/g, '&#39;');
   }
 
+  function onlyDigits(value) {
+    return String(value ?? '').replace(/\D+/g, '');
+  }
+
   function safeStorageSet(key, value) { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } }
   function safeStorageRemove(key) { try { localStorage.removeItem(key); } catch (_) {} }
 
   function carregarDadosLocaisExtras() {
     try { catFotosCache = JSON.parse(localStorage.getItem(CAT_FOTOS_KEY) || '{}') || {}; } catch (_) { catFotosCache = {}; }
-    try { revendedorasCache = JSON.parse(localStorage.getItem(REVENDEDORAS_KEY) || '[]') || []; } catch (_) { revendedorasCache = []; }
+    try {
+      const salvas = JSON.parse(localStorage.getItem(REVENDEDORAS_KEY) || '[]');
+      revendedorasCache = Array.isArray(salvas) ? salvas : [];
+    } catch (_) { revendedorasCache = []; }
   }
 
   function mostrarPreviewCategoria(btn, categoria) {
@@ -1041,19 +1864,90 @@
   }
 
   async function enviarCadastroRevendedora() {
-    const nome = document.getElementById('revNome').value.trim(), cpf = document.getElementById('revCpf').value.trim(), idade = document.getElementById('revIdade').value.trim(), telefone = document.getElementById('revTelefone').value.trim(), endereco = document.getElementById('revEndereco').value.trim(), motivo = document.getElementById('revMotivo').value.trim();
-    if (!nome || !cpf || !idade || !telefone || !endereco || !motivo) return alert('Preencha todos os campos obrigatórios.');
-    const novo = { id: 'REV-' + Date.now(), data: new Date().toLocaleDateString('pt-BR'), nome, cpf, idade, telefone, endereco, motivo };
-    revendedorasCache.unshift(novo); safeStorageSet(REVENDEDORAS_KEY, JSON.stringify(revendedorasCache));
-    try { await pedirApi({ action: 'addRevendedora', nome, cpf, idade, telefone, endereco, motivo }); } catch (_) {}
-    ['revNome','revCpf','revIdade','revTelefone','revEndereco','revMotivo'].forEach(id => document.getElementById(id).value = '');
-    closeModal('modalRevendedora'); alert('Cadastro enviado com sucesso! Nossa equipe entrará em contato em breve.'); renderRevendedorasAdmin();
+    const nome = document.getElementById('revNome').value.trim();
+    const cpf = document.getElementById('revCpf').value.trim();
+    const idade = document.getElementById('revIdade').value.trim();
+    const telefone = document.getElementById('revTelefone').value.trim();
+    const endereco = document.getElementById('revEndereco').value.trim();
+    const motivo = document.getElementById('revMotivo').value.trim();
+
+    if (!nome || !cpf || !idade || !telefone || !endereco || !motivo) {
+      return alert('Preencha todos os campos obrigatórios.');
+    }
+
+    const cpfLimpo = onlyDigits(cpf);
+    const telLimpo = onlyDigits(telefone);
+    const novo = {
+      id: 'REV-' + Date.now(),
+      data: new Date().toLocaleDateString('pt-BR'),
+      nome,
+      cpf,
+      cpfLimpo,
+      idade: String(idade),
+      telefone,
+      telLimpo,
+      endereco,
+      motivo
+    };
+
+    const idxExistente = revendedorasCache.findIndex(r =>
+      (cpfLimpo && onlyDigits(r.cpf) === cpfLimpo) ||
+      (telLimpo && onlyDigits(r.telefone) === telLimpo)
+    );
+    if (idxExistente >= 0) {
+      revendedorasCache[idxExistente] = Object.assign({}, revendedorasCache[idxExistente], novo, { id: revendedorasCache[idxExistente].id });
+    } else {
+      revendedorasCache.unshift(novo);
+    }
+    safeStorageSet(REVENDEDORAS_KEY, JSON.stringify(revendedorasCache));
+
+    showLoader('Enviando cadastro...');
+    try {
+      const resp = await pedirApi({ action: 'addRevendedora', nome, cpf, idade, telefone, endereco, motivo });
+      if (resp && Array.isArray(resp.revendedoras) && resp.revendedoras.length) {
+        revendedorasCache = resp.revendedoras;
+        safeStorageSet(REVENDEDORAS_KEY, JSON.stringify(revendedorasCache));
+      }
+    } catch (_) {
+      // Mantém registro local se a rede/Apps Script falhar
+    } finally {
+      hideLoader();
+    }
+
+    ['revNome', 'revCpf', 'revIdade', 'revTelefone', 'revEndereco', 'revMotivo'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    closeModal('modalRevendedora');
+    alert('Cadastro enviado com sucesso! Nossa equipe entrará em contato em breve.');
+    renderRevendedorasAdmin();
+  }
+
+  function removerRevendedoraLocal(id) {
+    if (!confirm('Remover este cadastro da lista?')) return;
+    revendedorasCache = revendedorasCache.filter(r => r.id !== id);
+    safeStorageSet(REVENDEDORAS_KEY, JSON.stringify(revendedorasCache));
+    renderRevendedorasAdmin();
   }
 
   function renderRevendedorasAdmin() {
     const div = document.getElementById('listaRevendedorasAdmin'); if (!div) return;
     if (!revendedorasCache.length) { div.innerHTML = '<p>Nenhum cadastro de revendedora ainda.</p>'; return; }
-    div.innerHTML = revendedorasCache.map(r => `<div class="cliente-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong style="font-size:1.15rem;color:var(--xmas-red);">${escapeHtml(r.nome)} (${escapeHtml(r.idade)} anos)</strong><span class="mono" style="font-size:0.85rem;color:var(--ink-muted);">${escapeHtml(r.data)}</span></div><div style="font-size:0.95rem;color:var(--ink-secondary);margin:4px 0;"><strong>CPF:</strong> ${escapeHtml(r.cpf)} | <strong>Tel:</strong> ${escapeHtml(r.telefone)}<br><strong>Endereço:</strong> ${escapeHtml(r.endereco)}<br><strong>Motivo:</strong> ${escapeHtml(r.motivo)}</div></div>`).join('');
+    div.innerHTML = revendedorasCache.map(r => `
+      <div class="cliente-card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
+          <strong style="font-size:1.15rem;color:var(--xmas-red);">${escapeHtml(r.nome)} (${escapeHtml(r.idade)} anos)</strong>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="mono" style="font-size:0.85rem;color:var(--ink-muted);">${escapeHtml(r.data)}</span>
+            <button type="button" class="btn btn-danger btn-sm" onclick="removerRevendedoraLocal('${escapeHtml(r.id)}')">Remover</button>
+          </div>
+        </div>
+        <div style="font-size:0.95rem;color:var(--ink-secondary);margin:4px 0;">
+          <strong>CPF:</strong> ${escapeHtml(r.cpf)} | <strong>Tel:</strong> ${escapeHtml(r.telefone)}<br>
+          <strong>Endereço:</strong> ${escapeHtml(r.endereco)}<br>
+          <strong>Motivo:</strong> ${escapeHtml(r.motivo)}
+        </div>
+      </div>
+    `).join('');
   }
 
   function ajustarTopBarraCategorias() {
@@ -1129,11 +2023,7 @@
     const bar = document.getElementById('paginacaoProdutos');
     if (!bar) return;
     const totalPaginas = Math.ceil(totalFiltrados / ITENS_POR_PAGINA);
-    if (totalPaginas <= 1) {
-      bar.classList.add('hidden');
-      bar.innerHTML = '';
-      return;
-    }
+    if (totalPaginas <= 1) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
     if (paginaAtualCatalogo > totalPaginas) paginaAtualCatalogo = totalPaginas;
 
     const inicio = (paginaAtualCatalogo - 1) * ITENS_POR_PAGINA + 1;
@@ -1391,27 +2281,27 @@
     card.className = 'card' + (mostrarSeloPromo ? ' promo-card' : '');
     if (irPromo) card.addEventListener('click', () => navegarPagina('promocoes'));
     card.innerHTML = `
-      <div class="media-frame" onclick="${irPromo ? `event.stopPropagation(); navegarPagina('promocoes');` : `inspecionarPeca('${p.codigo}')`}">
+      <div class="media-frame" onclick="${irPromo ? `event.stopPropagation(); navegarPagina('promocoes');` : `inspecionarPeca('${escapeHtml(p.codigo)}')`}">
         <img src="${varAtual.foto}" alt="${escapeHtml(p.codigo)}">
         ${mostrarSeloPromo ? `<span class="variant-badge promo">${escapeHtml(cfg.promoTag)}</span>` : `<span class="variant-badge ${metalAtivo === 'Prata' ? 'silver' : 'gold'}">${linhaProd === 'Banhada' ? metalAtivo : 'Bruto'}</span>`}
-        ${varAtual.fotos.length > 1 ? `<div class="photo-pager" onclick="event.stopPropagation()"><button type="button" onclick="mudarFotoCard('${p.codigo}', '${varAtual.metalKey}', -1, event)">‹</button><span class="mono">${varAtual.fotoIndex + 1}/${varAtual.fotos.length}</span><button type="button" onclick="mudarFotoCard('${p.codigo}', '${varAtual.metalKey}', 1, event)">›</button></div>` : ''}
+        ${varAtual.fotos.length > 1 ? `<div class="photo-pager" onclick="event.stopPropagation()"><button type="button" onclick="mudarFotoCard('${escapeHtml(p.codigo)}', '${varAtual.metalKey}', -1, event)">‹</button><span class="mono">${varAtual.fotoIndex + 1}/${varAtual.fotos.length}</span><button type="button" onclick="mudarFotoCard('${escapeHtml(p.codigo)}', '${varAtual.metalKey}', 1, event)">›</button></div>` : ''}
         <span class="zoom-pill">${irPromo ? 'Ver promoções' : 'Ver foto'}</span>
       </div>
       <div class="card-body">
         <div>
           <div class="meta-top"><span class="code-tag mono">${escapeHtml(p.codigo)}</span><span class="cat-tag">${escapeHtml(catLabel)}</span></div>
-          <div class="desc" onclick="${irPromo ? `event.stopPropagation(); navegarPagina('promocoes');` : `inspecionarPeca('${p.codigo}')`}">${escapeHtml(p.descricao)}</div>
+          <div class="desc" onclick="${irPromo ? `event.stopPropagation(); navegarPagina('promocoes');` : `inspecionarPeca('${escapeHtml(p.codigo)}')`}">${escapeHtml(p.descricao)}</div>
         </div>
         <div>
-          ${linhaProd === 'Banhada' ? `<div class="plating-box" onclick="event.stopPropagation()"><div class="metal-switch ${temAmbos ? '' : 'single'}">${cfg.temDourado ? `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Dourado')">Dourado</button>` : ''}${cfg.temPrata ? `<button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Prata')">Prata</button>` : ''}</div><div class="banho-spec"><span>Banho:</span><strong style="color:var(--ink-primary);">${escapeHtml(varAtual.banho)}</strong></div></div>` : ''}
+          ${linhaProd === 'Banhada' ? `<div class="plating-box" onclick="event.stopPropagation()"><div class="metal-switch ${temAmbos ? '' : 'single'}">${cfg.temDourado ? `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${escapeHtml(p.codigo)}', 'Dourado')">Dourado</button>` : ''}${cfg.temPrata ? `<button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${escapeHtml(p.codigo)}', 'Prata')">Prata</button>` : ''}</div><div class="banho-spec"><span>Banho:</span><strong style="color:var(--ink-primary);">${escapeHtml(varAtual.banho)}</strong></div></div>` : ''}
           <div class="price-row">
             <div class="price-stack">${varAtual.precoAntigo !== null ? `<span class="price-old mono">R$ ${varAtual.precoAntigo.toFixed(2).replace('.', ',')}</span>` : ''}<span class="price mono ${varAtual.emPromo ? 'promo-price' : ''}">R$ ${varAtual.preco.toFixed(2).replace('.', ',')}</span></div>
             <span class="avail ${semEstoque ? 'out' : ''}">${isAdmin ? `${varAtual.estoque} em estoque` : (semEstoque ? 'Esgotado' : 'Disponível')}</span>
           </div>
-          ${isAdmin ? `<div class="card-actions" onclick="event.stopPropagation()"><button class="btn btn-surface btn-sm" style="flex:1;" onclick="abrirEdicao('${p.codigo}')">Editar</button><button class="btn btn-danger btn-sm" onclick="excluirProdutoPorCodigo('${p.codigo}', false)">Excluir</button></div>`
+          ${isAdmin ? `<div class="card-actions" onclick="event.stopPropagation()"><button class="btn btn-surface btn-sm" style="flex:1;" onclick="abrirEdicao('${escapeHtml(p.codigo)}')">Editar</button><button class="btn btn-danger btn-sm" onclick="excluirProdutoPorCodigo('${escapeHtml(p.codigo)}', false)">Excluir</button></div>`
           : semEstoque ? `<button class="btn btn-ghost btn-sm" style="width:100%;opacity:0.45;" disabled>Indisponível</button>`
-          : qtdCart > 0 ? `<div class="card-actions" onclick="event.stopPropagation()"><div class="qty-stepper"><button onclick="alterarQtdCard('${chave}', -1)">−</button><span class="mono">${qtdCart}</span><button onclick="alterarQtdCard('${chave}', 1)">+</button></div><button class="btn btn-gold btn-sm" style="flex:1;" onclick="abrirModalCarrinho()">Ver Carrinho</button></div>`
-          : `<button class="btn btn-gold btn-sm" style="width:100%;" onclick="event.stopPropagation(); adicionarCarrinho('${p.codigo}')">+ Adicionar ao Carrinho</button>`}
+          : qtdCart > 0 ? `<div class="card-actions" onclick="event.stopPropagation()"><div class="qty-stepper"><button onclick="alterarQtdCard('${escapeHtml(chave)}', -1)">−</button><span class="mono">${qtdCart}</span><button onclick="alterarQtdCard('${escapeHtml(chave)}', 1)">+</button></div><button class="btn btn-gold btn-sm" style="flex:1;" onclick="abrirModalCarrinho()">Ver Carrinho</button></div>`
+          : `<button class="btn btn-gold btn-sm" style="width:100%;" onclick="event.stopPropagation(); adicionarCarrinho('${escapeHtml(p.codigo)}')">+ Adicionar ao Carrinho</button>`}
         </div>
       </div>`;
     return card;
@@ -1487,7 +2377,7 @@
     if (varAtual.precoAntigo !== null) { precoAntigoEl.innerText = 'R$ ' + varAtual.precoAntigo.toFixed(2).replace('.', ','); precoAntigoEl.classList.remove('hidden'); } else precoAntigoEl.classList.add('hidden');
     document.getElementById('inspecPreco').innerText = 'R$ ' + varAtual.preco.toFixed(2).replace('.', ',');
     const metalBar = document.getElementById('inspecMetalBar');
-    if (linhaProd === 'Banhada' && cfg.temDourado && cfg.temPrata) { metalBar.classList.remove('hidden'); metalBar.innerHTML = `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Dourado'); inspecionarPeca('${p.codigo}');">Ver Dourado</button><button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${p.codigo}', 'Prata'); inspecionarPeca('${p.codigo}');">Ver Prata</button>`; } else metalBar.classList.add('hidden');
+    if (linhaProd === 'Banhada' && cfg.temDourado && cfg.temPrata) { metalBar.classList.remove('hidden'); metalBar.innerHTML = `<button type="button" class="metal-btn ${metalAtivo === 'Dourado' ? 'active-gold' : ''}" onclick="trocarMetalCard('${escapeHtml(p.codigo)}', 'Dourado'); inspecionarPeca('${escapeHtml(p.codigo)}');">Ver Dourado</button><button type="button" class="metal-btn ${metalAtivo === 'Prata' ? 'active-silver' : ''}" onclick="trocarMetalCard('${escapeHtml(p.codigo)}', 'Prata'); inspecionarPeca('${escapeHtml(p.codigo)}');">Ver Prata</button>`; } else metalBar.classList.add('hidden');
     const btnAdd = document.getElementById('inspecBtnAdd');
     if (isAdmin || varAtual.estoque <= 0) btnAdd.classList.add('hidden'); else { btnAdd.classList.remove('hidden'); btnAdd.onclick = () => { adicionarCarrinho(p.codigo); closeModal('modalFoto'); }; }
     openModal('modalFoto');
@@ -1603,7 +2493,7 @@
   function renderPedidosAdmin() {
     const div = document.getElementById('listaPedidos'), fSt = document.getElementById('filtroStatusPedido').value, fCli = document.getElementById('filtroClientePedido').value;
     const list = pedidosCache.filter(ped => (!fCli || ped.cliente === fCli) && (fSt !== 'Em Aberto' || statusEhAberto(ped.status)) && (fSt !== 'Finalizado' || statusEhFinalizado(ped.status)) && (fSt !== 'Cancelado' || ped.status === 'Cancelado'));
-    div.innerHTML = list.length ? list.map(ped => `<div class="pedido-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong><span class="mono" style="color:var(--xmas-red);">${escapeHtml(ped.idPedido)}</span> — ${escapeHtml(ped.cliente)}</strong><span class="status-badge status-${escapeHtml(ped.status)}">${statusEhFinalizado(ped.status) ? 'Finalizado (Pago)' : escapeHtml(ped.status)}</span></div><div style="font-size:0.95rem;color:var(--ink-secondary);margin:6px 0;">${escapeHtml(ped.data)} | ${escapeHtml(ped.whatsapp || '-')} | ${escapeHtml(ped.endereco || '-')} ${ped.cupomCodigo ? `| <strong>Cupom: ${escapeHtml(ped.cupomCodigo)}</strong>` : ''}</div><ul style="margin-left:18px;margin-bottom:8px;">${(ped.itens || []).map(i => `<li><strong>${escapeHtml(i.codigo)}</strong> — ${escapeHtml(i.descricao)} [${escapeHtml(i.acabamento || 'Padrão')}] (${Number(i.qtd)}x R$ ${Number(i.preco).toFixed(2).replace('.', ',')})</li>`).join('')}</ul><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><strong class="mono">Total: R$ ${Number(ped.total || 0).toFixed(2).replace('.', ',')}</strong><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-surface btn-sm" onclick="gerarPdfPedido('${ped.idPedido}')">PDF Pedido</button>${statusEhFinalizado(ped.status) ? `<button class="btn btn-gold btn-sm" onclick="gerarPdfCompraGarantia('${ped.idPedido}')">PDF Compra + Garantia</button>` : ''}${!statusEhFinalizado(ped.status) && ped.status !== 'Cancelado' ? `<button class="btn btn-success btn-sm" onclick="marcarPedidoPago('${ped.idPedido}')">Marcar Pago</button>` : ''}${ped.status !== 'Cancelado' ? `<button class="btn btn-danger btn-sm" onclick="cancelarPedidoAdmin('${ped.idPedido}')">Cancelar</button>` : ''}</div></div></div>`).join('') : '<p>Nenhum pedido.</p>';
+    div.innerHTML = list.length ? list.map(ped => `<div class="pedido-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;"><strong><span class="mono" style="color:var(--xmas-red);">${escapeHtml(ped.idPedido)}</span> — ${escapeHtml(ped.cliente)}</strong><span class="status-badge status-${escapeHtml(ped.status)}">${statusEhFinalizado(ped.status) ? 'Finalizado (Pago)' : escapeHtml(ped.status)}</span></div><div style="font-size:0.95rem;color:var(--ink-secondary);margin:6px 0;">${escapeHtml(ped.data)} | ${escapeHtml(ped.whatsapp || '-')} | ${escapeHtml(ped.endereco || '-')} ${ped.cupomCodigo ? `| <strong>Cupom: ${escapeHtml(ped.cupomCodigo)}</strong>` : ''}</div><ul style="margin-left:18px;margin-bottom:8px;">${(ped.itens || []).map(i => `<li><strong>${escapeHtml(i.codigo)}</strong> — ${escapeHtml(i.descricao)} [${escapeHtml(i.acabamento || 'Padrão')}] (${Number(i.qtd)}x R$ ${Number(i.preco).toFixed(2).replace('.', ',')})</li>`).join('')}</ul><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><strong class="mono">Total: R$ ${Number(ped.total || 0).toFixed(2).replace('.', ',')}</strong><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-surface btn-sm" onclick="gerarPdfPedido('${escapeHtml(ped.idPedido)}')">PDF Pedido</button>${statusEhFinalizado(ped.status) ? `<button class="btn btn-gold btn-sm" onclick="gerarPdfCompraGarantia('${escapeHtml(ped.idPedido)}')">PDF Compra + Garantia</button>` : ''}${!statusEhFinalizado(ped.status) && ped.status !== 'Cancelado' ? `<button class="btn btn-success btn-sm" onclick="marcarPedidoPago('${escapeHtml(ped.idPedido)}')">Marcar Pago</button>` : ''}${ped.status !== 'Cancelado' ? `<button class="btn btn-danger btn-sm" onclick="cancelarPedidoAdmin('${escapeHtml(ped.idPedido)}')">Cancelar</button>` : ''}</div></div></div>`).join('') : '<p>Nenhum pedido.</p>';
   }
   async function marcarPedidoPago(idPedido) { const f = prompt('Forma de pagamento:', 'À vista ou em até 3x sem juros no cartão'); if (f === null) return; showLoader('Atualizando...'); const d = await pedirApi({ action: 'updatePedido', idPedido, novoStatus: 'Pago', formaPagamento: f }); hideLoader(); if (d.status === 'ok') { await carregarPedidos(); gerarPdfCompraGarantia(idPedido); } }
   async function cancelarPedidoAdmin(idPedido) { if (!confirm('Cancelar ' + idPedido + '?')) return; showLoader('Cancelando...'); const d = await pedirApi({ action: 'cancelarPedido', idPedido }); hideLoader(); if (d.status === 'ok') { await carregarPedidos(); await carregarProdutos(true); } }
@@ -1635,7 +2525,7 @@
   async function carregarClientesAdmin() { const div = document.getElementById('listaClientesAdmin'); div.innerHTML = '<p>Carregando clientes...</p>'; const resCli = await pedirApi({ action: 'getClientes' }); if (resCli.status === 'ok') clientesCache = resCli.clientes || []; renderClientesAdmin(); }
   function renderClientesAdmin() {
     const div = document.getElementById('listaClientesAdmin'); if (!clientesCache.length) { div.innerHTML = '<p>Nenhum cliente cadastrado.</p>'; return; }
-    div.innerHTML = clientesCache.map(cli => { const lib = clienteTemBrutosLiberados(cli); const contatoKey = (cli.nome || cli.whatsapp || cli.id || '').replace(/'/g, "\\'"); return `<div class="cliente-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong style="font-size:1.15rem;color:var(--xmas-red);">${escapeHtml(cli.nome)}</strong><div style="font-size:0.95rem;color:var(--ink-secondary);">${escapeHtml(cli.whatsapp || '-')} • ${escapeHtml(cli.cidade || '-')}/${escapeHtml(cli.estado || '-')}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn ${lib ? 'btn-success' : 'btn-ghost'} btn-sm" onclick="alternarBrutosCliente('${contatoKey}', ${!lib})">${lib ? 'Brutos Liberados ✓' : 'Liberar Brutos'}</button><button class="btn btn-surface btn-sm" onclick="prepararEdicaoCliente('${contatoKey}')">Editar</button></div></div></div>`; }).join('');
+    div.innerHTML = clientesCache.map(cli => { const lib = clienteTemBrutosLiberados(cli); const contatoKey = escapeHtml(cli.nome || cli.whatsapp || cli.id || ''); return `<div class="cliente-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong style="font-size:1.15rem;color:var(--xmas-red);">${escapeHtml(cli.nome)}</strong><div style="font-size:0.95rem;color:var(--ink-secondary);">${escapeHtml(cli.whatsapp || '-')} • ${escapeHtml(cli.cidade || '-')}/${escapeHtml(cli.estado || '-')}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn ${lib ? 'btn-success' : 'btn-ghost'} btn-sm" onclick="alternarBrutosCliente('${contatoKey}', ${!lib})">${lib ? 'Brutos Liberados ✓' : 'Liberar Brutos'}</button><button class="btn btn-surface btn-sm" onclick="prepararEdicaoCliente('${contatoKey}')">Editar</button></div></div></div>`; }).join('');
   }
   async function alternarBrutosCliente(contato, liberar) { showLoader(liberar ? 'Liberando Brutos...' : 'Bloqueando Brutos...'); try { const res = await pedirApi({ action: 'setBrutosCliente', contato, liberado: liberar }); if (res && res.status === 'ok') { if (Array.isArray(res.brutosLiberados)) brutosLiberadosGlobal = res.brutosLiberados; await carregarClientesAdmin(); } } finally { hideLoader(); } }
   function prepararEdicaoCliente(nome) { const cli = clientesCache.find(c => c.nome === nome); if (!cli) return; document.getElementById('tituloFormCliente').innerText = 'Editar Cliente: ' + cli.nome; document.getElementById('btnCancelarEdicaoCliente').classList.remove('hidden'); document.getElementById('cliEditId').value = cli.id || cli.nome; document.getElementById('admCliNome').value = cli.nome || ''; document.getElementById('admCliWhats').value = cli.whatsapp || ''; document.getElementById('admCliRua').value = cli.rua || ''; document.getElementById('admCliCep').value = cli.cep || ''; document.getElementById('admCliCidade').value = cli.cidade || ''; document.getElementById('admCliEstado').value = cli.estado || ''; document.getElementById('admCliLiberarBrutos').checked = clienteTemBrutosLiberados(cli); }
@@ -1649,7 +2539,7 @@
 
   async function carregarCuponsAdmin() { const d = await pedirApi({ action: 'getCupons' }); if (d.status === 'ok') { cuponsCache = d.cupons || []; renderCuponsAdmin(); } if (!pedidosCache.length) await carregarPedidos(); else renderVendasPorCupom(); }
   function renderCuponsAdmin() {
-    document.getElementById('listaCuponsAdmin').innerHTML = cuponsCache.map(c => `<div class="cart-item"><div><strong class="mono">${escapeHtml(c.codigo)}</strong> — ${Number(c.percentual)}%</div><div style="display:flex;gap:6px;"><button class="btn btn-surface btn-sm" onclick="filtrarPorCupom('${c.codigo}')">Ver Vendas</button><button class="btn btn-danger btn-sm" onclick="excluirCupomAdmin('${c.codigo}')">Excluir</button></div></div>`).join('') || '<p>Nenhum cupom.</p>';
+    document.getElementById('listaCuponsAdmin').innerHTML = cuponsCache.map(c => `<div class="cart-item"><div><strong class="mono">${escapeHtml(c.codigo)}</strong> — ${Number(c.percentual)}%</div><div style="display:flex;gap:6px;"><button class="btn btn-surface btn-sm" onclick="filtrarPorCupom('${escapeHtml(c.codigo)}')">Ver Vendas</button><button class="btn btn-danger btn-sm" onclick="excluirCupomAdmin('${escapeHtml(c.codigo)}')">Excluir</button></div></div>`).join('') || '<p>Nenhum cupom.</p>';
     const sel = document.getElementById('filtroCupomVendas');
     if (sel) { const atual = sel.value, todosCodigos = new Set(cuponsCache.map(c => String(c.codigo || '').toUpperCase())); pedidosCache.forEach(p => { if (p.cupomCodigo) todosCodigos.add(String(p.cupomCodigo).toUpperCase()); }); sel.innerHTML = '<option value="">Todos os Cupons</option>' + Array.from(todosCodigos).sort().map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); if (atual) sel.value = atual; }
   }
@@ -1665,7 +2555,7 @@
   async function excluirCupomAdmin(codigo) { showLoader('Excluindo...'); await pedirApi({ action: 'deleteCupom', codigo }); hideLoader(); await carregarCuponsAdmin(); }
 
   async function carregarConfigSiteAdmin() { document.getElementById('configInstaUrl').value = instagramUrl || ''; renderBannersAdmin(); renderConfigFotosCategoriasAdmin(); }
-  function renderBannersAdmin() { document.getElementById('listaBannersAdmin').innerHTML = bannersCache.map(b => `<div class="cart-item"><div style="display:flex;align-items:center;gap:12px;"><img src="${b.imagemUrl}" style="width:90px;height:48px;object-fit:cover;border-radius:6px;"><strong>${escapeHtml(b.titulo || 'Banner')}</strong></div><button class="btn btn-danger btn-sm" onclick="excluirBannerAdmin('${b.id}')">Remover</button></div>`).join('') || '<p>Nenhum banner.</p>'; }
+  function renderBannersAdmin() { document.getElementById('listaBannersAdmin').innerHTML = bannersCache.map(b => `<div class="cart-item"><div style="display:flex;align-items:center;gap:12px;"><img src="${b.imagemUrl}" style="width:90px;height:48px;object-fit:cover;border-radius:6px;"><strong>${escapeHtml(b.titulo || 'Banner')}</strong></div><button class="btn btn-danger btn-sm" onclick="excluirBannerAdmin('${escapeHtml(b.id)}')">Remover</button></div>`).join('') || '<p>Nenhum banner.</p>'; }
   async function salvarConfigInsta() { const url = document.getElementById('configInstaUrl').value.trim(); showLoader('Salvando...'); const d = await pedirApi({ action: 'saveConfigSite', instagramUrl: url }); hideLoader(); if (d.status === 'ok') { instagramUrl = url; aplicarConfigSitePublica({ instagramUrl }); alert('Instagram salvo!'); } else alert(d.message || 'Erro ao salvar Instagram.'); }
 
   async function adicionarBannerAdmin() {
@@ -1717,9 +2607,9 @@
     document.getElementById('cartTotal').innerText = 'R$ ' + tot.toFixed(2).replace('.', ',');
     document.getElementById('modalCartSubtotal').innerText = 'R$ ' + sub.toFixed(2).replace('.', ',');
     const ld = document.getElementById('linhaDescontoCupom');
-    if (cupomAplicado && desc > 0) { ld.classList.remove('hidden'); document.getElementById('labelCupomAplicado').innerText = `${cupomAplicado.codigo} -${pct}%`; document.getElementById('modalCartDesconto').innerText = '- R$ ' + desc.toFixed(2).replace('.', ','); } else ld.classList.add('hidden');
+    if (cupomAplicado && desc > 0) { ld.classList.remove('hidden'); ld.style.display = 'flex'; document.getElementById('labelCupomAplicado').innerText = `${cupomAplicado.codigo} -${pct}%`; document.getElementById('modalCartDesconto').innerText = '- R$ ' + desc.toFixed(2).replace('.', ','); } else { ld.classList.add('hidden'); ld.style.display = ''; }
     document.getElementById('modalCartTotal').innerText = 'R$ ' + tot.toFixed(2).replace('.', ',');
-    document.getElementById('cartItemsList').innerHTML = carrinho.map(i => `<div class="cart-item"><div><strong class="mono" style="color:var(--xmas-red);">${escapeHtml(i.codigo)}</strong> — ${escapeHtml(i.descricao)}<br><span style="color:var(--ink-secondary);">${escapeHtml(i.acabamento)} • ${Number(i.qtd)}x R$ ${Number(i.preco).toFixed(2).replace('.', ',')}</span></div><div style="display:flex;align-items:center;gap:6px;"><div class="qty-stepper"><button type="button" onclick="alterarQtdCard('${i.chave}', -1)">−</button><span class="mono">${Number(i.qtd)}</span><button type="button" onclick="alterarQtdCard('${i.chave}', 1)">+</button></div><button type="button" class="btn btn-danger btn-sm" onclick="removerCarrinho('${i.chave}')">Remover</button></div></div>`).join('');
+    document.getElementById('cartItemsList').innerHTML = carrinho.map(i => `<div class="cart-item"><div><strong class="mono" style="color:var(--xmas-red);">${escapeHtml(i.codigo)}</strong> — ${escapeHtml(i.descricao)}<br><span style="color:var(--ink-secondary);">${escapeHtml(i.acabamento)} • ${Number(i.qtd)}x R$ ${Number(i.preco).toFixed(2).replace('.', ',')}</span></div><div style="display:flex;align-items:center;gap:6px;"><div class="qty-stepper"><button type="button" onclick="alterarQtdCard('${escapeHtml(i.chave)}', -1)">−</button><span class="mono">${Number(i.qtd)}</span><button type="button" onclick="alterarQtdCard('${escapeHtml(i.chave)}', 1)">+</button></div><button type="button" class="btn btn-danger btn-sm" onclick="removerCarrinho('${escapeHtml(i.chave)}')">Remover</button></div></div>`).join('');
   }
   async function enviarPedido() {
     if (!clienteLogado) { closeModal('modalCarrinho'); openModal('modalCliente'); return alert('Faça seu login ou cadastro.'); }
@@ -1734,3 +2624,5 @@
 </script>
 </body>
 </html>
+
+```
