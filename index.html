@@ -247,51 +247,94 @@
     .qty-stepper button { background: transparent; border: none; color: var(--ink-primary); width: 28px; height: 32px; font-size: 1rem; font-weight: 700; cursor: pointer; }
     .qty-stepper span { min-width: 24px; text-align: center; font-size: 0.82rem; font-weight: 700; }
 
+    /* Paginação a cada 28 modelos */
+    .pagination-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .page-btn {
+      min-width: 38px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--bg-ivory);
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .page-btn.active {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-color: var(--gold-dark);
+      color: #FFFFFF;
+    }
+    .page-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .page-info {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      margin-left: 6px;
+    }
+
+    /* Cores fixas atemporais (substituindo o vermelho/pinho natalino) */
     .how-to-buy-art {
       margin-top: 34px;
-      background: linear-gradient(135deg, #2A1614 0%, #691218 52%, #1B4D3E 100%);
-      color: #FFF8EC;
-      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, #F6F0E6 0%, #EFE5D5 55%, #E7DCCB 100%);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--line-gold);
       border-radius: var(--radius-lg);
       padding: 28px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-soft);
     }
-    .how-to-buy-art .promo-kicker { color: #E8C97F; }
+    .how-to-buy-art .promo-kicker { color: var(--gold-dark); }
+    .how-to-buy-art .reseller-title { color: var(--ink-primary); }
     .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
     .step-card {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(232, 201, 127, 0.38);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line-gold);
       border-radius: var(--radius-md);
       padding: 16px;
-      backdrop-filter: blur(4px);
     }
-    .step-card p { color: #F5EDE3 !important; }
+    .step-card strong { color: var(--ink-primary) !important; }
+    .step-card p { color: var(--ink-secondary) !important; }
     .step-num {
       display: inline-grid;
       place-items: center;
       width: 30px;
       height: 30px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold), #E8C97F);
-      color: #2A1614;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #FFFFFF;
       font-weight: 700;
       margin-bottom: 10px;
     }
     .shipping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .shipping-box {
-      background: rgba(27, 22, 18, 0.55);
-      border: 1px solid rgba(232, 201, 127, 0.55);
+      background: #FFFFFF;
+      border: 1px solid var(--line-gold);
       border-radius: var(--radius-md);
       padding: 16px 18px;
-      color: #FFF8EC;
+      color: var(--ink-primary);
     }
-    .shipping-box .promo-kicker { color: #E8C97F; }
+    .shipping-box .promo-kicker { color: var(--gold-dark); }
 
     .reseller-section {
       margin-top: 28px;
-      background: linear-gradient(135deg, #2A1614 0%, #691218 52%, #1B4D3E 100%);
-      color: #FFF8EC;
-      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, #23201E 0%, #332D29 58%, #262321 100%);
+      color: #F7F2EA;
+      border: 1.5px solid var(--line-gold);
       border-radius: var(--radius-lg);
       padding: 30px;
       box-shadow: var(--shadow-card);
@@ -301,13 +344,13 @@
       align-items: center;
     }
     @media (max-width: 820px) { .reseller-section { grid-template-columns: 1fr; padding: 22px; } .how-to-buy-art { padding: 20px; } }
-    .reseller-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; color: #E8C97F; font-weight: 700; }
+    .reseller-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; color: #E2C07A; font-weight: 700; }
     .reseller-title { font-family: 'Cinzel', Georgia, serif; font-size: 1.95rem; font-weight: 700; line-height: 1.2; margin: 8px 0 12px; color: #FFFFFF; }
     .reseller-benefits { list-style: none; display: grid; gap: 10px; margin: 16px 0 22px; }
-    .reseller-benefits li { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(232, 201, 127, 0.35); border-radius: 10px; padding: 10px 14px; font-size: 1.08rem; display: flex; align-items: center; gap: 10px; }
-    .reseller-media { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1.5px solid rgba(232, 201, 127, 0.55); box-shadow: 0 16px 36px rgba(0,0,0,0.35); background: #1B1512; }
+    .reseller-benefits li { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(226, 192, 122, 0.35); border-radius: 10px; padding: 10px 14px; font-size: 1.08rem; display: flex; align-items: center; gap: 10px; }
+    .reseller-media { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1.5px solid rgba(226, 192, 122, 0.55); box-shadow: 0 16px 36px rgba(0,0,0,0.35); background: #1B1512; }
     .reseller-media img { width: 100%; height: 290px; object-fit: cover; display: block; }
-    .reseller-badge { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(27, 22, 18, 0.85); border: 1px solid var(--gold); color: #FFF8EC; padding: 8px 12px; border-radius: 8px; text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 0.76rem; letter-spacing: 0.12em; }
+    .reseller-badge { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(27, 22, 18, 0.88); border: 1px solid var(--gold); color: #FFF8EC; padding: 8px 12px; border-radius: 8px; text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 0.76rem; letter-spacing: 0.12em; }
 
     .admin-panel { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow-card); }
     .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
@@ -640,7 +683,7 @@
 
     <div class="control-deck">
       <div class="search-row">
-        <input type="text" id="buscaInput" class="search-input" placeholder="Buscar por código, categoria, subcategoria ou descrição..." oninput="renderProdutos()">
+        <input type="text" id="buscaInput" class="search-input" placeholder="Buscar por código, categoria, subcategoria ou descrição..." oninput="paginaAtualCatalogo = 1; renderProdutos()">
         <select id="filtroTipo" class="select-control" onchange="sincronizarFiltroTipo()">
           <option value="">Todas as Categorias</option>
           <option value="Brinco">Brinco</option>
@@ -652,7 +695,7 @@
           <option value="Pingente">Pingente</option>
           <option value="Outros">Outros</option>
         </select>
-        <select id="filtroSubcat" class="select-control" onchange="renderProdutos()">
+        <select id="filtroSubcat" class="select-control" onchange="paginaAtualCatalogo = 1; renderProdutos()">
           <option value="">Todas as Subcategorias</option>
         </select>
         <div class="density-toggle">
@@ -670,6 +713,7 @@
     </div>
 
     <div id="gridProdutos" class="grid"></div>
+    <div id="paginacaoProdutos" class="pagination-bar hidden" aria-label="Paginação do catálogo"></div>
   </div><section id="paginaPromocoes" class="hidden">
     <div class="promocoes-page-header">
       <div>
@@ -685,15 +729,15 @@
   </section>
 
   <section id="comoComprarSection" class="how-to-buy-art">
-    <div class="promo-kicker">✦ Atendimento &amp; Entrega de Natal ✦</div>
+    <div class="promo-kicker">✦ Atendimento &amp; Entrega LF Joias ✦</div>
     <h2 class="reseller-title" style="margin-top:6px;">Como Comprar na LF Joias</h2>
-    <p style="font-size:1.12rem;color:#F5EDE3;line-height:1.45;">Assim que o pedido é finalizado, <strong>nossa equipe entra em contato</strong> para fazer o fechamento, combinar o pagamento e agendar a entrega.</p>
+    <p style="font-size:1.12rem;color:var(--ink-secondary);line-height:1.45;">Assim que o pedido é finalizado, <strong>nossa equipe entra em contato</strong> para fazer o fechamento, combinar o pagamento e agendar a entrega.</p>
 
     <div class="steps-grid">
-      <div class="step-card"><div class="step-num mono">1</div><strong style="font-size:1.18rem;color:#FFFFFF;">Escolha suas peças</strong><p style="font-size:0.98rem;margin-top:4px;">Navegue por Promoções, Novidades, categorias, subcategorias ou acabamentos.</p></div>
-      <div class="step-card"><div class="step-num mono">2</div><strong style="font-size:1.18rem;color:#FFFFFF;">Faça seu cadastro</strong><p style="font-size:0.98rem;margin-top:4px;">Informe nome, celular e endereço completo (Brutos dependem de liberação da Diretoria).</p></div>
-      <div class="step-card"><div class="step-num mono">3</div><strong style="font-size:1.18rem;color:#FFFFFF;">Crie o pedido</strong><p style="font-size:0.98rem;margin-top:4px;">Revise o carrinho, aplique cupom se tiver e envie seu pedido.</p></div>
-      <div class="step-card"><div class="step-num mono">4</div><strong style="font-size:1.18rem;color:#FFFFFF;">Aguarde nosso contato</strong><p style="font-size:0.98rem;margin-top:4px;">Fechamos o pedido, confirmamos o pagamento e agendamos a entrega.</p></div>
+      <div class="step-card"><div class="step-num mono">1</div><strong style="font-size:1.18rem;">Escolha suas peças</strong><p style="font-size:0.98rem;margin-top:4px;">Navegue por Promoções, Novidades, categorias, subcategorias ou acabamentos.</p></div>
+      <div class="step-card"><div class="step-num mono">2</div><strong style="font-size:1.18rem;">Faça seu cadastro</strong><p style="font-size:0.98rem;margin-top:4px;">Informe nome, celular e endereço completo (Brutos dependem de liberação da Diretoria).</p></div>
+      <div class="step-card"><div class="step-num mono">3</div><strong style="font-size:1.18rem;">Crie o pedido</strong><p style="font-size:0.98rem;margin-top:4px;">Revise o carrinho, aplique cupom se tiver e envie seu pedido.</p></div>
+      <div class="step-card"><div class="step-num mono">4</div><strong style="font-size:1.18rem;">Aguarde nosso contato</strong><p style="font-size:0.98rem;margin-top:4px;">Fechamos o pedido, confirmamos o pagamento e agendamos a entrega.</p></div>
     </div>
 
     <div class="shipping-grid">
@@ -890,6 +934,7 @@
   const CAT_FOTOS_KEY = 'lf_joias_cat_fotos_v1';
   const REVENDEDORAS_KEY = 'lf_joias_revendedoras_v1';
   const CATEGORIAS_LISTA = ['Brinco', 'Colar', 'Pulseira', 'Anel', 'Conjunto', 'Tornozeleira', 'Pingente', 'Outros'];
+  const ITENS_POR_PAGINA = 28;
 
   let SUBCATEGORIAS_MAP = {
     Brinco: ['Argola', 'Ponto de luz', 'Ear cuff', 'Pendente', 'Infantil', 'Zircônias', 'Liso', 'Orgânico'],
@@ -912,6 +957,7 @@
   let cliAuthMode = 'login';
   let modoCompletarCadastro = false;
   let paginaAtual = 'vitrine';
+  let paginaAtualCatalogo = 1;
 
   let promoSlideIndex = 0;
   let novidadesSlideIndex = 0;
@@ -1042,6 +1088,7 @@
   }
 
   function selecionarTipoGlobal(btn, tipo) {
+    paginaAtualCatalogo = 1;
     document.getElementById('filtroTipo').value = tipo;
     document.querySelectorAll('#stickyCatBar .chip').forEach(c => c.classList.toggle('active', c.dataset.tipo === tipo));
     atualizarFiltroSubcategorias();
@@ -1049,6 +1096,7 @@
   }
 
   function sincronizarFiltroTipo() {
+    paginaAtualCatalogo = 1;
     const tipo = document.getElementById('filtroTipo').value;
     document.querySelectorAll('#stickyCatBar .chip').forEach(c => c.classList.toggle('active', c.dataset.tipo === tipo));
     atualizarFiltroSubcategorias(); renderProdutos();
@@ -1063,6 +1111,43 @@
     document.getElementById('btnTabVitrine').classList.toggle('active-tab', paginaAtual === 'vitrine');
     document.getElementById('btnTabPromocoes').classList.toggle('active-tab', paginaAtual === 'promocoes');
     renderProdutos(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function mudarPaginaCatalogo(novaPagina, totalPaginas) {
+    const alvo = Math.max(1, Math.min(novaPagina, totalPaginas));
+    if (alvo === paginaAtualCatalogo) return;
+    paginaAtualCatalogo = alvo;
+    renderProdutos();
+    const deck = document.querySelector('.control-deck');
+    if (deck) {
+      const top = deck.getBoundingClientRect().top + window.scrollY - (isAdmin ? 20 : 120);
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+
+  function renderPaginacaoCatalogo(totalFiltrados) {
+    const bar = document.getElementById('paginacaoProdutos');
+    if (!bar) return;
+    const totalPaginas = Math.ceil(totalFiltrados / ITENS_POR_PAGINA);
+    if (totalPaginas <= 1) {
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+      return;
+    }
+    if (paginaAtualCatalogo > totalPaginas) paginaAtualCatalogo = totalPaginas;
+
+    const inicio = (paginaAtualCatalogo - 1) * ITENS_POR_PAGINA + 1;
+    const fim = Math.min(totalFiltrados, paginaAtualCatalogo * ITENS_POR_PAGINA);
+
+    let html = `<button type="button" class="page-btn" ${paginaAtualCatalogo === 1 ? 'disabled' : ''} onclick="mudarPaginaCatalogo(${paginaAtualCatalogo - 1}, ${totalPaginas})">‹ Anterior</button>`;
+    for (let i = 1; i <= totalPaginas; i++) {
+      html += `<button type="button" class="page-btn ${i === paginaAtualCatalogo ? 'active' : ''}" onclick="mudarPaginaCatalogo(${i}, ${totalPaginas})">${i}</button>`;
+    }
+    html += `<button type="button" class="page-btn" ${paginaAtualCatalogo === totalPaginas ? 'disabled' : ''} onclick="mudarPaginaCatalogo(${paginaAtualCatalogo + 1}, ${totalPaginas})">Próxima ›</button>`;
+    html += `<span class="page-info mono">Página ${paginaAtualCatalogo} de ${totalPaginas} (${inicio}–${fim} de ${totalFiltrados})</span>`;
+
+    bar.innerHTML = html;
+    bar.classList.remove('hidden');
   }
 
   function restaurarSessoes() {
@@ -1188,6 +1273,7 @@
       return;
     }
     areaAtiva = area;
+    paginaAtualCatalogo = 1;
     document.getElementById('btnAreaBanhada').classList.toggle('active', area === 'Banhada');
     document.getElementById('btnAreaBruto').classList.toggle('active', area === 'Bruto');
     if (area === 'Bruto') filtroMetalAtivo = '';
@@ -1195,7 +1281,7 @@
   }
 
   function atualizarVisibilidadeFiltroMetal() { document.getElementById('banhadasFinishFilter').classList.toggle('hidden', areaAtiva !== 'Banhada'); }
-  function selecionarFiltroMetal(btn, metal) { filtroMetalAtivo = metal; document.querySelectorAll('#banhadasFinishFilter .chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); renderProdutos(); }
+  function selecionarFiltroMetal(btn, metal) { filtroMetalAtivo = metal; paginaAtualCatalogo = 1; document.querySelectorAll('#banhadasFinishFilter .chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); renderProdutos(); }
   function atualizarFormCadastro() { const l = document.getElementById('prodLinha').value; document.getElementById('cadBlocoBruto').classList.toggle('hidden', l !== 'Bruto'); document.getElementById('cadQtdBrutoWrap').classList.toggle('hidden', l !== 'Bruto'); document.getElementById('cadBlocoBanhada').classList.toggle('hidden', l !== 'Banhada'); }
   function atualizarFormEdicao() { const l = document.getElementById('editLinha').value; document.getElementById('editBlocoBruto').classList.toggle('hidden', l !== 'Bruto'); document.getElementById('editQtdBrutoWrap').classList.toggle('hidden', l !== 'Bruto'); document.getElementById('editBlocoBanhada').classList.toggle('hidden', l !== 'Banhada'); }
   function toggleVarianteFields(prefix, metal) { document.getElementById(prefix + metal + 'Fields').classList.toggle('hidden', !document.getElementById(prefix + 'Tem' + metal).checked); }
@@ -1378,8 +1464,17 @@
       return true;
     });
     document.getElementById('catalogCounter').innerText = filtrados.length === 1 ? '1 peça' : `${filtrados.length} peças`;
-    if (!filtrados.length) { grid.innerHTML = `<p style="color:var(--ink-secondary);grid-column:1/-1;text-align:center;padding:36px;font-size:1.15rem;">Nenhuma peça encontrada com esse filtro.</p>`; return; }
-    filtrados.forEach(p => grid.appendChild(criarCardElemento(p, false, false)));
+    if (!filtrados.length) {
+      grid.innerHTML = `<p style="color:var(--ink-secondary);grid-column:1/-1;text-align:center;padding:36px;font-size:1.15rem;">Nenhuma peça encontrada com esse filtro.</p>`;
+      renderPaginacaoCatalogo(0);
+      return;
+    }
+    const totalPaginas = Math.ceil(filtrados.length / ITENS_POR_PAGINA);
+    if (paginaAtualCatalogo > totalPaginas) paginaAtualCatalogo = totalPaginas;
+    const inicio = (paginaAtualCatalogo - 1) * ITENS_POR_PAGINA;
+    const paginaItens = filtrados.slice(inicio, inicio + ITENS_POR_PAGINA);
+    paginaItens.forEach(p => grid.appendChild(criarCardElemento(p, false, false)));
+    renderPaginacaoCatalogo(filtrados.length);
   }
 
   function inspecionarPeca(codigo) {
