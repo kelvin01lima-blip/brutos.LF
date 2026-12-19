@@ -43,7 +43,7 @@
       --header-offset: 108px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
@@ -142,7 +142,9 @@
     .btn-surface { background: var(--bg-linen); border-color: var(--line); color: var(--ink-primary); }
     .btn-success { background: var(--success-bg); border-color: rgba(27, 77, 62, 0.32); color: var(--success); }
     .btn-danger { background: var(--danger-bg); border-color: rgba(143, 29, 36, 0.32); color: var(--danger); }
-    .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 7px; }.container { max-width: 1220px; margin: 22px auto; padding: 0 18px; position: relative; z-index: 1; }
+    .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 7px; }
+
+    .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; position: relative; z-index: 1; }
     .sync-banner { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-soft); }
 
     .banner-showcase { position: relative; background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow-card); }
@@ -305,6 +307,7 @@
     .reseller-benefits li { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(232, 201, 127, 0.35); border-radius: 10px; padding: 10px 14px; font-size: 1.08rem; display: flex; align-items: center; gap: 10px; }
     .reseller-media { position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1.5px solid rgba(232, 201, 127, 0.55); box-shadow: 0 16px 36px rgba(0,0,0,0.35); background: #1B1512; }
     .reseller-media img { width: 100%; height: 290px; object-fit: cover; display: block; }
+    .reseller-badge { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(27, 22, 18, 0.85); border: 1px solid var(--gold); color: #FFF8EC; padding: 8px 12px; border-radius: 8px; text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: 0.76rem; letter-spacing: 0.12em; }
 
     .admin-panel { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow-card); }
     .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
@@ -347,134 +350,81 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .hidden { display: none !important; }
   </style>
-</head><body>
-  <div id="loader"><div class="spinner"></div><span id="loaderText">Carregando...</span></div>
-  <div id="catHoverPreview" class="cat-hover-preview"><img id="catHoverImg" src="" alt="Categoria"><span id="catHoverLabel"></span></div>
+</head><body><div id="loader"><div class="spinner"></div><span id="loaderText">Carregando...</span></div>
+<div id="catHoverPreview" class="cat-hover-preview"><img id="catHoverImg" src="" alt="Categoria"><span id="catHoverLabel"></span></div>
 
-  <div class="xmas-ribbon">✦ Coleção Especial de Natal • Brilhe nas Festas com LF Joias ✦</div>
+<div class="xmas-ribbon">✦ Coleção Especial de Natal • Brilhe nas Festas com LF Joias ✦</div>
 
-  <header id="mainHeader">
-    <div class="brand" onclick="navegarPagina('vitrine')" title="Ir para a Vitrine">
-      <div class="brand-logo-wrap" title="Lima Fracaroli Joias">
-        <img id="brandLogoImg" src="logo-lf.jpg.jfif" alt="Logo LF Joias" class="brand-logo-img" onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');">
-        <span id="brandLogoFallback" class="brand-fallback hidden">LF</span>
-      </div>
-      <div>
-        <div class="brand-name">Lima Fracaroli</div>
-        <span class="brand-sub">Joias • Natal</span>
-      </div>
+<header id="mainHeader">
+  <div class="brand" onclick="navegarPagina('vitrine')" title="Ir para a Vitrine">
+    <div class="brand-logo-wrap" title="Lima Fracaroli Joias">
+      <img id="brandLogoImg" src="logo-lf.jpg.jfif" alt="Logo LF Joias" class="brand-logo-img" onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');">
+      <span id="brandLogoFallback" class="brand-fallback hidden">LF</span>
     </div>
-    <div class="header-actions">
-      <button id="btnTabVitrine" type="button" class="btn btn-ghost btn-sm active-tab" onclick="navegarPagina('vitrine')">Vitrine</button>
-      <button id="btnTabPromocoes" type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('promocoes')">Promoções</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="irParaComoComprar()">Como Comprar</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="irParaRevendedora()">Revendedora</button>
-      <a id="linkInstagram" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm hidden">Instagram</a>
-      <span id="userGreeting" style="font-size: 1rem; color: var(--xmas-red); font-weight: 700;"></span>
-      <button id="btnClienteAuth" class="btn btn-gold btn-sm" onclick="openModal('modalCliente')">Entrar / Cadastrar</button>
-      <button id="btnLogout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Sair</button>
-      <button id="btnDiretoria" class="btn btn-ghost btn-sm" onclick="openModal('modalLoginAdmin')">Diretoria</button>
+    <div>
+      <div class="brand-name">Lima Fracaroli</div>
+      <span class="brand-sub">Joias • Natal</span>
     </div>
-  </header>
+  </div>
+  <div class="header-actions">
+    <button id="btnTabVitrine" type="button" class="btn btn-ghost btn-sm active-tab" onclick="navegarPagina('vitrine')">Vitrine</button>
+    <button id="btnTabPromocoes" type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('promocoes')">Promoções</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="irParaComoComprar()">Como Comprar</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="irParaRevendedora()">Revendedora</button>
+    <a id="linkInstagram" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm hidden">Instagram</a>
+    <span id="userGreeting" style="font-size: 1rem; color: var(--xmas-red); font-weight: 700;"></span>
+    <button id="btnClienteAuth" class="btn btn-gold btn-sm" onclick="openModal('modalCliente')">Entrar / Cadastrar</button>
+    <button id="btnLogout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Sair</button>
+    <button id="btnDiretoria" class="btn btn-ghost btn-sm" onclick="openModal('modalLoginAdmin')">Diretoria</button>
+  </div>
+</header>
 
-  <nav class="sticky-cat-bar" id="stickyCatBar" aria-label="Categorias fixas">
-    <span class="finish-label">Categorias:</span>
-    <button class="chip active" data-tipo="" onclick="selecionarTipoGlobal(this, '')">Tudo</button>
-    <button class="chip" data-tipo="Brinco" onmouseenter="mostrarPreviewCategoria(this, 'Brinco')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Brinco')">Brinco</button>
-    <button class="chip" data-tipo="Colar" onmouseenter="mostrarPreviewCategoria(this, 'Colar')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Colar')">Colar</button>
-    <button class="chip" data-tipo="Pulseira" onmouseenter="mostrarPreviewCategoria(this, 'Pulseira')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Pulseira')">Pulseira</button>
-    <button class="chip" data-tipo="Anel" onmouseenter="mostrarPreviewCategoria(this, 'Anel')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Anel')">Anel</button>
-    <button class="chip" data-tipo="Conjunto" onmouseenter="mostrarPreviewCategoria(this, 'Conjunto')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Conjunto')">Conjunto</button>
-    <button class="chip" data-tipo="Tornozeleira" onmouseenter="mostrarPreviewCategoria(this, 'Tornozeleira')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Tornozeleira')">Tornozeleira</button>
-    <button class="chip" data-tipo="Pingente" onmouseenter="mostrarPreviewCategoria(this, 'Pingente')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Pingente')">Pingente</button>
-    <button class="chip" data-tipo="Outros" onmouseenter="mostrarPreviewCategoria(this, 'Outros')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Outros')">Outros</button>
-  </nav>
+<nav class="sticky-cat-bar" id="stickyCatBar" aria-label="Categorias fixas">
+  <span class="finish-label">Categorias:</span>
+  <button class="chip active" data-tipo="" onclick="selecionarTipoGlobal(this, '')">Tudo</button>
+  <button class="chip" data-tipo="Brinco" onmouseenter="mostrarPreviewCategoria(this, 'Brinco')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Brinco')">Brinco</button>
+  <button class="chip" data-tipo="Colar" onmouseenter="mostrarPreviewCategoria(this, 'Colar')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Colar')">Colar</button>
+  <button class="chip" data-tipo="Pulseira" onmouseenter="mostrarPreviewCategoria(this, 'Pulseira')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Pulseira')">Pulseira</button>
+  <button class="chip" data-tipo="Anel" onmouseenter="mostrarPreviewCategoria(this, 'Anel')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Anel')">Anel</button>
+  <button class="chip" data-tipo="Conjunto" onmouseenter="mostrarPreviewCategoria(this, 'Conjunto')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Conjunto')">Conjunto</button>
+  <button class="chip" data-tipo="Tornozeleira" onmouseenter="mostrarPreviewCategoria(this, 'Tornozeleira')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Tornozeleira')">Tornozeleira</button>
+  <button class="chip" data-tipo="Pingente" onmouseenter="mostrarPreviewCategoria(this, 'Pingente')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Pingente')">Pingente</button>
+  <button class="chip" data-tipo="Outros" onmouseenter="mostrarPreviewCategoria(this, 'Outros')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Outros')">Outros</button>
+</nav>
 
-  <div class="container">
-    <div id="syncBanner" class="sync-banner hidden">
-      <span id="syncBannerText" style="font-size: 1.02rem; color: var(--ink-primary); font-weight: 600;"></span>
-      <button class="btn btn-gold btn-sm" onclick="carregarProdutos(true)">Sincronizar Agora</button>
-    </div>
+<div class="container">
+  <div id="syncBanner" class="sync-banner hidden">
+    <span id="syncBannerText" style="font-size: 1.02rem; color: var(--ink-primary); font-weight: 600;"></span>
+    <button class="btn btn-gold btn-sm" onclick="carregarProdutos(true)">Sincronizar Agora</button>
+  </div>
 
-    <div id="adminPanel" class="admin-panel hidden">
-      <div class="admin-header">
-        <h2>Painel da Diretoria</h2>
-        <span class="live-pill">● Modo Edição Ativo</span>
-      </div>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="switchAdminTab('tabCadastro', this)">+ Cadastrar Peça</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabPedidos', this); carregarPedidos();">Pedidos</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabClientes', this); carregarClientesAdmin();">Clientes</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabCupons', this); carregarCuponsAdmin();">Cupons &amp; Comissões</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabBannersInsta', this); carregarConfigSiteAdmin();">Banners, Categorias &amp; Insta</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabRevendedoras', this); renderRevendedorasAdmin();">Revendedoras</button>
-      </div>
-      <div id="tabCadastro"></div>
-      <div id="tabPedidos" class="hidden"></div>
-      <div id="tabClientes" class="hidden"></div>
-      <div id="tabCupons" class="hidden"></div>
-      <div id="tabBannersInsta" class="hidden"></div>
-      <div id="tabRevendedoras" class="hidden"></div>
+  <div id="adminPanel" class="admin-panel hidden">
+    <div class="admin-header">
+      <h2>Painel da Diretoria</h2>
+      <span class="live-pill">● Modo Edição Ativo</span>
     </div>
 
-    <div id="paginaVitrine">
-      <section id="bannerShowcase" class="banner-showcase hidden" onmouseenter="pausarAutoBanner(true)" onmouseleave="pausarAutoBanner(false)">
-        <button type="button" class="banner-arrow prev" onclick="moverBanner(-1)" aria-label="Banner anterior">‹</button>
-        <button type="button" class="banner-arrow next" onclick="moverBanner(1)" aria-label="Próximo banner">›</button>
-        <div id="bannerSlides"></div>
-        <div id="bannerDots" class="banner-dots"></div>
-      </section>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchAdminTab('tabCadastro', this)">+ Cadastrar Peça</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabPedidos', this); carregarPedidos();">Pedidos</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabClientes', this); carregarClientesAdmin();">Clientes</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabCupons', this); carregarCuponsAdmin();">Cupons &amp; Comissões</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabBannersInsta', this); carregarConfigSiteAdmin();">Banners, Categorias &amp; Insta</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabRevendedoras', this); renderRevendedorasAdmin();">Revendedoras</button>
+    </div>
 
-      <section id="promoShowcase" class="shelf-showcase hidden">
-        <button type="button" class="shelf-side-arrow prev" onclick="moverCarrosselPromo(-1)" aria-label="Promoção anterior">‹</button>
-        <button type="button" class="shelf-side-arrow next" onclick="moverCarrosselPromo(1)" aria-label="Próxima promoção">›</button>
-        <div class="promo-head">
-          <div>
-            <div class="promo-kicker">Seleção de Natal</div>
-            <button type="button" class="promo-heading-btn" onclick="navegarPagina('promocoes')">Promoções</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="promo-subtitle">Presentes especiais com condições exclusivas</span>
-            <span id="promoCountBadge" class="area-pill mono">0</span>
-          </div>
+    <div id="tabCadastro">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Área da Peça</label>
+          <select id="prodLinha" onchange="atualizarFormCadastro()">
+            <option value="Banhada">Banhadas (Dourado / Prata)</option>
+            <option value="Bruto">Brutos</option>
+          </select>
         </div>
-        <div class="promo-carousel-viewport"><div id="gridPromocoes" class="promo-carousel-track"></div></div>
-        <div id="promoCarouselDots" class="promo-carousel-dots"></div>
-      </section>
-
-      <section id="novidadesShowcase" class="shelf-showcase novidades hidden">
-        <button type="button" class="shelf-side-arrow prev" onclick="moverCarrosselNovidades(-1)" aria-label="Novidade anterior">‹</button>
-        <button type="button" class="shelf-side-arrow next" onclick="moverCarrosselNovidades(1)" aria-label="Próxima novidade">›</button>
-        <div class="promo-head">
-          <div>
-            <div class="promo-kicker">Chegaram para as festas</div>
-            <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.72rem;font-weight:700;line-height:1.1;margin-top:2px;">Novidades</h2>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="promo-subtitle">Últimas peças cadastradas</span>
-            <span id="novidadesCountBadge" class="area-pill mono">0</span>
-          </div>
-        </div>
-        <div class="promo-carousel-viewport"><div id="gridNovidades" class="promo-carousel-track"></div></div>
-        <div id="novidadesCarouselDots" class="promo-carousel-dots"></div>
-      </section>
-
-      <div class="area-switcher">
-        <button id="btnAreaBanhada" class="area-card active" onclick="selecionarArea('Banhada')">
-          <div><div class="area-title">Banhadas</div><div class="area-desc">Escolha o modelo e alterne entre Dourado e Prata</div></div>
-          <span id="countBanhadas" class="area-pill mono">0</span>
-        </button>
-        <button id="btnAreaBruto" class="area-card" onclick="selecionarArea('Bruto')">
-          <div><div class="area-title">Brutos</div><div class="area-desc" id="descAreaBruto">Área travada — liberação pela Diretoria</div></div>
-          <span id="countBrutos" class="area-pill mono">0</span>
-        </button>
-      </div>
-
-      <div class="control-deck">
-        <div class="search-row">
-          <input type="text" id="buscaInput" class="search-input" placeholder="Buscar por código, categoria, subcategoria ou descrição..." oninput="renderProdutos()">
-          <select id="filtroTipo" class="select-control" onchange="sincronizarFiltroTipo()">
-            <option value="">Todas as Categorias</option>
+        <div class="form-group">
+          <label>Categoria (Tipo)</label>
+          <select id="prodTipo" onchange="atualizarSubcategoriasSelect('prodSubcat', this.value)">
             <option value="Brinco">Brinco</option>
             <option value="Colar">Colar</option>
             <option value="Pulseira">Pulseira</option>
@@ -484,124 +434,451 @@
             <option value="Pingente">Pingente</option>
             <option value="Outros">Outros</option>
           </select>
-          <select id="filtroSubcat" class="select-control" onchange="renderProdutos()"><option value="">Todas as Subcategorias</option></select>
-          <div class="density-toggle">
-            <button id="btnGridAmpla" class="density-btn active" onclick="setDensidade('ampla')">Vitrine</button>
-            <button id="btnGridCompacta" class="density-btn" onclick="setDensidade('compacta')">Compacta</button>
+        </div>
+        <div class="form-group"><label>Subcategoria</label><select id="prodSubcat"></select></div>
+        <div class="form-group"><label>Subcategoria Personalizada (Opcional)</label><input type="text" id="prodSubcatCustom" placeholder="Ex: Malha Cartier"></div>
+        <div class="form-group"><label>Descrição do Modelo</label><input type="text" id="prodDesc" placeholder="Ex: Pulseira malha groumet"></div>
+        <div class="form-group" id="cadQtdBrutoWrap"><label>Estoque Bruto</label><input type="number" id="prodQtd" value="1" min="0"></div>
+      </div>
+
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--xmas-red);">Destaque em Promoção</span>
+          <label class="check-pill"><input type="checkbox" id="cadPromoAtiva" onchange="togglePromoFields('cad')"> Ativar Promoção</label>
+        </div>
+        <div id="cadPromoFields" class="form-grid hidden">
+          <div class="form-group"><label>Selo da Promoção</label><input type="text" id="cadPromoTag" placeholder="Ex: Presente de Natal"></div>
+          <div class="form-group"><label>Preço Promocional Principal (R$)</label><input type="number" id="cadPromoPreco" step="0.01"></div>
+          <div class="form-group"><label>Preço Promocional Prata (Opcional)</label><input type="number" id="cadPromoPrecoPrata" step="0.01"></div>
+        </div>
+      </div>
+
+      <div id="cadBlocoBruto" class="variant-admin-card hidden">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Configuração Bruto</span></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Fotos da Peça Bruta</label>
+            <input type="file" id="prodFotoBruto" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'prevBruto', 'cadBruto')">
+            <div id="prevBruto" class="thumbs-row"></div>
+          </div>
+          <div class="form-group"><label>Preço Bruto (R$)</label><input type="number" id="prodPrecoBruto" step="0.01"></div>
+        </div>
+      </div>
+
+      <div id="cadBlocoBanhada">
+        <div class="variant-admin-card">
+          <div class="variant-admin-header">
+            <span class="variant-admin-title" style="color: var(--gold-dark);">1. Versão Dourado</span>
+            <label class="check-pill"><input type="checkbox" id="cadTemDourado" checked onchange="toggleVarianteFields('cad', 'Dourado')"> Disponível no Dourado</label>
+          </div>
+          <div id="cadDouradoFields" class="form-grid">
+            <div class="form-group"><label>Fotos Dourado</label><input type="file" id="prodFotoDourado" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'prevDourado', 'cadDourado')"><div id="prevDourado" class="thumbs-row"></div></div>
+            <div class="form-group"><label>Banho Dourado</label><select id="cadBanhoDourado"><option value="1ml + cataforético">1ml + cataforético</option><option value="3ml + cataforético">3ml + cataforético</option><option value="5ml + cataforético">5ml + cataforético</option></select></div>
+            <div class="form-group"><label>Estoque Dourado</label><input type="number" id="cadQtdDourado" value="1" min="0"></div>
+            <div class="form-group"><label>Preço Dourado (R$)</label><input type="number" id="prodPrecoDourado" step="0.01" oninput="sugerirPrecoPrata('cad')"></div>
           </div>
         </div>
-        <div id="banhadasFinishFilter" class="finish-filter-row">
-          <span class="finish-label">Ver em:</span>
-          <button class="chip active" data-metal="" onclick="selecionarFiltroMetal(this, '')">Todos os Modelos</button>
-          <button class="chip" data-metal="Dourado" onclick="selecionarFiltroMetal(this, 'Dourado')">Com Dourado</button>
-          <button class="chip silver-chip" data-metal="Prata" onclick="selecionarFiltroMetal(this, 'Prata')">Com Prata</button>
-          <span id="catalogCounter" class="catalog-meta mono">0 peças</span>
+        <div class="variant-admin-card">
+          <div class="variant-admin-header">
+            <span class="variant-admin-title" style="color: var(--silver);">2. Versão Prata</span>
+            <label class="check-pill"><input type="checkbox" id="cadTemPrata" onchange="toggleVarianteFields('cad', 'Prata')"> Tem versão Prata também</label>
+          </div>
+          <div id="cadPrataFields" class="form-grid hidden">
+            <div class="form-group"><label>Fotos Prata</label><input type="file" id="prodFotoPrata" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'prevPrata', 'cadPrata')"><div id="prevPrata" class="thumbs-row"></div></div>
+            <div class="form-group"><label>Banho Prata</label><select id="cadBanhoPrata"><option value="Prata 30">Prata 30</option><option value="Prata 50">Prata 50</option></select></div>
+            <div class="form-group"><label>Estoque Prata</label><input type="number" id="cadQtdPrata" value="1" min="0"></div>
+            <div class="form-group"><label>Preço Prata (R$)</label><input type="number" id="prodPrecoPrata" step="0.01"></div>
+          </div>
         </div>
       </div>
 
-      <div id="gridProdutos" class="grid"></div>
+      <button class="btn btn-gold" onclick="salvarNovoProduto()">Salvar e Gerar Código Automático</button>
     </div>
 
-    <section id="paginaPromocoes" class="hidden">
-      <div class="promocoes-page-header">
+    <div id="tabPedidos" class="hidden">
+      <div class="form-grid" style="margin-bottom: 14px;">
+        <div class="form-group"><label>Filtrar por Status</label><select id="filtroStatusPedido" onchange="renderPedidosAdmin()"><option value="">Todos</option><option value="Em Aberto">Em Aberto</option><option value="Finalizado">Finalizados (Pago)</option><option value="Cancelado">Cancelados</option></select></div>
+        <div class="form-group"><label>Filtrar por Cliente</label><select id="filtroClientePedido" onchange="renderPedidosAdmin()"><option value="">Todos os Clientes</option></select></div>
+      </div>
+      <div id="listaPedidos"></div>
+    </div>
+
+    <div id="tabClientes" class="hidden">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--gold-dark);" id="tituloFormCliente">Adicionar Novo Cliente</span>
+          <button type="button" class="btn btn-ghost btn-sm hidden" id="btnCancelarEdicaoCliente" onclick="resetFormCliente()">Cancelar Edição</button>
+        </div>
+        <input type="hidden" id="cliEditId">
+        <div class="form-grid">
+          <div class="form-group"><label>Nome *</label><input type="text" id="admCliNome"></div>
+          <div class="form-group"><label>Telefone / Celular *</label><input type="tel" id="admCliWhats"></div>
+          <div class="form-group"><label>Senha (obrigatória para novo)</label><input type="password" id="admCliSenha"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Rua *</label><input type="text" id="admCliRua"></div>
+          <div class="form-group"><label>CEP *</label><input type="text" id="admCliCep"></div>
+          <div class="form-group"><label>Cidade *</label><input type="text" id="admCliCidade"></div>
+          <div class="form-group"><label>Estado *</label><input type="text" id="admCliEstado" maxlength="2"></div>
+        </div>
+        <label class="check-pill" style="margin-bottom: 12px;"><input type="checkbox" id="admCliLiberarBrutos"> Liberar acesso à área de Brutos para este cliente</label><br>
+        <button type="button" class="btn btn-gold btn-sm" onclick="salvarClienteAdmin()">Salvar Cliente</button>
+      </div>
+      <div id="listaClientesAdmin"></div>
+    </div>
+
+    <div id="tabCupons" class="hidden">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Cadastrar Cupom de Desconto</span></div>
+        <div class="form-grid">
+          <div class="form-group"><label>Código do Cupom</label><input type="text" id="cupomCodigo" placeholder="Ex: NATAL10"></div>
+          <div class="form-group"><label>Desconto (%)</label><input type="number" id="cupomPercentual" min="1" max="95" step="0.5"></div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="salvarCupomAdmin()">Salvar Cupom</button>
+      </div>
+      <div id="listaCuponsAdmin" style="margin-bottom:18px;"></div>
+
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--xmas-red);">Vendas por Cupom (Comissão de Parceiros)</span>
+          <select id="filtroCupomVendas" class="select-control" style="min-width:190px;" onchange="renderVendasPorCupom()">
+            <option value="">Todos os Cupons</option>
+          </select>
+        </div>
+        <div class="kpi-grid" id="kpiCupomWrap"></div>
+        <div id="listaVendasCupom"></div>
+      </div>
+    </div>
+
+    <div id="tabBannersInsta" class="hidden">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Link do Instagram</span></div>
+        <div class="form-grid"><div class="form-group"><label>URL Completa do Instagram</label><input type="url" id="configInstaUrl"></div></div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="salvarConfigInsta()">Salvar Instagram</button>
+      </div>
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color: var(--gold-dark);">Novo Banner do Topo (até 3)</span></div>
+        <div class="form-grid">
+          <div class="form-group"><label>Imagem do Banner (ideal 21:9)</label><input type="file" id="bannerArquivo" accept="image/*" onchange="processarImagemUnica(this, 'prevBanner', 'banner')"><img id="prevBanner" class="thumb-preview hidden" style="width: 140px; height: 70px;"></div>
+          <div class="form-group"><label>Título / Chamada</label><input type="text" id="bannerTitulo" placeholder="Ex: Especial de Natal LF Joias"></div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="adicionarBannerAdmin()">Publicar Banner no Topo</button>
+      </div>
+      <div id="listaBannersAdmin" style="margin-bottom:18px;"></div>
+
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--xmas-pine);">Fotos ao Passar o Mouse nas Categorias</span>
+        </div>
+        <p style="font-size:0.95rem;color:var(--ink-secondary);margin-bottom:12px;">Escolha uma foto para cada categoria. Quando o cliente passar o mouse na barra de categorias, essa foto aparecerá automaticamente.</p>
+        <div id="configFotosCategoriasAdmin" class="form-grid"></div>
+      </div>
+    </div>
+
+    <div id="tabRevendedoras" class="hidden">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--xmas-red);">Cadastros — Quero ser Revendedora</span>
+        </div>
+        <div id="listaRevendedorasAdmin"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="paginaVitrine">
+    <section id="bannerShowcase" class="banner-showcase hidden" onmouseenter="pausarAutoBanner(true)" onmouseleave="pausarAutoBanner(false)">
+      <button type="button" class="banner-arrow prev" onclick="moverBanner(-1)" aria-label="Banner anterior">‹</button>
+      <button type="button" class="banner-arrow next" onclick="moverBanner(1)" aria-label="Próximo banner">›</button>
+      <div id="bannerSlides"></div>
+      <div id="bannerDots" class="banner-dots"></div>
+    </section>
+
+    <section id="promoShowcase" class="shelf-showcase hidden">
+      <button type="button" class="shelf-side-arrow prev" onclick="moverCarrosselPromo(-1)" aria-label="Promoção anterior">‹</button>
+      <button type="button" class="shelf-side-arrow next" onclick="moverCarrosselPromo(1)" aria-label="Próxima promoção">›</button>
+      <div class="promo-head">
         <div>
-          <div class="promo-kicker">Condições Especiais de Natal</div>
-          <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.85rem;font-weight:700;margin-top:2px;">Todas as Promoções</h2>
+          <div class="promo-kicker">Seleção de Natal</div>
+          <button type="button" class="promo-heading-btn" onclick="navegarPagina('promocoes')">Promoções</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span id="paginaPromoCountBadge" class="area-pill mono">0 peças</span>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('vitrine')">← Voltar para a Vitrine</button>
+          <span class="promo-subtitle">Presentes especiais com condições exclusivas</span>
+          <span id="promoCountBadge" class="area-pill mono">0</span>
         </div>
       </div>
-      <div id="gridPaginaPromocoes" class="grid"></div>
+      <div class="promo-carousel-viewport"><div id="gridPromocoes" class="promo-carousel-track"></div></div>
+      <div id="promoCarouselDots" class="promo-carousel-dots"></div>
     </section>
 
-    <section id="comoComprarSection" class="how-to-buy-art">
-      <div class="promo-kicker">✦ Atendimento &amp; Entrega de Natal ✦</div>
-      <h2 class="reseller-title" style="margin-top:6px;">Como Comprar na LF Joias</h2>
-      <p style="font-size:1.12rem;color:#F5EDE3;line-height:1.45;">Assim que o pedido é finalizado, <strong>nossa equipe entra em contato</strong> para fazer o fechamento, combinar o pagamento e agendar a entrega.</p>
-      <div class="steps-grid">
-        <div class="step-card"><div class="step-num mono">1</div><strong style="font-size:1.18rem;color:#FFFFFF;">Escolha suas peças</strong><p style="font-size:0.98rem;margin-top:4px;">Navegue por Promoções, Novidades, categorias, subcategorias ou acabamentos.</p></div>
-        <div class="step-card"><div class="step-num mono">2</div><strong style="font-size:1.18rem;color:#FFFFFF;">Faça seu cadastro</strong><p style="font-size:0.98rem;margin-top:4px;">Informe nome, celular e endereço completo (Brutos dependem de liberação da Diretoria).</p></div>
-        <div class="step-card"><div class="step-num mono">3</div><strong style="font-size:1.18rem;color:#FFFFFF;">Crie o pedido</strong><p style="font-size:0.98rem;margin-top:4px;">Revise o carrinho, aplique cupom se tiver e envie seu pedido.</p></div>
-        <div class="step-card"><div class="step-num mono">4</div><strong style="font-size:1.18rem;color:#FFFFFF;">Aguarde nosso contato</strong><p style="font-size:0.98rem;margin-top:4px;">Fechamos o pedido, confirmamos o pagamento e agendamos a entrega.</p></div>
+    <section id="novidadesShowcase" class="shelf-showcase novidades hidden">
+      <button type="button" class="shelf-side-arrow prev" onclick="moverCarrosselNovidades(-1)" aria-label="Novidade anterior">‹</button>
+      <button type="button" class="shelf-side-arrow next" onclick="moverCarrosselNovidades(1)" aria-label="Próxima novidade">›</button>
+      <div class="promo-head">
+        <div>
+          <div class="promo-kicker">Chegaram para as festas</div>
+          <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.72rem;font-weight:700;line-height:1.1;margin-top:2px;">Novidades</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="promo-subtitle">Últimas peças cadastradas</span>
+          <span id="novidadesCountBadge" class="area-pill mono">0</span>
+        </div>
       </div>
-      <div class="shipping-grid">
-        <div class="shipping-box"><div class="promo-kicker">Limeira — SP</div><p style="font-size:1.05rem;margin-top:6px;"><strong>Frete grátis</strong> para compras acima de <strong>R$ 100,00</strong>. Abaixo desse valor, taxa fixa de <strong>R$ 15,00</strong>.</p></div>
-        <div class="shipping-box"><div class="promo-kicker">Fora de Limeira</div><p style="font-size:1.05rem;margin-top:6px;"><strong>Frete grátis</strong> a partir de <strong>R$ 300,00</strong>. Abaixo desse valor, aguarde o contato da nossa equipe para os valores dos <strong>Correios (SEDEX ou PAC)</strong>.</p></div>
-      </div>
+      <div class="promo-carousel-viewport"><div id="gridNovidades" class="promo-carousel-track"></div></div>
+      <div id="novidadesCarouselDots" class="promo-carousel-dots"></div>
     </section>
 
-    <section id="queroSerRevendedoraSection" class="reseller-section">
+    <div class="area-switcher">
+      <button id="btnAreaBanhada" class="area-card active" onclick="selecionarArea('Banhada')">
+        <div><div class="area-title">Banhadas</div><div class="area-desc">Escolha o modelo e alterne entre Dourado e Prata</div></div>
+        <span id="countBanhadas" class="area-pill mono">0</span>
+      </button>
+      <button id="btnAreaBruto" class="area-card" onclick="selecionarArea('Bruto')">
+        <div><div class="area-title">Brutos</div><div class="area-desc" id="descAreaBruto">Área travada — liberação pela Diretoria</div></div>
+        <span id="countBrutos" class="area-pill mono">0</span>
+      </button>
+    </div>
+
+    <div class="control-deck">
+      <div class="search-row">
+        <input type="text" id="buscaInput" class="search-input" placeholder="Buscar por código, categoria, subcategoria ou descrição..." oninput="renderProdutos()">
+        <select id="filtroTipo" class="select-control" onchange="sincronizarFiltroTipo()">
+          <option value="">Todas as Categorias</option>
+          <option value="Brinco">Brinco</option>
+          <option value="Colar">Colar</option>
+          <option value="Pulseira">Pulseira</option>
+          <option value="Anel">Anel</option>
+          <option value="Conjunto">Conjunto</option>
+          <option value="Tornozeleira">Tornozeleira</option>
+          <option value="Pingente">Pingente</option>
+          <option value="Outros">Outros</option>
+        </select>
+        <select id="filtroSubcat" class="select-control" onchange="renderProdutos()">
+          <option value="">Todas as Subcategorias</option>
+        </select>
+        <div class="density-toggle">
+          <button id="btnGridAmpla" class="density-btn active" onclick="setDensidade('ampla')">Vitrine</button>
+          <button id="btnGridCompacta" class="density-btn" onclick="setDensidade('compacta')">Compacta</button>
+        </div>
+      </div>
+      <div id="banhadasFinishFilter" class="finish-filter-row">
+        <span class="finish-label">Ver em:</span>
+        <button class="chip active" data-metal="" onclick="selecionarFiltroMetal(this, '')">Todos os Modelos</button>
+        <button class="chip" data-metal="Dourado" onclick="selecionarFiltroMetal(this, 'Dourado')">Com Dourado</button>
+        <button class="chip silver-chip" data-metal="Prata" onclick="selecionarFiltroMetal(this, 'Prata')">Com Prata</button>
+        <span id="catalogCounter" class="catalog-meta mono">0 peças</span>
+      </div>
+    </div>
+
+    <div id="gridProdutos" class="grid"></div>
+  </div><section id="paginaPromocoes" class="hidden">
+    <div class="promocoes-page-header">
       <div>
-        <div class="reseller-kicker">✦ Oportunidade Exclusiva LF Joias ✦</div>
-        <h2 class="reseller-title">Quero ser Revendedora</h2>
-        <p style="font-size:1.12rem;color:#F5EDE3;line-height:1.45;">Leve uma <strong>maleta completa de joias</strong> e comece a faturar hoje mesmo com o suporte da Lima Fracaroli Joias.</p>
-        <ul class="reseller-benefits">
-          <li>✦ <span><strong>Comissão de até 50%</strong> nas suas vendas</span></li>
-          <li>✦ <span><strong>Metas com premiação</strong> especial</span></li>
-          <li>✦ <span><strong>Renda extra</strong> sem precisar investir <strong>1 real</strong></span></li>
-        </ul>
-        <button type="button" class="btn btn-gold" style="padding:12px 28px;font-size:1.08rem;" onclick="openModal('modalRevendedora')">Cadastre-se agora</button>
+        <div class="promo-kicker">Condições Especiais de Natal</div>
+        <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.85rem;font-weight:700;margin-top:2px;">Todas as Promoções</h2>
       </div>
-      <div class="reseller-media">
-        <img src="images (1).jfif" alt="Maleta completa de joias LF Joias">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="paginaPromoCountBadge" class="area-pill mono">0 peças</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="navegarPagina('vitrine')">← Voltar para a Vitrine</button>
       </div>
-    </section>
-  </div>
+    </div>
+    <div id="gridPaginaPromocoes" class="grid"></div>
+  </section>
 
-  <div id="cartBar" class="cart-bar hidden" onclick="abrirModalCarrinho()">
+  <section id="comoComprarSection" class="how-to-buy-art">
+    <div class="promo-kicker">✦ Atendimento &amp; Entrega de Natal ✦</div>
+    <h2 class="reseller-title" style="margin-top:6px;">Como Comprar na LF Joias</h2>
+    <p style="font-size:1.12rem;color:#F5EDE3;line-height:1.45;">Assim que o pedido é finalizado, <strong>nossa equipe entra em contato</strong> para fazer o fechamento, combinar o pagamento e agendar a entrega.</p>
+
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num mono">1</div><strong style="font-size:1.18rem;color:#FFFFFF;">Escolha suas peças</strong><p style="font-size:0.98rem;margin-top:4px;">Navegue por Promoções, Novidades, categorias, subcategorias ou acabamentos.</p></div>
+      <div class="step-card"><div class="step-num mono">2</div><strong style="font-size:1.18rem;color:#FFFFFF;">Faça seu cadastro</strong><p style="font-size:0.98rem;margin-top:4px;">Informe nome, celular e endereço completo (Brutos dependem de liberação da Diretoria).</p></div>
+      <div class="step-card"><div class="step-num mono">3</div><strong style="font-size:1.18rem;color:#FFFFFF;">Crie o pedido</strong><p style="font-size:0.98rem;margin-top:4px;">Revise o carrinho, aplique cupom se tiver e envie seu pedido.</p></div>
+      <div class="step-card"><div class="step-num mono">4</div><strong style="font-size:1.18rem;color:#FFFFFF;">Aguarde nosso contato</strong><p style="font-size:0.98rem;margin-top:4px;">Fechamos o pedido, confirmamos o pagamento e agendamos a entrega.</p></div>
+    </div>
+
+    <div class="shipping-grid">
+      <div class="shipping-box">
+        <div class="promo-kicker">Limeira — SP</div>
+        <p style="font-size:1.05rem;margin-top:6px;"><strong>Frete grátis</strong> para compras acima de <strong>R$ 100,00</strong>. Abaixo desse valor, taxa fixa de <strong>R$ 15,00</strong>.</p>
+      </div>
+      <div class="shipping-box">
+        <div class="promo-kicker">Fora de Limeira</div>
+        <p style="font-size:1.05rem;margin-top:6px;"><strong>Frete grátis</strong> a partir de <strong>R$ 300,00</strong>. Abaixo desse valor, aguarde o contato da nossa equipe para os valores dos <strong>Correios (SEDEX ou PAC)</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="queroSerRevendedoraSection" class="reseller-section">
     <div>
-      <span class="mono" style="color:var(--xmas-red);font-weight:700;" id="cartCount">0 itens</span>
-      <span style="color:var(--ink-secondary);margin:0 6px;">•</span>
-      <span style="font-size:1.05rem;">Total: <strong class="mono" id="cartTotal">R$ 0,00</strong></span>
+      <div class="reseller-kicker">✦ Oportunidade Exclusiva LF Joias ✦</div>
+      <h2 class="reseller-title">Quero ser Revendedora</h2>
+      <p style="font-size:1.12rem;color:#F5EDE3;line-height:1.45;">Leve uma <strong>maleta completa de joias</strong> e comece a faturar hoje mesmo com o suporte da Lima Fracaroli Joias.</p>
+      <ul class="reseller-benefits">
+        <li>✦ <span><strong>Comissão de até 50%</strong> nas suas vendas</span></li>
+        <li>✦ <span><strong>Metas com premiação</strong> especial</span></li>
+        <li>✦ <span><strong>Renda extra</strong> sem precisar investir <strong>1 real</strong></span></li>
+      </ul>
+      <button type="button" class="btn btn-gold" style="padding:12px 28px;font-size:1.08rem;" onclick="openModal('modalRevendedora')">Cadastre-se agora</button>
     </div>
-    <button type="button" class="btn btn-gold btn-sm" onclick="event.stopPropagation(); abrirModalCarrinho();">Abrir Carrinho</button>
-  </div>
+    <div class="reseller-media">
+      <img src="image_generation_content/8523291491645203820" alt="Maleta completa de joias LF Joias">
+      <div class="reseller-badge">Maleta Completa de Semijoias LF</div>
+    </div>
+  </section>
+</div>
 
-  <div id="modalCarrinho" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-header"><h3>Seu Carrinho</h3><button class="close-btn" onclick="closeModal('modalCarrinho')">&times;</button></div>
-      <div id="cartItemsContainer"></div>
-      <div class="info-notice">
-        <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong class="mono" id="cartSubtotalTxt">R$ 0,00</strong></div>
-        <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>Frete estimado</span><strong class="mono" id="cartFreteTxt">A calcular</strong></div>
-        <div style="display:flex;justify-content:space-between;margin-top:6px;border-top:1px solid var(--line);padding-top:6px;"><span>Total</span><strong class="mono" id="cartFinalTxt">R$ 0,00</strong></div>
+<div id="cartBar" class="cart-bar hidden" onclick="abrirModalCarrinho()">
+  <div>
+    <span class="mono" style="color:var(--xmas-red);font-weight:700;" id="cartCount">0 itens</span>
+    <span style="color:var(--ink-secondary);margin:0 6px;">•</span>
+    <span style="font-size:1.05rem;">Total: <strong class="mono" id="cartTotal">R$ 0,00</strong></span>
+  </div>
+  <button type="button" class="btn btn-gold btn-sm" onclick="event.stopPropagation(); abrirModalCarrinho();">Abrir Carrinho</button>
+</div>
+
+<div id="modalRevendedora" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Cadastro de Revendedora</h3><button class="close-btn" onclick="closeModal('modalRevendedora')">&times;</button></div>
+    <div class="form-group"><label>Nome Completo *</label><input type="text" id="revNome" placeholder="Seu nome completo"></div>
+    <div class="form-grid">
+      <div class="form-group"><label>CPF *</label><input type="text" id="revCpf" placeholder="000.000.000-00"></div>
+      <div class="form-group"><label>Idade *</label><input type="number" id="revIdade" min="18" max="100" placeholder="Ex: 28"></div>
+    </div>
+    <div class="form-group"><label>Telefone / WhatsApp *</label><input type="tel" id="revTelefone" placeholder="(19) 99999-9999"></div>
+    <div class="form-group"><label>Endereço Completo *</label><input type="text" id="revEndereco" placeholder="Rua, número, bairro, cidade - UF"></div>
+    <div class="form-group"><label>Por que quer ser nossa revendedora? *</label><textarea id="revMotivo" rows="3" placeholder="Conte um pouco sobre você e seus objetivos..."></textarea></div>
+    <button type="button" class="btn btn-gold" style="width:100%;margin-top:8px;padding:12px;" onclick="enviarCadastroRevendedora()">Enviar Cadastro</button>
+  </div>
+</div>
+
+<div id="modalLoginAdmin" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Acesso Diretoria</h3><button class="close-btn" onclick="closeModal('modalLoginAdmin')">&times;</button></div>
+    <div class="form-group"><label>Login</label><input type="text" id="adminUser" placeholder="Diretoria"></div>
+    <div class="form-group"><label>Senha</label><input type="password" id="adminPass" placeholder="••••••"></div>
+    <button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="loginAdmin()">Entrar no Painel</button>
+  </div>
+</div>
+
+<div id="modalCliente" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3 id="tituloModalCliente">Identificação do Cliente</h3><button class="close-btn" onclick="closeModal('modalCliente')">&times;</button></div>
+    <div class="tabs" id="tabsCliAuth">
+      <button class="tab-btn active" id="tabBtnLoginCli" onclick="toggleCliAuth('login')">Já tenho cadastro</button>
+      <button class="tab-btn" id="tabBtnRegCli" onclick="toggleCliAuth('reg')">Criar cadastro</button>
+    </div>
+    <div class="form-group"><label>Seu Nome ou Celular *</label><input type="text" id="cliNome"></div>
+    <div class="form-group" id="groupCliSenha"><label>Senha *</label><input type="password" id="cliSenha"></div>
+    <div id="camposObrigatoriosCliente" class="hidden">
+      <div class="form-group"><label>Telefone / Celular *</label><input type="tel" id="cliWhats"></div>
+      <div class="form-group"><label>Rua *</label><input type="text" id="cliRua"></div>
+      <div class="form-grid">
+        <div class="form-group"><label>CEP *</label><input type="text" id="cliCep"></div>
+        <div class="form-group"><label>Cidade *</label><input type="text" id="cliCidade"></div>
+        <div class="form-group"><label>Estado *</label><input type="text" id="cliEstado" maxlength="2"></div>
       </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
-        <button class="btn btn-ghost btn-sm" onclick="limparCarrinho()">Limpar</button>
-        <button class="btn btn-gold btn-sm" onclick="finalizarPedidoDemo()">Finalizar Pedido</button>
+    </div>
+    <button id="btnSubmitCli" class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="authCliente()">Entrar</button>
+  </div>
+</div>
+
+<div id="modalEditar" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Editar Peça <span class="mono" style="color:var(--xmas-red);" id="editCodigoLabel"></span></h3><button class="close-btn" onclick="closeModal('modalEditar')">&times;</button></div>
+    <input type="hidden" id="editCodigo">
+    <div class="form-grid">
+      <div class="form-group"><label>Área</label><select id="editLinha" onchange="atualizarFormEdicao()"><option value="Banhada">Banhadas</option><option value="Bruto">Brutos</option></select></div>
+      <div class="form-group"><label>Categoria</label><select id="editTipo" onchange="atualizarSubcategoriasSelect('editSubcat', this.value)"><option value="Brinco">Brinco</option><option value="Colar">Colar</option><option value="Pulseira">Pulseira</option><option value="Anel">Anel</option><option value="Conjunto">Conjunto</option><option value="Tornozeleira">Tornozeleira</option><option value="Pingente">Pingente</option><option value="Outros">Outros</option></select></div>
+      <div class="form-group"><label>Subcategoria</label><select id="editSubcat"></select></div>
+      <div class="form-group"><label>Subcategoria Personalizada</label><input type="text" id="editSubcatCustom"></div>
+    </div>
+    <div class="form-group"><label>Descrição</label><input type="text" id="editDesc"></div>
+    <div class="form-group" id="editQtdBrutoWrap"><label>Estoque Bruto</label><input type="number" id="editQtd" min="0"></div>
+    <div class="variant-admin-card">
+      <div class="variant-admin-header"><span class="variant-admin-title" style="color:var(--xmas-red);">Destaque em Promoção</span><label class="check-pill"><input type="checkbox" id="editPromoAtiva" onchange="togglePromoFields('edit')"> Ativar Promoção</label></div>
+      <div id="editPromoFields" class="form-grid hidden">
+        <div class="form-group"><label>Selo</label><input type="text" id="editPromoTag"></div>
+        <div class="form-group"><label>Preço Promo Principal</label><input type="number" id="editPromoPreco" step="0.01"></div>
+        <div class="form-group"><label>Preço Promo Prata</label><input type="number" id="editPromoPrecoPrata" step="0.01"></div>
       </div>
     </div>
-  </div>
-
-  <div id="modalCliente" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-header"><h3>Entrar / Cadastrar</h3><button class="close-btn" onclick="closeModal('modalCliente')">&times;</button></div>
-      <div class="form-group"><label>Nome</label><input type="text" id="cliNome" placeholder="Seu nome completo"></div>
-      <div class="form-group"><label>Telefone / WhatsApp</label><input type="tel" id="cliWhats" placeholder="(19) 99999-9999"></div>
-      <div class="form-group"><label>Cidade</label><input type="text" id="cliCidade" placeholder="Limeira - SP"></div>
-      <button class="btn btn-gold" style="width:100%;" onclick="entrarClienteDemo()">Confirmar</button>
+    <div id="editBlocoBruto" class="variant-admin-card hidden">
+      <div class="form-group"><label>Fotos Bruto</label><input type="file" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'editPrevBruto', 'editBruto')"><div id="editPrevBruto" class="thumbs-row"></div></div>
+      <div class="form-group"><label>Preço Bruto</label><input type="number" id="editPrecoBruto" step="0.01"></div>
+    </div>
+    <div id="editBlocoBanhada">
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color:var(--gold-dark);">Dourado</span><label class="check-pill"><input type="checkbox" id="editTemDourado" onchange="toggleVarianteFields('edit', 'Dourado')"> Ativo</label></div>
+        <div id="editDouradoFields">
+          <div class="form-group"><label>Fotos Dourado</label><input type="file" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'editPrevDourado', 'editDourado')"><div id="editPrevDourado" class="thumbs-row"></div></div>
+          <div class="form-grid">
+            <div class="form-group"><label>Banho</label><select id="editBanhoDourado"><option value="1ml + cataforético">1ml + cataforético</option><option value="3ml + cataforético">3ml + cataforético</option><option value="5ml + cataforético">5ml + cataforético</option></select></div>
+            <div class="form-group"><label>Estoque</label><input type="number" id="editQtdDourado" min="0"></div>
+            <div class="form-group"><label>Preço</label><input type="number" id="editPrecoDourado" step="0.01"></div>
+          </div>
+        </div>
+      </div>
+      <div class="variant-admin-card">
+        <div class="variant-admin-header"><span class="variant-admin-title" style="color:var(--silver);">Prata</span><label class="check-pill"><input type="checkbox" id="editTemPrata" onchange="toggleVarianteFields('edit', 'Prata')"> Ativo</label></div>
+        <div id="editPrataFields">
+          <div class="form-group"><label>Fotos Prata</label><input type="file" accept="image/*" capture="environment" multiple onchange="processarMultiplasImagens(this, 'editPrevPrata', 'editPrata')"><div id="editPrevPrata" class="thumbs-row"></div></div>
+          <div class="form-grid">
+            <div class="form-group"><label>Banho</label><select id="editBanhoPrata"><option value="Prata 30">Prata 30</option><option value="Prata 50">Prata 50</option></select></div>
+            <div class="form-group"><label>Estoque</label><input type="number" id="editQtdPrata" min="0"></div>
+            <div class="form-group"><label>Preço</label><input type="number" id="editPrecoPrata" step="0.01"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn btn-success" style="flex:1;" onclick="salvarEdicao()">Salvar Alterações</button>
+      <button class="btn btn-danger" onclick="excluirProdutoPorCodigo(document.getElementById('editCodigo').value, true)">Excluir</button>
     </div>
   </div>
+</div>
 
-  <div id="modalLoginAdmin" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-header"><h3>Acesso da Diretoria</h3><button class="close-btn" onclick="closeModal('modalLoginAdmin')">&times;</button></div>
-      <div class="form-group"><label>Senha</label><input type="password" id="adminSenhaInput" placeholder="Digite a senha"></div>
-      <button class="btn btn-gold" style="width:100%;" onclick="loginAdminDemo()">Entrar</button>
+<div id="modalCarrinho" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Seu Carrinho de Natal</h3><button class="close-btn" onclick="closeModal('modalCarrinho')">&times;</button></div>
+    <div id="cartItemsList"></div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);">
+      <label style="font-family:'Cinzel',Georgia,serif;font-size:0.7rem;font-weight:700;text-transform:uppercase;display:block;margin-bottom:6px;">Cupom de desconto (Opcional)</label>
+      <div style="display:flex;gap:8px;"><input type="text" id="inputCupomCliente" class="search-input" style="min-width:0;flex:1;"><button type="button" class="btn btn-surface btn-sm" onclick="aplicarCupomCarrinho()">Aplicar</button></div>
+      <div id="cupomFeedback" style="font-size:0.92rem;margin-top:5px;font-weight:700;"></div>
+    </div>
+    <div style="margin-top:16px;font-size:1.05rem;display:flex;flex-direction:column;gap:5px;">
+      <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong class="mono" id="modalCartSubtotal">R$ 0,00</strong></div>
+      <div id="linhaDescontoCupom" class="hidden" style="display:flex;justify-content:space-between;color:var(--success);"><span>Desconto (<span id="labelCupomAplicado"></span>)</span><strong class="mono" id="modalCartDesconto">- R$ 0,00</strong></div>
+      <div style="display:flex;justify-content:space-between;font-size:1.24rem;"><span>Total estimado</span><strong class="mono" style="color:var(--xmas-red);" id="modalCartTotal">R$ 0,00</strong></div>
+    </div>
+    <button class="btn btn-gold" style="width:100%;margin-top:16px;padding:12px;" onclick="enviarPedido()">Finalizar Pedido</button>
+  </div>
+</div>
+
+<div id="modalPedidoConfirmado" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header"><h3>Pedido Recebido</h3><button class="close-btn" onclick="closeModal('modalPedidoConfirmado')">&times;</button></div>
+    <p style="font-size:1.12rem;font-weight:700;color:var(--xmas-red);margin-bottom:8px;">Código do Pedido: <span class="mono" id="confIdPedido"></span></p>
+    <div class="info-notice">A <strong>equipe LF</strong> vai entrar em contato para fechar o pedido, combinar o pagamento (24h, à vista ou até 3x sem juros) e agendar a entrega.<br><br><strong>Limeira:</strong> grátis acima de R$ 100,00 (senão R$ 15,00). <strong>Fora de Limeira:</strong> grátis a partir de R$ 300,00 (abaixo, consulte SEDEX ou PAC).</div>
+    <button class="btn btn-gold" style="width:100%;margin-top:16px;" onclick="closeModal('modalPedidoConfirmado')">Entendido</button>
+  </div>
+</div>
+
+<div id="modalFoto" class="modal-backdrop" onclick="closeModal('modalFoto')">
+  <div class="modal" style="max-width:560px;" onclick="event.stopPropagation()">
+    <div class="modal-header"><div><span class="code-tag mono" id="inspecCodigo"></span><span class="cat-tag" style="margin-left:8px;" id="inspecTipo"></span></div><button class="close-btn" onclick="closeModal('modalFoto')">&times;</button></div>
+    <div id="inspecMetalBar" class="metal-switch" style="margin-bottom:12px;"></div>
+    <img id="fotoAmpliada" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;background:var(--bg-linen);margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div>
+        <p id="inspecDesc" style="font-size:1.18rem;font-weight:700;"></p>
+        <p id="inspecAcab" style="font-size:0.96rem;color:var(--ink-secondary);margin-top:2px;"></p>
+        <div class="price-stack" style="margin-top:4px;"><span class="mono price-old hidden" id="inspecPrecoAntigo"></span><strong class="mono" id="inspecPreco" style="font-size:1.2rem;color:var(--xmas-red);"></strong></div>
+      </div>
+      <button id="inspecBtnAdd" class="btn btn-gold btn-sm">+ Adicionar ao Carrinho</button>
     </div>
   </div>
-
-  <div id="modalRevendedora" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-header"><h3>Quero ser Revendedora</h3><button class="close-btn" onclick="closeModal('modalRevendedora')">&times;</button></div>
-      <div class="form-group"><label>Nome completo</label><input type="text" id="revNome"></div>
-      <div class="form-group"><label>Telefone / WhatsApp</label><input type="tel" id="revFone"></div>
-      <div class="form-group"><label>Cidade / Bairro</label><input type="text" id="revCidade"></div>
-      <button class="btn btn-gold" style="width:100%;" onclick="enviarRevendedoraDemo()">Enviar Cadastro</button>
-    </div>
-  </div><script>
+</div><script>
     const state = {
       pagina: 'vitrine',
       area: 'Banhada',
@@ -626,7 +903,7 @@
 
     const formatBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     const openModal = (id) => { const el = document.getElementById(id); if (el) el.style.display = 'flex'; };
-    const closeModal = (id) => { const el = document.getElementById(id); if (el) el.style.display = 'flex' ? el.style.display = 'none' : null; };
+    const closeModal = (id) => { const el = document.getElementById(id); if (el) el.style.display = 'none'; };
 
     function navegarPagina(pag) {
       state.pagina = pag;
@@ -640,44 +917,52 @@
 
     function irParaComoComprar() { document.getElementById('comoComprarSection')?.scrollIntoView({ behavior: 'smooth' }); }
     function irParaRevendedora() { document.getElementById('queroSerRevendedoraSection')?.scrollIntoView({ behavior: 'smooth' }); }
+
     function selecionarArea(area) {
       state.area = area;
       document.getElementById('btnAreaBanhada').classList.toggle('active', area === 'Banhada');
       document.getElementById('btnAreaBruto').classList.toggle('active', area === 'Bruto');
       renderProdutos();
     }
+
     function selecionarTipoGlobal(btn, tipo) {
       state.tipo = tipo;
       document.getElementById('filtroTipo').value = tipo;
       document.querySelectorAll('#stickyCatBar .chip').forEach(c => c.classList.toggle('active', c === btn));
       renderProdutos();
     }
+
     function sincronizarFiltroTipo() {
       state.tipo = document.getElementById('filtroTipo').value;
       document.querySelectorAll('#stickyCatBar .chip').forEach(c => c.classList.toggle('active', c.dataset.tipo === state.tipo));
       renderProdutos();
     }
+
     function selecionarFiltroMetal(btn, metal) {
       state.metal = metal;
       document.querySelectorAll('#banhadasFinishFilter .chip').forEach(c => c.classList.toggle('active', c === btn));
       renderProdutos();
     }
+
     function setDensidade(d) {
       state.densidade = d;
       document.getElementById('btnGridAmpla').classList.toggle('active', d === 'ampla');
       document.getElementById('btnGridCompacta').classList.toggle('active', d === 'compacta');
       document.getElementById('gridProdutos').classList.toggle('compact', d === 'compacta');
     }
+
     function mostrarPreviewCategoria() {}
     function esconderPreviewCategoria() { document.getElementById('catHoverPreview')?.classList.remove('show'); }
     function pausarAutoBanner() {}
     function moverBanner(dir) { state.bannerIndex = (state.bannerIndex + dir + 1) % 1; }
+
     function moverCarrosselPromo(dir) {
       const promos = state.produtos.filter(p => p.promo);
       if (!promos.length) return;
       state.promoIndex = (state.promoIndex + dir + promos.length) % promos.length;
       renderCarrosseis();
     }
+
     function moverCarrosselNovidades(dir) {
       if (!state.produtos.length) return;
       state.novidadesIndex = (state.novidadesIndex + dir + state.produtos.length) % state.produtos.length;
@@ -715,15 +1000,13 @@
 
     function renderCarrosseis() {
       const promos = state.produtos.filter(p => p.promo);
-      const promoSec = document.getElementById('promoShowcase');
-      promoSec.classList.toggle('hidden', promos.length === 0);
+      document.getElementById('promoShowcase').classList.toggle('hidden', promos.length === 0);
       document.getElementById('promoCountBadge').textContent = promos.length;
       document.getElementById('gridPromocoes').innerHTML = promos.map(cardHTML).join('');
       document.getElementById('gridPaginaPromocoes').innerHTML = promos.map(cardHTML).join('');
       document.getElementById('paginaPromoCountBadge').textContent = `${promos.length} peças`;
 
-      const novSec = document.getElementById('novidadesShowcase');
-      novSec.classList.toggle('hidden', state.produtos.length === 0);
+      document.getElementById('novidadesShowcase').classList.toggle('hidden', state.produtos.length === 0);
       document.getElementById('novidadesCountBadge').textContent = state.produtos.length;
       document.getElementById('gridNovidades').innerHTML = state.produtos.map(cardHTML).join('');
     }
@@ -780,6 +1063,7 @@
 
     function limparCarrinho() { state.carrinho = []; atualizarBarraCarrinho(); closeModal('modalCarrinho'); }
     function finalizarPedidoDemo() { alert('Pedido registado! A nossa equipa entrará em contacto.'); limparCarrinho(); }
+
     function entrarClienteDemo() {
       const nome = document.getElementById('cliNome').value.trim();
       if (!nome) return;
@@ -789,32 +1073,47 @@
       document.getElementById('btnLogout').classList.remove('hidden');
       closeModal('modalCliente');
     }
+
     function logout() {
-      state.cliente = null; state.admin = false;
+      state.cliente = null;
+      state.admin = false;
       document.getElementById('userGreeting').textContent = '';
       document.getElementById('btnClienteAuth').classList.remove('hidden');
       document.getElementById('btnLogout').classList.add('hidden');
       document.getElementById('adminPanel').classList.add('hidden');
     }
-    function loginAdminDemo() { state.admin = true; document.getElementById('adminPanel').classList.remove('hidden'); closeModal('modalLoginAdmin'); }
+
+    function loginAdminDemo() {
+      state.admin = true;
+      document.getElementById('adminPanel').classList.remove('hidden');
+      closeModal('modalLoginAdmin');
+    }
+
     function enviarRevendedoraDemo() {
       const nome = document.getElementById('revNome').value.trim();
       if (!nome) return;
-      state.revendedoras.push({ nome, fone: document.getElementById('revFone').value, cidade: document.getElementById('revCidade').value });
+      state.revendedoras.push({
+        nome,
+        fone: document.getElementById('revFone').value,
+        cidade: document.getElementById('revCidade').value
+      });
       alert('Cadastro de revendedora enviado com sucesso!');
       closeModal('modalRevendedora');
     }
+
     function switchAdminTab(tabId, btn) {
       document.querySelectorAll('#adminPanel .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-      ['tabCadastro','tabPedidos','tabClientes','tabCupons','tabBannersInsta','tabRevendedoras'].forEach(id => {
+      ['tabCadastro', 'tabPedidos', 'tabClientes', 'tabCupons', 'tabBannersInsta', 'tabRevendedoras'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== tabId);
       });
     }
+
     function renderRevendedorasAdmin() {
       document.getElementById('listaRevendedorasAdmin').innerHTML = state.revendedoras.length
         ? state.revendedoras.map(r => `<div class="cliente-card"><strong>${r.nome}</strong> — ${r.fone || ''} (${r.cidade || ''})</div>`).join('')
         : '<p>Nenhum cadastro ainda.</p>';
     }
+
     function carregarProdutos() { renderProdutos(); }
     function carregarPedidos() {}
     function carregarClientesAdmin() {}
