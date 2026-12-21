@@ -317,10 +317,29 @@
     .spinner { width: 38px; height: 38px; border: 3px solid rgba(143, 29, 36, 0.20); border-top-color: var(--xmas-red); border-radius: 50%; animation: spin 0.75s linear infinite; margin-bottom: 12px; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .hidden { display: none !important; }
+
+    /* Celebração de meta & Feed Treinamento */
+    #celebracaoMetaOverlay { position: fixed; inset: 0; z-index: 420; background: rgba(31, 26, 23, 0.72); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; padding: 18px; }
+    #celebracaoMetaOverlay.show { display: flex; }
+    #celebracaoCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 421; }
+    .celebracao-card { position: relative; z-index: 422; background: linear-gradient(145deg, #FFFDF9, #F5EDE3); border: 2px solid var(--gold); border-radius: var(--radius-lg); padding: 30px 26px; max-width: 520px; width: 100%; text-align: center; box-shadow: 0 28px 70px rgba(0,0,0,0.35); }
+    .celebracao-card h3 { font-family: 'Cinzel', Georgia, serif; font-size: 1.45rem; color: var(--xmas-red); margin-bottom: 12px; }
+    .feed-post-card { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-soft); }
+    .feed-post-card.pinned { border-color: var(--xmas-red); background: linear-gradient(180deg, rgba(143,29,36,0.04), #FFFFFF 45%); }
   </style>
 </head><body>
 <div id="loader"><div class="spinner"></div><span id="loaderText">Carregando...</span></div>
 <div id="catHoverPreview" class="cat-hover-preview"><img id="catHoverImg" src="" alt="Categoria" referrerpolicy="no-referrer"><span id="catHoverLabel"></span></div>
+
+<canvas id="celebracaoCanvas"></canvas>
+<div id="celebracaoMetaOverlay" onclick="fecharCelebracaoMeta()">
+  <div class="celebracao-card" onclick="event.stopPropagation()">
+    <div class="promo-kicker">✦ Parabéns Revendedora ✦</div>
+    <h3>Meta Batida!</h3>
+    <p id="celebracaoMetaMsg" style="font-size:1.22rem;font-weight:700;color:var(--ink-primary);margin-bottom:18px;line-height:1.45;"></p>
+    <button type="button" class="btn btn-gold" onclick="fecharCelebracaoMeta()">Continuar</button>
+  </div>
+</div>
 
 <div class="xmas-ribbon">✦ Coleção Especial de Natal • Brilhe nas Festas com LF Joias ✦</div>
 
@@ -364,9 +383,7 @@
   <div id="syncBanner" class="sync-banner hidden">
     <span id="syncBannerText" style="font-size: 1.02rem; color: var(--ink-primary); font-weight: 600;"></span>
     <button class="btn btn-gold btn-sm" onclick="carregarProdutos(true)">Sincronizar Agora</button>
-  </div>
-
-  <div id="adminPanel" class="admin-panel hidden">
+  </div><div id="adminPanel" class="admin-panel hidden">
     <div class="admin-header">
       <h2>Painel da Diretoria</h2>
       <span class="live-pill">● Modo Edição Ativo</span>
@@ -560,6 +577,7 @@
             <select id="bannerDestino">
               <option value="vitrine">Vitrine Principal</option>
               <option value="revendedora">Área da Revendedora</option>
+              <option value="treinamento">Treinamento da Revendedora</option>
             </select>
           </div>
           <div class="form-group">
@@ -616,6 +634,19 @@
           </select>
         </div>
         <div id="listaMaletasGestaoAdmin"></div>
+      </div>
+
+      <div class="variant-admin-card">
+        <div class="variant-admin-header">
+          <span class="variant-admin-title" style="color: var(--xmas-pine);">Feed de Treinamento (Estilo Comunidade)</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Título do Post</label><input type="text" id="postTreinoTitulo" placeholder="Ex: Como fechar vendas no WhatsApp"></div>
+          <div class="form-group"><label>Link de Vídeo / Material (Opcional)</label><input type="url" id="postTreinoLink" placeholder="https://..."></div>
+        </div>
+        <div class="form-group"><label>Conteúdo *</label><textarea id="postTreinoTexto" rows="3" placeholder="Escreva a orientação para as revendedoras..."></textarea></div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="publicarPostTreinamentoAdmin()">Publicar no Treinamento</button>
+        <div id="listaPostsTreinamentoAdmin" style="margin-top:14px;"></div>
       </div>
 
       <div class="variant-admin-card">
@@ -820,7 +851,7 @@
 </div>
 
 <div id="modalAreaRevendedora" class="modal-backdrop">
-  <div class="modal" style="max-width:860px;">
+  <div class="modal" style="max-width:880px;">
     <div class="modal-header">
       <div>
         <h3>Painel da Revendedora</h3>
@@ -838,21 +869,26 @@
 
     <div class="info-notice" style="margin-bottom:14px;">
       <strong>Como Funciona a Comissão:</strong><br>
-      • <strong>Meses 1 a 3:</strong> 30% de comissão base (sobe para <strong>40%</strong> se vender 50% ou mais da maleta).<br>
-      • <strong>Mês 4+:</strong> 40% de comissão base (sobe para <strong>50%</strong> se vender 60% ou mais da maleta).<br>
-      • <strong>Limite de peças da maleta:</strong> Mês 1: 30 peças • Mês 2: 50 • Meses 3–5: 60 • Mês 6+: 80 peças.<br>
-      • <strong>Garantia:</strong> 1 ano padrão e 5 anos linha Luxo. Toda venda gera um Código da Venda e a garantia é enviada via WhatsApp após confirmação do pagamento.
+- <strong>Meses 1 a 3:</strong> 30% de comissão base (sobe para <strong>40%</strong> se vender 50% ou mais da maleta).<br>
+- <strong>Mês 4+:</strong> 40% de comissão base (sobe para <strong>50%</strong> se vender 60% ou mais da maleta).<br>
+- <strong>Limite de peças da maleta:</strong> Mês 1: 30 peças • Mês 2: 50 • Meses 3–5: 60 • Mês 6+: 80 peças.<br>
+- <strong>Garantia:</strong> 1 ano padrão e 5 anos linha Luxo. Toda venda gera um Código da Venda e a garantia é enviada via WhatsApp após confirmação do pagamento.
     </div>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchRevTab('revTabMaleta', this)">Minha Maleta Atual</button>
       <button class="tab-btn" onclick="switchRevTab('revTabNovaMaleta', this)">Montar Maleta (30 dias)</button>
       <button class="tab-btn" onclick="switchRevTab('revTabVendas', this)">Minhas Vendas</button>
+      <button class="tab-btn" onclick="switchRevTab('revTabTreinamento', this)">Treinamento</button>
     </div>
 
     <div id="revTabMaleta"></div>
     <div id="revTabNovaMaleta" class="hidden"></div>
     <div id="revTabVendas" class="hidden"></div>
+    <div id="revTabTreinamento" class="hidden">
+      <div id="revTreinamentoBannersWrap" style="margin-bottom:14px;"></div>
+      <div id="revTreinamentoFeedWrap"></div>
+    </div>
   </div>
 </div>
 
@@ -999,17 +1035,24 @@
   </div>
 </div><script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
+const SESSION_TTL_MS = 10 * 60 * 1000; // 10 minutos (600000 ms)
+
 const STORAGE_KEYS = {
   produtos: 'lf_xmas_produtos_v2',
   banners: 'lf_xmas_banners_v2',
   bannersRev: 'lf_xmas_banners_rev_v1',
+  bannersTreino: 'lf_xmas_banners_treino_v1',
+  postsTreino: 'lf_xmas_posts_treino_v1',
   catFotos: 'lf_xmas_cat_fotos_v2',
   maletaFoto: 'lf_xmas_maleta_foto_v2',
   insta: 'lf_xmas_insta_v2',
   cupons: 'lf_xmas_cupons_v2',
   revendedoras: 'lf_xmas_revendedoras_v2',
   cliente: 'lf_xmas_cliente_v2',
-  carrinho: 'lf_xmas_carrinho_v2'
+  carrinho: 'lf_xmas_carrinho_v2',
+  sessoes: 'lf_sessoes_persistentes_v1',
+  estadoRevSync: 'lf_rev_sync_estado_v1',
+  metasCelebradas: 'lf_rev_metas_celebradas_v1'
 };
 
 const CATEGORIAS_PADRAO = ['Brinco', 'Colar', 'Pulseira', 'Anel', 'Conjunto', 'Tornozeleira', 'Pingente', 'Outros'];
@@ -1027,6 +1070,8 @@ const SUBCATEGORIAS_POR_TIPO = {
 let produtos = [];
 let banners = [];
 let bannersRevendedora = [];
+let bannersTreinamento = [];
+let postsTreinamento = [];
 let fotosCategoria = {};
 let fotoMaleta = '';
 let instaUrl = '';
@@ -1044,6 +1089,8 @@ let revAtual = null;
 let revMaletas = [];
 let revVendas = [];
 let revSelecaoMaleta = {};
+let revBuscaMaleta = '';
+let revCategoriaMaleta = '';
 let gestaoCredenciais = [];
 let gestaoMaletas = [];
 let gestaoVendas = [];
@@ -1070,6 +1117,13 @@ let inspecCodigoAtual = '';
 let inspecMetalAtual = 'Dourado';
 let inspecTamanhoAnelSelecionado = null;
 
+let inatividadeTimer = null;
+let celebracaoAnimFrame = null;
+
+function normalizarLoginRev(v) {
+  return String(v || '').trim().toLowerCase();
+}
+
 function ajustarOffsetHeader() {
   const header = document.getElementById('mainHeader');
   if (header) {
@@ -1083,9 +1137,99 @@ function setLoading(show, text = 'Carregando...') {
   el.style.display = show ? 'flex' : 'none';
 }
 
-function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function openModal(id) { document.getElementById(id).style.display = 'flex'; resetarInatividade(); }
 function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 function formatBRL(v) { return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+
+/* ====== SESSÃO / F5 / INATIVIDADE (10 MIN) ====== */
+function salvarSessaoPersistente(role, payload) {
+  const now = Date.now();
+  const atual = lerCacheComFallback(STORAGE_KEYS.sessoes, [], {});
+  atual[role] = {
+    payload,
+    lastActivity: now,
+    expiresAt: now + SESSION_TTL_MS
+  };
+  localStorage.setItem(STORAGE_KEYS.sessoes, JSON.stringify(atual));
+}
+
+function limparSessaoPersistente(role) {
+  const atual = lerCacheComFallback(STORAGE_KEYS.sessoes, [], {});
+  delete atual[role];
+  localStorage.setItem(STORAGE_KEYS.sessoes, JSON.stringify(atual));
+}
+
+function restaurarSessoesPersistentes() {
+  const now = Date.now();
+  const sessoes = lerCacheComFallback(STORAGE_KEYS.sessoes, [], {});
+  let mudou = false;
+
+  if (sessoes.admin && sessoes.admin.expiresAt > now) {
+    isAdmin = true;
+    document.getElementById('adminPanel').classList.remove('hidden');
+  } else if (sessoes.admin) {
+    delete sessoes.admin;
+    mudou = true;
+  }
+
+  if (sessoes.cliente && sessoes.cliente.expiresAt > now && sessoes.cliente.payload) {
+    clienteAtual = sessoes.cliente.payload;
+    document.getElementById('userGreeting').textContent = `Olá, ${clienteAtual.nome}`;
+    document.getElementById('btnLogout').classList.remove('hidden');
+  } else if (sessoes.cliente) {
+    delete sessoes.cliente;
+    mudou = true;
+  }
+
+  if (sessoes.revendedora && sessoes.revendedora.expiresAt > now && sessoes.revendedora.payload) {
+    revAtual = sessoes.revendedora.payload;
+    revAtual.login = normalizarLoginRev(revAtual.login);
+  } else if (sessoes.revendedora) {
+    delete sessoes.revendedora;
+    mudou = true;
+  }
+
+  if (mudou) localStorage.setItem(STORAGE_KEYS.sessoes, JSON.stringify(sessoes));
+}
+
+function resetarInatividade() {
+  const temSessao = isAdmin || !!clienteAtual || !!revAtual;
+  if (!temSessao) return;
+
+  const now = Date.now();
+  const sessoes = lerCacheComFallback(STORAGE_KEYS.sessoes, [], {});
+  if (isAdmin && sessoes.admin) { sessoes.admin.lastActivity = now; sessoes.admin.expiresAt = now + SESSION_TTL_MS; }
+  if (clienteAtual && sessoes.cliente) { sessoes.cliente.lastActivity = now; sessoes.cliente.expiresAt = now + SESSION_TTL_MS; }
+  if (revAtual && sessoes.revendedora) { sessoes.revendedora.lastActivity = now; sessoes.revendedora.expiresAt = now + SESSION_TTL_MS; }
+  localStorage.setItem(STORAGE_KEYS.sessoes, JSON.stringify(sessoes));
+
+  clearTimeout(inatividadeTimer);
+  inatividadeTimer = setTimeout(expirarSessaoPorInatividade, SESSION_TTL_MS);
+}
+
+function expirarSessaoPorInatividade() {
+  isAdmin = false;
+  clienteAtual = null;
+  revAtual = null;
+  revMaletas = [];
+  revVendas = [];
+  localStorage.removeItem(STORAGE_KEYS.sessoes);
+  localStorage.removeItem(STORAGE_KEYS.cliente);
+  document.getElementById('adminPanel').classList.add('hidden');
+  document.getElementById('btnLogout').classList.add('hidden');
+  document.getElementById('userGreeting').textContent = '';
+  closeModal('modalAreaRevendedora');
+  renderProdutos();
+}
+
+function iniciarMonitorInatividade() {
+  ['click', 'keydown', 'mousemove', 'touchstart', 'scroll'].forEach(ev => {
+    window.addEventListener(ev, () => {
+      if (isAdmin || clienteAtual || revAtual) resetarInatividade();
+    }, { passive: true });
+  });
+  resetarInatividade();
+}
 
 function extrairDriveId_(url) {
   const s = String(url || '').trim();
@@ -1393,9 +1537,20 @@ function adicionarBannerAdmin() {
   if (!uploadTemp.banner && !uploadTemp.bannerMobile) { alert('Envie pelo menos a imagem do banner.'); return; }
   const destino = document.getElementById('bannerDestino')?.value || 'vitrine';
   const titulo = document.getElementById('bannerTitulo').value.trim();
-  const novo = { id: (destino === 'revendedora' ? 'BNR-' : 'BN-') + Date.now(), titulo, imagem: uploadTemp.banner || uploadTemp.bannerMobile, imagemMobile: uploadTemp.bannerMobile || '' };
+  const img = uploadTemp.banner || uploadTemp.bannerMobile;
+  const novo = {
+    id: (destino === 'treinamento' ? 'BNT-' : destino === 'revendedora' ? 'BNR-' : 'BN-') + Date.now(),
+    titulo,
+    imagem: img,
+    imagemMobile: uploadTemp.bannerMobile || ''
+  };
 
-  if (destino === 'revendedora') {
+  if (destino === 'treinamento') {
+    bannersTreinamento.push(novo);
+    localStorage.setItem(STORAGE_KEYS.bannersTreino, JSON.stringify(bannersTreinamento));
+    chamarApi('addBannerTreinamento', { id: novo.id, titulo: novo.titulo, imagemBase64: novo.imagem, imagemMobileBase64: novo.imagemMobile }).catch(() => {});
+    alert('Banner publicado no Treinamento da Revendedora!');
+  } else if (destino === 'revendedora') {
     bannersRevendedora.push(novo);
     localStorage.setItem(STORAGE_KEYS.bannersRev, JSON.stringify(bannersRevendedora));
     chamarApi('addBannerRevendedora', { id: novo.id, titulo: novo.titulo, imagemBase64: novo.imagem, imagemMobileBase64: novo.imagemMobile }).catch(() => {});
@@ -1415,18 +1570,36 @@ function adicionarBannerAdmin() {
   document.getElementById('prevBanner').classList.add('hidden');
   document.getElementById('prevBannerMobile').classList.add('hidden');
   renderBannersAdmin();
+  if (revAtual) renderPainelRevendedora();
 }
 
 function renderBannersAdmin() {
   const wrap = document.getElementById('listaBannersAdmin');
   if (!wrap) return;
-  const vit = banners.map((b, i) => `<div class="pedido-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:12px;"><img src="${normalizarUrlFoto_(b.imagem)}" style="width:100px;height:40px;object-fit:cover;border-radius:6px;"><div><strong>[Vitrine] ${b.titulo || 'Banner ' + (i + 1)}</strong></div></div><button class="btn btn-danger btn-sm" onclick="excluirBannerAdmin(${i}, 'vitrine')">Remover</button></div>`).join('');
-  const rev = bannersRevendedora.map((b, i) => `<div class="pedido-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:12px;"><img src="${normalizarUrlFoto_(b.imagem)}" style="width:100px;height:40px;object-fit:cover;border-radius:6px;"><div><strong>[Revendedora] ${b.titulo || 'Banner ' + (i + 1)}</strong></div></div><button class="btn btn-danger btn-sm" onclick="excluirBannerAdmin(${i}, 'revendedora')">Remover</button></div>`).join('');
-  wrap.innerHTML = (vit + rev) || '<p style="color:var(--ink-muted);">Nenhum banner publicado.</p>';
+  const mapLista = (arr, destino, rotulo) => arr.map((b, i) => `
+    <div class="pedido-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="${normalizarUrlFoto_(b.imagem || b.imagemUrl)}" style="width:100px;height:40px;object-fit:cover;border-radius:6px;">
+        <div><strong>[${rotulo}] ${b.titulo || 'Banner ' + (i + 1)}</strong></div>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="excluirBannerAdmin(${i}, '${destino}')">Remover</button>
+    </div>
+  `).join('');
+
+  wrap.innerHTML = (
+    mapLista(banners, 'vitrine', 'Vitrine') +
+    mapLista(bannersRevendedora, 'revendedora', 'Revendedora') +
+    mapLista(bannersTreinamento, 'treinamento', 'Treinamento')
+  ) || '<p style="color:var(--ink-muted);">Nenhum banner publicado.</p>';
 }
 
 function excluirBannerAdmin(idx, destino) {
-  if (destino === 'revendedora') {
+  if (destino === 'treinamento') {
+    const b = bannersTreinamento[idx];
+    bannersTreinamento.splice(idx, 1);
+    localStorage.setItem(STORAGE_KEYS.bannersTreino, JSON.stringify(bannersTreinamento));
+    if (b) chamarApi('deleteBannerTreinamento', { id: b.id }).catch(() => {});
+  } else if (destino === 'revendedora') {
     const b = bannersRevendedora[idx];
     bannersRevendedora.splice(idx, 1);
     localStorage.setItem(STORAGE_KEYS.bannersRev, JSON.stringify(bannersRevendedora));
@@ -1437,6 +1610,7 @@ function excluirBannerAdmin(idx, destino) {
     renderBanners();
   }
   renderBannersAdmin();
+  if (revAtual) renderPainelRevendedora();
 }
 
 function processarImagemUnica(input, prevId, key) {
@@ -1618,6 +1792,8 @@ async function carregarProdutos(force = false) {
       localStorage.setItem(STORAGE_KEYS.produtos, JSON.stringify(produtos));
       if (Array.isArray(data.banners) && data.banners.length) { banners = data.banners; localStorage.setItem(STORAGE_KEYS.banners, JSON.stringify(banners)); renderBanners(); }
       if (Array.isArray(data.bannersRevendedora)) { bannersRevendedora = data.bannersRevendedora; localStorage.setItem(STORAGE_KEYS.bannersRev, JSON.stringify(bannersRevendedora)); }
+      if (Array.isArray(data.bannersTreinamento)) { bannersTreinamento = data.bannersTreinamento; localStorage.setItem(STORAGE_KEYS.bannersTreino, JSON.stringify(bannersTreinamento)); }
+      if (Array.isArray(data.postsTreinamento)) { postsTreinamento = data.postsTreinamento; localStorage.setItem(STORAGE_KEYS.postsTreino, JSON.stringify(postsTreinamento)); }
       if (data.maletaFoto) { fotoMaleta = data.maletaFoto; localStorage.setItem(STORAGE_KEYS.maletaFoto, fotoMaleta); aplicarFotoMaleta(); }
       if (data.categoriaFotos && typeof data.categoriaFotos === 'object') { fotosCategoria = data.categoriaFotos; localStorage.setItem(STORAGE_KEYS.catFotos, JSON.stringify(fotosCategoria)); }
       renderProdutos(); renderPromocoes(); renderNovidades();
@@ -1764,11 +1940,28 @@ async function loginAdmin() {
     if (res && (res.ok === true || res.status === 'ok' || res.valido === true || res.admin === true)) autenticado = true;
   } catch (_) {} finally { setLoading(false); }
   if (!autenticado && u.toLowerCase() === 'diretoria' && s === 'lf2026') autenticado = true;
-  if (autenticado) { isAdmin = true; closeModal('modalLoginAdmin'); document.getElementById('adminPanel').classList.remove('hidden'); renderProdutos(); }
-  else alert('Credenciais inválidas.');
+  if (autenticado) {
+    isAdmin = true;
+    salvarSessaoPersistente('admin', { usuario: u });
+    resetarInatividade();
+    closeModal('modalLoginAdmin');
+    document.getElementById('adminPanel').classList.remove('hidden');
+    renderProdutos();
+  } else alert('Credenciais inválidas.');
 }
-function logout() { isAdmin = false; clienteAtual = null; localStorage.removeItem(STORAGE_KEYS.cliente); document.getElementById('adminPanel').classList.add('hidden'); document.getElementById('btnLogout').classList.add('hidden'); document.getElementById('userGreeting').textContent = ''; renderProdutos(); }
-function switchAdminTab(tabId, btn) { document.querySelectorAll('#adminPanel .tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); ['tabCadastro','tabPedidos','tabClientes','tabCupons','tabBannersInsta','tabRevendedoras'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== tabId)); }
+function logout() {
+  isAdmin = false;
+  clienteAtual = null;
+  clearTimeout(inatividadeTimer);
+  limparSessaoPersistente('admin');
+  limparSessaoPersistente('cliente');
+  localStorage.removeItem(STORAGE_KEYS.cliente);
+  document.getElementById('adminPanel').classList.add('hidden');
+  document.getElementById('btnLogout').classList.add('hidden');
+  document.getElementById('userGreeting').textContent = '';
+  renderProdutos();
+}
+function switchAdminTab(tabId, btn) { document.querySelectorAll('#adminPanel .tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); ['tabCadastro','tabPedidos','tabClientes','tabCupons','tabBannersInsta','tabRevendedoras'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== tabId)); resetarInatividade(); }
 
 function toggleCliAuth(modo) {
   document.getElementById('tabBtnLoginCli').classList.toggle('active', modo === 'login');
@@ -1781,6 +1974,8 @@ function authCliente() {
   if (!nome) { alert('Informe seu nome ou celular.'); return; }
   clienteAtual = { nome, liberarBrutos: false };
   localStorage.setItem(STORAGE_KEYS.cliente, JSON.stringify(clienteAtual));
+  salvarSessaoPersistente('cliente', clienteAtual);
+  resetarInatividade();
   document.getElementById('userGreeting').textContent = `Olá, ${nome}`;
   document.getElementById('btnLogout').classList.remove('hidden');
   closeModal('modalCliente');
@@ -1810,46 +2005,81 @@ function enviarCadastroRevendedora() {
   alert('Cadastro enviado com sucesso!');
 }
 
-/* ====== ÁREA DA REVENDEDORA ====== */
-function abrirAreaRevendedora() {
-  if (revAtual) { carregarDadosRevendedora(); openModal('modalAreaRevendedora'); }
-  else openModal('modalLoginRevendedora');
+/* ====== ÁREA DA REVENDEDORA + META + TREINAMENTO ====== */
+function persistirEstadoRevendedoras() {
+  localStorage.setItem(STORAGE_KEYS.estadoRevSync, JSON.stringify({
+    credenciais: gestaoCredenciais,
+    maletas: gestaoMaletas,
+    vendas: gestaoVendas,
+    bannersTreinamento,
+    postsTreinamento,
+    updatedAt: Date.now()
+  }));
 }
+
+function abrirAreaRevendedora() {
+  if (revAtual) {
+    resetarInatividade();
+    carregarDadosRevendedora().then(() => openModal('modalAreaRevendedora'));
+  } else {
+    openModal('modalLoginRevendedora');
+  }
+}
+
 async function loginRevendedora() {
-  const login = document.getElementById('revLoginUser').value.trim();
+  const login = normalizarLoginRev(document.getElementById('revLoginUser').value);
   const senha = document.getElementById('revLoginPass').value.trim();
   if (!login || !senha) { alert('Informe login e senha.'); return; }
   try {
     setLoading(true, 'Entrando...');
     const res = await chamarApi('loginRevendedora', { login, senha });
     if (res && res.ok) {
-      revAtual = res.revendedora;
+      revAtual = { ...res.revendedora, login: normalizarLoginRev(res.revendedora?.login || login) };
       if (Array.isArray(res.bannersRevendedora)) bannersRevendedora = res.bannersRevendedora;
+      if (Array.isArray(res.bannersTreinamento)) bannersTreinamento = res.bannersTreinamento;
+      if (Array.isArray(res.postsTreinamento)) postsTreinamento = res.postsTreinamento;
+      salvarSessaoPersistente('revendedora', revAtual);
+      resetarInatividade();
       closeModal('modalLoginRevendedora');
       await carregarDadosRevendedora();
       openModal('modalAreaRevendedora');
     } else alert(res.message || 'Login ou senha inválidos.');
   } catch (_) { alert('Erro ao conectar com o servidor.'); } finally { setLoading(false); }
 }
-function sairAreaRevendedora() { revAtual = null; revMaletas = []; revVendas = []; closeModal('modalAreaRevendedora'); }
+
+function sairAreaRevendedora() {
+  revAtual = null; revMaletas = []; revVendas = [];
+  limparSessaoPersistente('revendedora');
+  closeModal('modalAreaRevendedora');
+}
+
 function switchRevTab(tabId, btn) {
   document.querySelectorAll('#modalAreaRevendedora .tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  ['revTabMaleta', 'revTabNovaMaleta', 'revTabVendas'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== tabId));
+  ['revTabMaleta', 'revTabNovaMaleta', 'revTabVendas', 'revTabTreinamento'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== tabId));
+  if (tabId === 'revTabTreinamento') renderFeedTreinamentoRev();
+  resetarInatividade();
 }
+
 async function carregarDadosRevendedora() {
   if (!revAtual) return;
+  const loginNorm = normalizarLoginRev(revAtual.login);
   try {
-    const res = await chamarApi('getDadosRevendedora', { login: revAtual.login });
+    const res = await chamarApi('getDadosRevendedora', { login: loginNorm });
     if (res && res.ok) {
-      if (res.revendedora) revAtual = res.revendedora;
-      revMaletas = res.maletas || [];
-      revVendas = res.vendas || [];
-      if (Array.isArray(res.bannersRevendedora)) bannersRevendedora = res.bannersRevendedora;
+      if (res.revendedora) revAtual = { ...res.revendedora, login: normalizarLoginRev(res.revendedora.login || loginNorm) };
+      revMaletas = (res.maletas || []).map(m => ({ ...m, revendedoraLogin: normalizarLoginRev(m.revendedoraLogin) }));
+      revVendas = (res.vendas || []).map(v => ({ ...v, revendedoraLogin: normalizarLoginRev(v.revendedoraLogin) }));
+      if (Array.isArray(res.bannersRevendedora)) { bannersRevendedora = res.bannersRevendedora; localStorage.setItem(STORAGE_KEYS.bannersRev, JSON.stringify(bannersRevendedora)); }
+      if (Array.isArray(res.bannersTreinamento)) { bannersTreinamento = res.bannersTreinamento; localStorage.setItem(STORAGE_KEYS.bannersTreino, JSON.stringify(bannersTreinamento)); }
+      if (Array.isArray(res.postsTreinamento)) { postsTreinamento = res.postsTreinamento; localStorage.setItem(STORAGE_KEYS.postsTreino, JSON.stringify(postsTreinamento)); }
+      salvarSessaoPersistente('revendedora', revAtual);
     }
   } catch (_) {}
   renderPainelRevendedora();
+  verificarEDispararCelebracaoMeta();
 }
+
 function renderPainelRevendedora() {
   if (!revAtual) return;
   document.getElementById('revPainelSub').textContent = `${revAtual.nome} • Mês ${revAtual.mesAtivo || 1} • Limite: ${revAtual.limitePecas || 30} peças`;
@@ -1881,16 +2111,52 @@ function renderPainelRevendedora() {
 
   const limite = revAtual.limitePecas || 30;
   const totalSel = Object.values(revSelecaoMaleta).reduce((s, n) => s + n, 0);
+  const qBusca = revBuscaMaleta.toLowerCase().trim();
+  const itensMontagem = produtos.filter(p => {
+    if (p.linha !== 'Banhada' && !podeVerBrutos()) return false;
+    if (revCategoriaMaleta && p.tipo !== revCategoriaMaleta) return false;
+    if (qBusca && !`${p.codigo} ${p.tipo} ${p.subcat || ''} ${p.desc || ''}`.toLowerCase().includes(qBusca)) return false;
+    return true;
+  });
+
   document.getElementById('revTabNovaMaleta').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
       <strong>Selecionadas: <span class="mono">${totalSel}/${limite}</span> peças</strong>
       <button class="btn btn-gold btn-sm" onclick="confirmarNovaMaletaRev()">Fechar Maleta</button>
     </div>
+    <div class="search-row" style="margin-bottom:12px;">
+      <input type="text" class="search-input" value="${revBuscaMaleta.replace(/"/g, '&quot;')}" placeholder="Buscar modelo na maleta..." oninput="revBuscaMaleta = this.value; renderPainelRevendedora();">
+      <select class="select-control" onchange="revCategoriaMaleta = this.value; renderPainelRevendedora();">
+        <option value="">Todas as Categorias</option>
+        ${CATEGORIAS_PADRAO.map(cat => `<option value="${cat}" ${revCategoriaMaleta === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+      </select>
+    </div>
     <div class="grid compact">
-      ${produtos.filter(p => p.linha === 'Banhada').slice(0, 40).map(p => {
+      ${itensMontagem.slice(0, 60).map(p => {
         const v = getVarianteAtiva(p);
+        const foto = normalizarUrlFoto_((v.fotos && v.fotos[0]) || 'images (1).jfif');
         const q = revSelecaoMaleta[p.codigo] || 0;
-        return `<div class="card"><div class="card-body"><strong class="mono">${p.codigo}</strong><div style="font-size:0.9rem;">${p.desc}</div><div class="mono">${formatBRL(v.preco)}</div><div style="display:flex;gap:6px;align-items:center;margin-top:6px;"><button class="btn btn-ghost btn-sm" onclick="alterarQtdMaletaRev('${p.codigo}', -1)">-</button><span class="mono">${q}</span><button class="btn btn-ghost btn-sm" onclick="alterarQtdMaletaRev('${p.codigo}', 1)">+</button></div></div></div>`;
+        return `
+          <div class="card">
+            <div class="media-frame" onclick="abrirInspecao('${p.codigo}', '${v.key}')">
+              <img src="${foto}" alt="${p.desc || p.codigo}" loading="lazy" referrerpolicy="no-referrer" onerror="onImgErroDrive(this, 'images (1).jfif');">
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="meta-top"><span class="code-tag mono">${p.codigo}</span><span class="cat-tag">${p.tipo}</span></div>
+                <div class="desc" style="font-size:0.98rem;">${p.desc}</div>
+                <div style="font-size:0.82rem;color:var(--ink-secondary);margin-top:2px;">${p.linha === 'Bruto' ? 'Bruto' : v.label + ' • ' + v.banho}</div>
+              </div>
+              <div>
+                <div class="mono" style="font-weight:700;">${formatBRL(v.preco)}</div>
+                <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
+                  <button class="btn btn-ghost btn-sm" onclick="alterarQtdMaletaRev('${p.codigo}', -1)">-</button>
+                  <span class="mono">${q}</span>
+                  <button class="btn btn-ghost btn-sm" onclick="alterarQtdMaletaRev('${p.codigo}', 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
       }).join('')}
     </div>
   `;
@@ -1901,7 +2167,34 @@ function renderPainelRevendedora() {
       <span class="status-badge status-${v.statusPagamento}">${v.statusPagamento}</span>
     </div>
   `).join('') : '<p style="color:var(--ink-muted);">Nenhuma venda registrada.</p>';
+
+  renderFeedTreinamentoRev();
 }
+
+function renderFeedTreinamentoRev() {
+  const bWrap = document.getElementById('revTreinamentoBannersWrap');
+  const fWrap = document.getElementById('revTreinamentoFeedWrap');
+  if (bWrap) {
+    bWrap.innerHTML = bannersTreinamento.map(b => `
+      <div style="margin-bottom:8px;border-radius:12px;overflow:hidden;border:1px solid var(--line-gold);">
+        <img src="${normalizarUrlFoto_(b.imagem || b.imagemUrl)}" style="width:100%;max-height:190px;object-fit:cover;display:block;">
+      </div>
+    `).join('');
+  }
+  if (!fWrap) return;
+  const ordenados = [...postsTreinamento].sort((a, b) => (b.fixado ? 1 : 0) - (a.fixado ? 1 : 0));
+  fWrap.innerHTML = ordenados.length ? ordenados.map(post => `
+    <article class="feed-post-card ${post.fixado ? 'pinned' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <strong>${post.fixado ? '📌 Fixado • ' : ''}${post.titulo || 'Comunicado'}</strong>
+        <span class="mono" style="font-size:0.8rem;color:var(--ink-muted);">${post.data || ''}</span>
+      </div>
+      <p style="font-size:1.05rem;line-height:1.45;color:var(--ink-primary);white-space:pre-line;">${post.texto || ''}</p>
+      ${post.link ? `<a href="${post.link}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" style="margin-top:10px;">Abrir Material</a>` : ''}
+    </article>
+  `).join('') : '<p style="color:var(--ink-muted);">Nenhum post de treinamento publicado ainda.</p>';
+}
+
 function alterarQtdMaletaRev(codigo, delta) {
   const atual = revSelecaoMaleta[codigo] || 0;
   const total = Object.values(revSelecaoMaleta).reduce((s, n) => s + n, 0);
@@ -1910,6 +2203,7 @@ function alterarQtdMaletaRev(codigo, delta) {
   revSelecaoMaleta[codigo] = Math.max(0, atual + delta);
   renderPainelRevendedora();
 }
+
 async function confirmarNovaMaletaRev() {
   const itens = Object.entries(revSelecaoMaleta).filter(([, q]) => q > 0).map(([codigo, qtd]) => {
     const p = produtos.find(x => x.codigo === codigo);
@@ -1919,41 +2213,127 @@ async function confirmarNovaMaletaRev() {
   if (!itens.length) { alert('Selecione ao menos uma peça.'); return; }
   try {
     setLoading(true, 'Gerando maleta...');
-    const res = await chamarApi('criarMaletaRevendedora', { revendedoraLogin: revAtual.login, itens });
-    if (res && res.ok) { revSelecaoMaleta = {}; await carregarDadosRevendedora(); alert(`Maleta ${res.codigoMaleta} criada!`); }
-    else alert(res.message || 'Erro ao criar maleta.');
+    const loginNorm = normalizarLoginRev(revAtual.login);
+    const res = await chamarApi('criarMaletaRevendedora', { revendedoraLogin: loginNorm, itens });
+    if (res && res.ok) {
+      revSelecaoMaleta = {};
+      await carregarDadosRevendedora();
+      await sincronizarRevendedorasComApi();
+      alert(`Maleta ${res.codigoMaleta} criada!`);
+    } else alert(res.message || 'Erro ao criar maleta.');
   } catch (_) { alert('Erro ao conectar.'); } finally { setLoading(false); }
 }
+
 async function registrarVendaRapidaRev(codigoMaleta, codigo, desc, preco) {
   const meio = prompt('Forma de pagamento (Pix, Cartão ou Dinheiro):', 'Pix') || 'Pix';
   try {
     setLoading(true, 'Registrando venda...');
-    const res = await chamarApi('registrarVendaRevendedora', { revendedoraLogin: revAtual.login, codigoMaleta, meioPagamento: meio, itens: [{ codigo, desc, preco, qtd: 1 }] });
-    if (res && res.ok) { await carregarDadosRevendedora(); alert(`Venda registrada! Código da Venda: ${res.codigoVenda} (aguardando confirmação do pagamento).`); }
+    const loginNorm = normalizarLoginRev(revAtual.login);
+    const res = await chamarApi('registrarVendaRevendedora', { revendedoraLogin: loginNorm, codigoMaleta, meioPagamento: meio, itens: [{ codigo, desc, preco, qtd: 1 }] });
+    if (res && res.ok) {
+      await carregarDadosRevendedora();
+      await sincronizarRevendedorasComApi();
+      alert(`Venda registrada! Código da Venda: ${res.codigoVenda} (aguardando confirmação do pagamento).`);
+    }
   } catch (_) { alert('Erro ao registrar venda.'); } finally { setLoading(false); }
 }
 
+function verificarEDispararCelebracaoMeta() {
+  if (!revAtual) return;
+  const maletaAtiva = revMaletas.find(m => m.status === 'Ativa');
+  if (!maletaAtiva) return;
+  const valMaleta = Number(maletaAtiva.valorTotal || 0);
+  if (valMaleta <= 0) return;
+  const totalConfirmado = revVendas
+    .filter(v => v.codigoMaleta === maletaAtiva.codigoMaleta && v.statusPagamento === 'Confirmado')
+    .reduce((s, v) => s + Number(v.valorTotal || 0), 0);
+  const perc = (totalConfirmado / valMaleta) * 100;
+  const mes = Number(revAtual.mesAtivo || 1);
+  const metaAtingida = mes <= 3 ? perc >= 50 : perc >= 60;
+  const taxa = mes <= 3 ? (perc >= 50 ? 40 : 30) : (perc >= 60 ? 50 : 40);
+  const chave = `${normalizarLoginRev(revAtual.login)}__${maletaAtiva.codigoMaleta}__${taxa}`;
+  const celebradas = lerCacheComFallback(STORAGE_KEYS.metasCelebradas, [], []);
+  if (metaAtingida && !celebradas.includes(chave)) {
+    celebradas.push(chave);
+    localStorage.setItem(STORAGE_KEYS.metasCelebradas, JSON.stringify(celebradas));
+    renderCelebracaoMeta(`Parabéns, ${revAtual.nome}! Você bateu a meta da maleta ${maletaAtiva.codigoMaleta} e sua comissão subiu para ${taxa}%!`);
+  }
+}
+
+function renderCelebracaoMeta(mensagem) {
+  document.getElementById('celebracaoMetaMsg').textContent = mensagem;
+  const overlay = document.getElementById('celebracaoMetaOverlay');
+  overlay.classList.add('show');
+  const canvas = document.getElementById('celebracaoCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const cores = ['#C6973F', '#8F1D24', '#1B4D3E', '#FFF8EC', '#F59E0B'];
+  const partes = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    r: 4 + Math.random() * 6,
+    vy: 2 + Math.random() * 4,
+    vx: (Math.random() - 0.5) * 2.5,
+    cor: cores[Math.floor(Math.random() * cores.length)]
+  }));
+  cancelAnimationFrame(celebracaoAnimFrame);
+  const tick = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    partes.forEach(p => {
+      p.y += p.vy; p.x += p.vx;
+      if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
+      ctx.fillStyle = p.cor;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 0.65);
+    });
+    celebracaoAnimFrame = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function fecharCelebracaoMeta() {
+  document.getElementById('celebracaoMetaOverlay').classList.remove('show');
+  cancelAnimationFrame(celebracaoAnimFrame);
+  const canvas = document.getElementById('celebracaoCanvas');
+  canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+}
+
 /* ====== GESTÃO REVENDEDORAS NA DIRETORIA ====== */
-async function carregarGestaoRevendedorasAdmin() {
-  renderRevendedorasAdmin();
+async function sincronizarRevendedorasComApi() {
   try {
     const res = await chamarApi('listarRevendedorasGestao');
     if (res && res.ok) {
-      gestaoCredenciais = res.credenciais || [];
-      gestaoMaletas = res.maletas || [];
-      gestaoVendas = res.vendas || [];
+      gestaoCredenciais = (res.credenciais || []).map(c => ({ ...c, login: normalizarLoginRev(c.login) }));
+      gestaoMaletas = (res.maletas || []).map(m => ({ ...m, revendedoraLogin: normalizarLoginRev(m.revendedoraLogin) }));
+      gestaoVendas = (res.vendas || []).map(v => ({ ...v, revendedoraLogin: normalizarLoginRev(v.revendedoraLogin) }));
+      if (Array.isArray(res.bannersTreinamento)) bannersTreinamento = res.bannersTreinamento;
+      if (Array.isArray(res.postsTreinamento)) postsTreinamento = res.postsTreinamento;
+      persistirEstadoRevendedoras();
       const sel = document.getElementById('filtroRevMaleta');
-      if (sel) sel.innerHTML = `<option value="">Todas as Revendedoras</option>` + gestaoCredenciais.map(c => `<option value="${c.login}">${c.nome} (${c.login})</option>`).join('');
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">Todas as Revendedoras</option>` + gestaoCredenciais.map(c => `<option value="${c.login}">${c.nome} (${c.login})</option>`).join('');
+        sel.value = prev;
+      }
       renderGestaoRevendedorasAdmin();
+      renderPostsTreinamentoAdmin();
     }
   } catch (_) {}
 }
+
+async function carregarGestaoRevendedorasAdmin() {
+  renderRevendedorasAdmin();
+  renderGestaoRevendedorasAdmin();
+  renderPostsTreinamentoAdmin();
+  await sincronizarRevendedorasComApi();
+}
+
 function renderGestaoRevendedorasAdmin() {
   const credWrap = document.getElementById('listaCredenciaisRevAdmin');
   if (credWrap) {
     credWrap.innerHTML = gestaoCredenciais.length ? gestaoCredenciais.map(c => `
       <div class="pedido-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div><strong>${c.nome}</strong> (${c.login}) • Mês ${c.mesAtivo} • Limite ${c.limitePecas} peças</div>
+        <div><strong>${c.nome}</strong> (${c.login}) • Mês ${c.mesAtivo || 1} • Limite ${c.limitePecas || 30} peças</div>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="status-badge status-${c.status}">${c.status}</span>
           <button class="btn btn-sm ${c.status === 'Ativa' ? 'btn-danger' : 'btn-success'}" onclick="alternarStatusRevAdmin('${c.login}', '${c.status === 'Ativa' ? 'Pausada' : 'Ativa'}')">${c.status === 'Ativa' ? 'Pausar' : 'Retomar (reinicia)'}</button>
@@ -1961,10 +2341,10 @@ function renderGestaoRevendedorasAdmin() {
       </div>
     `).join('') : '<p style="color:var(--ink-muted);">Nenhuma revendedora cadastrada.</p>';
   }
-  const filtro = document.getElementById('filtroRevMaleta')?.value || '';
+  const filtro = normalizarLoginRev(document.getElementById('filtroRevMaleta')?.value || '');
   const malWrap = document.getElementById('listaMaletasGestaoAdmin');
   if (malWrap) {
-    const lista = gestaoMaletas.filter(m => !filtro || m.revendedoraLogin === filtro);
+    const lista = gestaoMaletas.filter(m => !filtro || normalizarLoginRev(m.revendedoraLogin) === filtro);
     malWrap.innerHTML = lista.length ? lista.map(m => {
       const vendas = gestaoVendas.filter(v => v.codigoMaleta === m.codigoMaleta);
       return `<div class="pedido-card">
@@ -1974,22 +2354,81 @@ function renderGestaoRevendedorasAdmin() {
     }).join('') : '<p style="color:var(--ink-muted);">Nenhuma maleta encontrada.</p>';
   }
 }
+
 async function salvarCredencialRevAdmin() {
-  const login = document.getElementById('gestRevLogin').value.trim();
+  const login = normalizarLoginRev(document.getElementById('gestRevLogin').value);
   const senha = document.getElementById('gestRevSenha').value.trim();
   const nome = document.getElementById('gestRevNome').value.trim();
   const telefone = document.getElementById('gestRevTel').value.trim();
   if (!login || !nome) { alert('Informe login e nome.'); return; }
   const res = await chamarApi('salvarCredencialRevendedora', { login, senha, nome, telefone });
-  if (res && res.ok) { alert('Acesso salvo!'); carregarGestaoRevendedorasAdmin(); }
+  if (res && res.ok) {
+    alert('Acesso salvo!');
+    await sincronizarRevendedorasComApi();
+  }
 }
+
 async function alternarStatusRevAdmin(login, status) {
-  const res = await chamarApi('pausarOuRetomarRevendedora', { login, status, reiniciarCiclo: status === 'Ativa' });
-  if (res && res.ok) carregarGestaoRevendedorasAdmin();
+  const res = await chamarApi('pausarOuRetomarRevendedora', { login: normalizarLoginRev(login), status, reiniciarCiclo: status === 'Ativa' });
+  if (res && res.ok) await sincronizarRevendedorasComApi();
 }
+
 async function confirmarPagamentoVendaAdmin(codigoVenda) {
   const res = await chamarApi('confirmarPagamentoVendaRevendedora', { codigoVenda });
-  if (res && res.ok) carregarGestaoRevendedorasAdmin();
+  if (res && res.ok) {
+    await sincronizarRevendedorasComApi();
+    if (revAtual) await carregarDadosRevendedora();
+  }
+}
+
+function renderPostsTreinamentoAdmin() {
+  const wrap = document.getElementById('listaPostsTreinamentoAdmin');
+  if (!wrap) return;
+  const ordenados = [...postsTreinamento].sort((a, b) => (b.fixado ? 1 : 0) - (a.fixado ? 1 : 0));
+  wrap.innerHTML = ordenados.length ? ordenados.map(post => `
+    <div class="pedido-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div><strong>${post.fixado ? '📌 ' : ''}${post.titulo || 'Post'}</strong><div style="font-size:0.92rem;color:var(--ink-secondary);">${post.texto || ''}</div></div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-ghost btn-sm" onclick="alternarFixarPostTreinamento('${post.id}')">${post.fixado ? 'Desafixar' : 'Fixar'}</button>
+        <button class="btn btn-danger btn-sm" onclick="excluirPostTreinamento('${post.id}')">Excluir</button>
+      </div>
+    </div>
+  `).join('') : '<p style="color:var(--ink-muted);">Nenhum post publicado.</p>';
+}
+
+async function publicarPostTreinamentoAdmin() {
+  const titulo = document.getElementById('postTreinoTitulo').value.trim();
+  const texto = document.getElementById('postTreinoTexto').value.trim();
+  const link = document.getElementById('postTreinoLink').value.trim();
+  if (!texto) { alert('Escreva o conteúdo do post.'); return; }
+  const post = { id: 'POST-' + Date.now(), titulo: titulo || 'Comunicado', texto, link, fixado: false, data: new Date().toLocaleDateString('pt-BR') };
+  postsTreinamento.unshift(post);
+  localStorage.setItem(STORAGE_KEYS.postsTreino, JSON.stringify(postsTreinamento));
+  persistirEstadoRevendedoras();
+  document.getElementById('postTreinoTitulo').value = '';
+  document.getElementById('postTreinoTexto').value = '';
+  document.getElementById('postTreinoLink').value = '';
+  renderPostsTreinamentoAdmin();
+  if (revAtual) renderFeedTreinamentoRev();
+  await chamarApi('salvarPostTreinamento', { post }).catch(() => {});
+}
+
+async function alternarFixarPostTreinamento(id) {
+  postsTreinamento = postsTreinamento.map(p => p.id === id ? { ...p, fixado: !p.fixado } : p);
+  localStorage.setItem(STORAGE_KEYS.postsTreino, JSON.stringify(postsTreinamento));
+  persistirEstadoRevendedoras();
+  renderPostsTreinamentoAdmin();
+  if (revAtual) renderFeedTreinamentoRev();
+  await chamarApi('toggleFixarPostTreinamento', { id }).catch(() => {});
+}
+
+async function excluirPostTreinamento(id) {
+  postsTreinamento = postsTreinamento.filter(p => p.id !== id);
+  localStorage.setItem(STORAGE_KEYS.postsTreino, JSON.stringify(postsTreinamento));
+  persistirEstadoRevendedoras();
+  renderPostsTreinamentoAdmin();
+  if (revAtual) renderFeedTreinamentoRev();
+  await chamarApi('deletePostTreinamento', { id }).catch(() => {});
 }
 
 function carregarConfigSiteAdmin() {
@@ -2022,12 +2461,24 @@ function renderRevendedorasAdmin() { document.getElementById('listaRevendedorasA
 function init() {
   banners = lerCacheComFallback(STORAGE_KEYS.banners, ['lf_xmas_banners_v1', 'lf_banners_v1', 'banners_lf'], []);
   bannersRevendedora = lerCacheComFallback(STORAGE_KEYS.bannersRev, [], []);
+  bannersTreinamento = lerCacheComFallback(STORAGE_KEYS.bannersTreino, [], []);
+  postsTreinamento = lerCacheComFallback(STORAGE_KEYS.postsTreino, [], []);
   fotosCategoria = lerCacheComFallback(STORAGE_KEYS.catFotos, ['lf_xmas_cat_fotos_v1', 'lf_cat_fotos_v1'], {});
   cupons = lerCacheComFallback(STORAGE_KEYS.cupons, ['lf_xmas_cupons_v1', 'lf_cupons_v1'], []);
   revendedoras = lerCacheComFallback(STORAGE_KEYS.revendedoras, ['lf_xmas_revendedoras_v1', 'lf_revendedoras_v1'], []);
   carrinho = lerCacheComFallback(STORAGE_KEYS.carrinho, ['lf_xmas_carrinho_v1', 'lf_carrinho_v1'], []);
   fotoMaleta = lerCacheComFallback(STORAGE_KEYS.maletaFoto, ['lf_xmas_maleta_foto_v1', 'lf_maleta_foto_v1'], '');
   instaUrl = lerCacheComFallback(STORAGE_KEYS.insta, ['lf_xmas_insta_v1', 'lf_insta_v1'], '');
+
+  const syncRev = lerCacheComFallback(STORAGE_KEYS.estadoRevSync, [], null);
+  if (syncRev && typeof syncRev === 'object') {
+    gestaoCredenciais = syncRev.credenciais || [];
+    gestaoMaletas = syncRev.maletas || [];
+    gestaoVendas = syncRev.vendas || [];
+  }
+
+  restaurarSessoesPersistentes();
+  iniciarMonitorInatividade();
 
   ajustarOffsetHeader();
   if (window.ResizeObserver && document.getElementById('mainHeader')) {
@@ -2041,6 +2492,9 @@ function init() {
   renderBanners();
   atualizarBarraCarrinho();
   carregarProdutos(false);
+
+  if (isAdmin) sincronizarRevendedorasComApi();
+  if (revAtual) carregarDadosRevendedora();
 }
 init();
 </script>
