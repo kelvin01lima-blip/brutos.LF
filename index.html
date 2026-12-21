@@ -323,7 +323,7 @@
   </style>
 </head><body>
 <div id="loader"><div class="spinner"></div><span id="loaderText">Carregando...</span></div>
-<div id="catHoverPreview" class="cat-hover-preview"><img id="catHoverImg" src="" alt="Categoria"><span id="catHoverLabel"></span></div>
+<div id="catHoverPreview" class="cat-hover-preview"><img id="catHoverImg" src="" alt="Categoria" referrerpolicy="no-referrer"><span id="catHoverLabel"></span></div>
 
 <div class="xmas-ribbon">✦ Coleção Especial de Natal • Brilhe nas Festas com LF Joias ✦</div>
 
@@ -349,9 +349,7 @@
     <button id="btnLogout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Sair</button>
     <button id="btnDiretoria" class="btn btn-ghost btn-sm" onclick="openModal('modalLoginAdmin')">Diretoria</button>
   </div>
-</header>
-
-<nav class="sticky-cat-bar" id="stickyCatBar" aria-label="Categorias fixas">
+</header><nav class="sticky-cat-bar" id="stickyCatBar" aria-label="Categorias fixas">
   <span class="finish-label">Categorias:</span>
   <button class="chip active" data-tipo="" onclick="selecionarTipoGlobal(this, '')">Tudo</button>
   <button class="chip" data-tipo="Brinco" onmouseenter="mostrarPreviewCategoria(this, 'Brinco')" onmouseleave="esconderPreviewCategoria()" onclick="selecionarTipoGlobal(this, 'Brinco')">Brinco</button>
@@ -549,7 +547,7 @@
           <div class="form-group">
             <label>Enviar / Trocar Foto da Maleta</label>
             <input type="file" id="maletaArquivo" accept="image/*" onchange="processarImagemUnica(this, 'prevMaleta', 'maleta')">
-            <img id="prevMaleta" class="thumb-preview hidden" style="width: 180px; height: 110px;">
+            <img id="prevMaleta" class="thumb-preview hidden" style="width: 180px; height: 110px;" referrerpolicy="no-referrer">
           </div>
         </div>
         <button type="button" class="btn btn-gold btn-sm" onclick="salvarFotoMaletaAdmin()">Salvar Foto da Maleta</button>
@@ -563,13 +561,13 @@
             <label>Banner PC (Desktop)</label>
             <span class="form-hint">Ideal: 1400 × 420 px</span>
             <input type="file" id="bannerArquivo" accept="image/*" onchange="processarImagemUnica(this, 'prevBanner', 'banner')">
-            <img id="prevBanner" class="thumb-preview hidden" style="width: 160px; height: 65px;">
+            <img id="prevBanner" class="thumb-preview hidden" style="width: 160px; height: 65px;" referrerpolicy="no-referrer">
           </div>
           <div class="form-group">
             <label>Banner Celular (Mobile — Opcional)</label>
             <span class="form-hint">Ideal: 800 × 600 px (4:3)</span>
             <input type="file" id="bannerMobileArquivo" accept="image/*" onchange="processarImagemUnica(this, 'prevBannerMobile', 'bannerMobile')">
-            <img id="prevBannerMobile" class="thumb-preview hidden" style="width: 120px; height: 90px;">
+            <img id="prevBannerMobile" class="thumb-preview hidden" style="width: 120px; height: 90px;" referrerpolicy="no-referrer">
           </div>
           <div class="form-group"><label>Título / Chamada</label><input type="text" id="bannerTitulo" placeholder="Ex: Especial de Natal LF Joias"></div>
         </div>
@@ -735,7 +733,7 @@
       <button type="button" class="btn btn-gold" style="padding:12px 28px;font-size:1.08rem;" onclick="openModal('modalRevendedora')">Cadastre-se agora</button>
     </div>
     <div class="reseller-media">
-      <img id="maletaImg" src="maleta-lf.jpg" alt="Maleta completa de joias LF Joias" onerror="this.onerror=null;this.src='images (1).jfif';">
+      <img id="maletaImg" src="maleta-lf.jpg" alt="Maleta completa de joias LF Joias" referrerpolicy="no-referrer" onerror="onImgErroDrive(this, 'images (1).jfif');">
       <div class="reseller-badge">Maleta Completa de Semijoias LF</div>
     </div>
   </section>
@@ -892,7 +890,7 @@
   <div class="modal" style="max-width:580px;" onclick="event.stopPropagation()">
     <div class="modal-header"><div><span class="code-tag mono" id="inspecCodigo"></span><span class="cat-tag" style="margin-left:8px;" id="inspecTipo"></span></div><button class="close-btn" onclick="closeModal('modalFoto')">&times;</button></div>
     <div id="inspecMetalBar" class="metal-switch" style="margin-bottom:12px;"></div>
-    <img id="fotoAmpliada" style="width:100%;max-height:42vh;object-fit:contain;border-radius:12px;background:var(--bg-linen);margin-bottom:10px;">
+    <img id="fotoAmpliada" referrerpolicy="no-referrer" style="width:100%;max-height:42vh;object-fit:contain;border-radius:12px;background:var(--bg-linen);margin-bottom:10px;">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
       <div>
         <p id="inspecDesc" style="font-size:1.18rem;font-weight:700;"></p>
@@ -907,15 +905,15 @@
 </div><script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
 const STORAGE_KEYS = {
-  produtos: 'lf_xmas_produtos_v1',
-  banners: 'lf_xmas_banners_v1',
-  catFotos: 'lf_xmas_cat_fotos_v1',
-  maletaFoto: 'lf_xmas_maleta_foto_v1',
-  insta: 'lf_xmas_insta_v1',
-  cupons: 'lf_xmas_cupons_v1',
-  revendedoras: 'lf_xmas_revendedoras_v1',
-  cliente: 'lf_xmas_cliente_v1',
-  carrinho: 'lf_xmas_carrinho_v1'
+  produtos: 'lf_xmas_produtos_v2',
+  banners: 'lf_xmas_banners_v2',
+  catFotos: 'lf_xmas_cat_fotos_v2',
+  maletaFoto: 'lf_xmas_maleta_foto_v2',
+  insta: 'lf_xmas_insta_v2',
+  cupons: 'lf_xmas_cupons_v2',
+  revendedoras: 'lf_xmas_revendedoras_v2',
+  cliente: 'lf_xmas_cliente_v2',
+  carrinho: 'lf_xmas_carrinho_v2'
 };
 
 const CATEGORIAS_PADRAO = ['Brinco', 'Colar', 'Pulseira', 'Anel', 'Conjunto', 'Tornozeleira', 'Pingente', 'Outros'];
@@ -975,6 +973,102 @@ function setLoading(show, text = 'Carregando...') {
 function openModal(id) { document.getElementById(id).style.display = 'flex'; }
 function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 function formatBRL(v) { return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+
+function extrairDriveId_(url) {
+  const s = String(url || '').trim();
+  if (!s) return '';
+  const m1 = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (m1) return m1[1];
+  const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  return m2 ? m2[1] : '';
+}
+
+function normalizarUrlFoto_(url) {
+  const s = String(url || '').trim();
+  if (!s) return '';
+  if (s.startsWith('data:')) return s;
+  const id = extrairDriveId_(s);
+  if (id && (s.includes('googleusercontent.com') || s.includes('drive.google.com'))) {
+    return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1000';
+  }
+  return s;
+}
+
+function onImgErroDrive(img, fallback = 'images (1).jfif') {
+  const src = String(img.getAttribute('src') || '').trim();
+  const id = img.dataset.driveId || extrairDriveId_(src);
+  if (id) {
+    img.dataset.driveId = id;
+    if (!img.dataset.step) {
+      img.dataset.step = '1';
+      img.src = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800';
+      return;
+    }
+    if (img.dataset.step === '1') {
+      img.dataset.step = '2';
+      img.src = 'https://drive.google.com/uc?export=view&id=' + id;
+      return;
+    }
+  }
+  img.onerror = null;
+  img.src = fallback;
+}
+
+function normalizarProdutoApi(raw) {
+  const cfg = raw && raw.config && typeof raw.config === 'object' ? raw.config : {};
+  const qtdTotal = Number(raw.quantidade ?? raw.qtd ?? 0);
+  const fD = (Array.isArray(cfg.fotosDourado) && cfg.fotosDourado.length
+    ? cfg.fotosDourado
+    : (raw.fotoUrl ? [raw.fotoUrl] : [])).map(normalizarUrlFoto_).filter(Boolean);
+  const fP = (Array.isArray(cfg.fotosPrata) && cfg.fotosPrata.length
+    ? cfg.fotosPrata
+    : (raw.fotoPrataUrl ? [raw.fotoPrataUrl] : [])).map(normalizarUrlFoto_).filter(Boolean);
+  const fB = (Array.isArray(cfg.fotosBruto) && cfg.fotosBruto.length
+    ? cfg.fotosBruto
+    : (raw.fotoUrl ? [raw.fotoUrl] : [])).map(normalizarUrlFoto_).filter(Boolean);
+
+  const temPrata = cfg.temPrata !== undefined ? Boolean(cfg.temPrata) : fP.length > 0;
+  const temDourado = cfg.temDourado !== undefined ? Boolean(cfg.temDourado) : (!temPrata || fD.length > 0);
+  const linha = String(raw.linha || 'Banhada').trim() || 'Banhada';
+  const tipo = String(raw.tipo || 'Outros').trim() || 'Outros';
+
+  const gradeBruto = normalizarGradeAnel(cfg.tamanhosBruto ?? raw.gradeBruto, linha === 'Bruto' ? qtdTotal : 0);
+  const gradeDourado = normalizarGradeAnel(cfg.tamanhosDourado ?? raw.gradeDourado, 0);
+  const gradePrata = normalizarGradeAnel(cfg.tamanhosPrata ?? raw.gradePrata, 0);
+
+  const qtdDourado = Number(cfg.qtdDourado ?? raw.qtdDourado ?? (temDourado && !temPrata ? qtdTotal : 0));
+  const qtdPrata = Number(cfg.qtdPrata ?? raw.qtdPrata ?? (temPrata ? qtdTotal : 0));
+
+  return {
+    ...raw,
+    linha,
+    tipo,
+    desc: raw.descricao ?? raw.desc ?? '',
+    subcat: cfg.subcategoria ?? raw.subcategoria ?? raw.subcat ?? '',
+    subcatCustom: raw.subcatCustom ?? '',
+    promoAtiva: Boolean(cfg.promocao ?? raw.promocao ?? raw.promoAtiva),
+    promoTag: cfg.promoTag ?? raw.promoTag ?? '',
+    promoPreco: Number(cfg.precoPromo ?? raw.precoPromo ?? raw.promoPreco ?? 0),
+    promoPrecoPrata: Number(cfg.precoPromoPrata ?? raw.precoPromoPrata ?? 0),
+    temDourado,
+    banhoDourado: cfg.banhoDourado ?? raw.banhoDourado ?? '1ml + cataforético',
+    precoDourado: Number(cfg.precoDourado ?? raw.precoDourado ?? raw.preco ?? 0),
+    qtdDourado,
+    fotosDourado: fD,
+    gradeDourado,
+    temPrata,
+    banhoPrata: cfg.banhoPrata ?? raw.banhoPrata ?? 'Prata 30',
+    precoPrata: Number(cfg.precoPrata ?? raw.precoPrata ?? raw.preco ?? 0),
+    qtdPrata,
+    fotosPrata: fP,
+    gradePrata,
+    precoBruto: Number(cfg.precoBruto ?? raw.precoBruto ?? raw.preco ?? 0),
+    qtd: qtdTotal,
+    fotosBruto: fB,
+    gradeBruto,
+    fotos: fD.length ? fD : (fP.length ? fP : fB)
+  };
+}
 
 function lerCacheComFallback(chavePrincipal, chavesAntigas = [], fallback = null) {
   const todas = [chavePrincipal, ...chavesAntigas];
@@ -1116,7 +1210,7 @@ function getPrecoEfetivo(p, variante) {
 function criarCardProduto(p, opts = {}) {
   const compacto = !!opts.compacto;
   const v = getVarianteAtiva(p);
-  const fotos = v.fotos.length ? v.fotos : ['images (1).jfif'];
+  const fotos = (v.fotos && v.fotos.length ? v.fotos : ['images (1).jfif']).map(normalizarUrlFoto_);
   const st = estadoCard[p.codigo] || { metal: v.key, fotoIdx: 0 };
   const fotoIdx = Math.min(st.fotoIdx || 0, fotos.length - 1);
   const fotoAtual = fotos[fotoIdx] || 'images (1).jfif';
@@ -1147,7 +1241,7 @@ function criarCardProduto(p, opts = {}) {
   return `
     <article class="card ${temPromo ? 'promo-card' : ''}" onclick="abrirInspecao('${p.codigo}', '${v.key}')">
       <div class="media-frame">
-        <img src="${fotoAtual}" alt="${p.desc || p.codigo}" loading="lazy" onerror="this.onerror=null;this.src='images (1).jfif';">
+        <img src="${fotoAtual}" alt="${p.desc || p.codigo}" loading="lazy" referrerpolicy="no-referrer" onerror="onImgErroDrive(this, 'images (1).jfif');">
         <span class="variant-badge ${badgeClass}">${badgeText}</span>
         ${pagerHtml}
         <span class="zoom-pill">Ver detalhes</span>
@@ -1221,10 +1315,12 @@ function abrirInspecao(codigo, metalPreferido = '') {
     metalBar.classList.add('hidden');
   }
 
-  const fotos = v.fotos.length ? v.fotos : ['images (1).jfif'];
+  const fotos = (v.fotos && v.fotos.length ? v.fotos : ['images (1).jfif']).map(normalizarUrlFoto_);
   const img = document.getElementById('fotoAmpliada');
+  img.dataset.step = '';
+  img.dataset.driveId = '';
   img.src = fotos[0];
-  img.onerror = () => { img.onerror = null; img.src = 'images (1).jfif'; };
+  img.onerror = () => onImgErroDrive(img, 'images (1).jfif');
 
   const precoEfetivo = getPrecoEfetivo(p, v);
   const temPromo = !!p.promoAtiva && precoEfetivo < v.preco;
@@ -1316,10 +1412,11 @@ function renderBanners() {
   const isMobile = window.innerWidth <= 768;
 
   slidesWrap.innerHTML = banners.map((b, i) => {
-    const imgSrc = (isMobile && b.imagemMobile) ? b.imagemMobile : b.imagem;
+    const imgSrc = normalizarUrlFoto_((isMobile && (b.imagemMobile || b.imagemMobileUrl)) ? (b.imagemMobile || b.imagemMobileUrl) : (b.imagem || b.imagemUrl));
+    const fallbackSrc = normalizarUrlFoto_(b.imagem || b.imagemUrl) || 'images (1).jfif';
     return `
       <div class="banner-slide ${i === bannerIdx ? 'active' : ''}">
-        <img src="${imgSrc}" alt="${b.titulo || 'Banner LF Joias'}" onerror="this.onerror=null;this.src='${b.imagem || 'images (1).jfif'}';">
+        <img src="${imgSrc}" alt="${b.titulo || 'Banner LF Joias'}" referrerpolicy="no-referrer" onerror="onImgErroDrive(this, '${fallbackSrc}');">
         ${b.titulo ? `<div class="banner-caption"><strong>${b.titulo}</strong></div>` : ''}
       </div>
     `;
@@ -1332,7 +1429,9 @@ function renderBanners() {
 function aplicarFotoMaleta() {
   const img = document.getElementById('maletaImg');
   if (!img) return;
-  const src = fotoMaleta || localStorage.getItem(STORAGE_KEYS.maletaFoto) || 'maleta-lf.jpg';
+  const src = normalizarUrlFoto_(fotoMaleta || localStorage.getItem(STORAGE_KEYS.maletaFoto) || 'maleta-lf.jpg');
+  img.dataset.step = '';
+  img.dataset.driveId = '';
   img.src = src;
   const prev = document.getElementById('prevMaleta');
   if (prev && src) { prev.src = src; prev.classList.remove('hidden'); }
@@ -1343,7 +1442,7 @@ function salvarFotoMaletaAdmin() {
   fotoMaleta = uploadTemp.maleta;
   localStorage.setItem(STORAGE_KEYS.maletaFoto, fotoMaleta);
   aplicarFotoMaleta();
-  chamarApi('salvarConfigSite', { maletaFoto: fotoMaleta }).catch(() => {});
+  chamarApi('saveConfigSite', { maletaFoto: fotoMaleta }).catch(() => {});
   alert('Foto da maleta atualizada!');
 }
 
@@ -1368,7 +1467,12 @@ function adicionarBannerAdmin() {
   document.getElementById('prevBannerMobile').classList.add('hidden');
   renderBanners();
   renderBannersAdmin();
-  chamarApi('salvarBanner', novo).catch(() => {});
+  chamarApi('addBanner', {
+    id: novo.id,
+    titulo: novo.titulo,
+    imagemBase64: novo.imagem,
+    imagemMobileBase64: novo.imagemMobile
+  }).catch(() => {});
 }
 
 function renderBannersAdmin() {
@@ -1378,8 +1482,8 @@ function renderBannersAdmin() {
   wrap.innerHTML = banners.map((b, i) => `
     <div class="pedido-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <img src="${b.imagem}" style="width:120px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--line-gold);">
-        ${b.imagemMobile ? `<img src="${b.imagemMobile}" style="width:68px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line-gold);">` : ''}
+        <img src="${normalizarUrlFoto_(b.imagem)}" referrerpolicy="no-referrer" style="width:120px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--line-gold);">
+        ${b.imagemMobile ? `<img src="${normalizarUrlFoto_(b.imagemMobile)}" referrerpolicy="no-referrer" style="width:68px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line-gold);">` : ''}
         <div><strong>${b.titulo || 'Banner ' + (i + 1)}</strong><div style="font-size:0.82rem;color:var(--ink-muted);">PC: 1400×420 • Cel: ${b.imagemMobile ? '800×600' : 'usa PC'}</div></div>
       </div>
       <button class="btn btn-danger btn-sm" onclick="excluirBannerAdmin(${i})">Remover</button>
@@ -1467,7 +1571,7 @@ function atualizarSubcategoriasFiltro() {
 }
 
 function mostrarPreviewCategoria(el, tipo) {
-  const src = fotosCategoria[tipo];
+  const src = normalizarUrlFoto_(fotosCategoria[tipo]);
   if (!src) return;
   const rect = el.getBoundingClientRect();
   const box = document.getElementById('catHoverPreview');
@@ -1614,16 +1718,16 @@ async function chamarApi(action, payload = {}) {
 }
 
 async function carregarProdutos(force = false) {
-  const cached = lerCacheComFallback(STORAGE_KEYS.produtos, ['lf_produtos_v1', 'produtos_lf'], null);
+  const cached = lerCacheComFallback(STORAGE_KEYS.produtos, ['lf_xmas_produtos_v1', 'lf_produtos_v1', 'produtos_lf'], null);
   if (Array.isArray(cached) && cached.length && !force) {
-    produtos = cached;
+    produtos = cached.map(normalizarProdutoApi);
     renderProdutos(); renderPromocoes(); renderNovidades();
   }
   try {
     setLoading(true, 'Sincronizando catálogo...');
     const data = await chamarApi('listarProdutos');
-    if (data && data.ok && Array.isArray(data.produtos)) {
-      produtos = data.produtos;
+    if (data && (data.ok || data.status === 'ok') && Array.isArray(data.produtos)) {
+      produtos = data.produtos.map(normalizarProdutoApi);
       localStorage.setItem(STORAGE_KEYS.produtos, JSON.stringify(produtos));
       if (Array.isArray(data.banners) && data.banners.length) {
         banners = data.banners;
@@ -1635,11 +1739,15 @@ async function carregarProdutos(force = false) {
         localStorage.setItem(STORAGE_KEYS.maletaFoto, fotoMaleta);
         aplicarFotoMaleta();
       }
+      if (data.categoriaFotos && typeof data.categoriaFotos === 'object') {
+        fotosCategoria = data.categoriaFotos;
+        localStorage.setItem(STORAGE_KEYS.catFotos, JSON.stringify(fotosCategoria));
+      }
       renderProdutos(); renderPromocoes(); renderNovidades();
     }
   } catch (_) {
     if (!produtos.length && Array.isArray(cached)) {
-      produtos = cached;
+      produtos = cached.map(normalizarProdutoApi);
       renderProdutos(); renderPromocoes(); renderNovidades();
     }
   } finally { setLoading(false); }
@@ -1681,12 +1789,12 @@ function salvarNovoProduto() {
     fotosPrata: fotoUploads.cadPrata.slice(),
     gradePrata
   };
-  produtos.unshift(item);
+  produtos.unshift(normalizarProdutoApi(item));
   localStorage.setItem(STORAGE_KEYS.produtos, JSON.stringify(produtos));
   fotoUploads.cadBruto = []; fotoUploads.cadDourado = []; fotoUploads.cadPrata = [];
   ['prevBruto', 'prevDourado', 'prevPrata'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
   renderProdutos(); renderPromocoes(); renderNovidades();
-  chamarApi('salvarProduto', { produto: item }).catch(() => {});
+  chamarApi('addProduto', { produto: item }).catch(() => {});
   alert(`Peça ${codigo} salva!`);
 }
 
@@ -1759,11 +1867,11 @@ function salvarEdicao() {
     fotosPrata: fotoUploads.editPrata.slice(),
     gradePrata
   };
-  produtos[idx] = p;
+  produtos[idx] = normalizarProdutoApi(p);
   localStorage.setItem(STORAGE_KEYS.produtos, JSON.stringify(produtos));
   closeModal('modalEditar');
   renderProdutos(); renderPromocoes(); renderNovidades();
-  chamarApi('salvarProduto', { produto: p }).catch(() => {});
+  chamarApi('editProduto', p).catch(() => {});
 }
 
 function excluirProdutoPorCodigo(codigo, fecharModal) {
@@ -1772,6 +1880,7 @@ function excluirProdutoPorCodigo(codigo, fecharModal) {
   localStorage.setItem(STORAGE_KEYS.produtos, JSON.stringify(produtos));
   if (fecharModal) closeModal('modalEditar');
   renderProdutos(); renderPromocoes(); renderNovidades();
+  chamarApi('deleteProduto', { codigo }).catch(() => {});
 }
 
 function atualizarFormCadastro() {
@@ -1828,7 +1937,7 @@ function enviarPedido() {
   if (!carrinho.length) return;
   const id = 'LF-' + String(Date.now()).slice(-6);
   document.getElementById('confIdPedido').textContent = id;
-  chamarApi('salvarPedido', { id, itens: carrinho, cliente: clienteAtual, cupom: cupomAplicado }).catch(() => {});
+  chamarApi('addPedido', { id, itens: carrinho, cliente: clienteAtual, cupom: cupomAplicado }).catch(() => {});
   carrinho = [];
   cupomAplicado = null;
   localStorage.setItem(STORAGE_KEYS.carrinho, '[]');
@@ -1844,7 +1953,7 @@ function enviarCadastroRevendedora() {
   const reg = { nome, tel, data: new Date().toLocaleDateString('pt-BR') };
   revendedoras.unshift(reg);
   localStorage.setItem(STORAGE_KEYS.revendedoras, JSON.stringify(revendedoras));
-  chamarApi('salvarRevendedora', reg).catch(() => {});
+  chamarApi('addRevendedora', reg).catch(() => {});
   closeModal('modalRevendedora');
   alert('Cadastro enviado com sucesso!');
 }
@@ -1883,13 +1992,13 @@ function renderVendasPorCupom() { document.getElementById('listaVendasCupom').in
 function renderRevendedorasAdmin() { document.getElementById('listaRevendedorasAdmin').innerHTML = revendedoras.length ? revendedoras.map(r => `<div class="pedido-card"><strong>${r.nome}</strong> — ${r.tel} (${r.data})</div>`).join('') : '<p style="color:var(--ink-muted);">Nenhum cadastro ainda.</p>'; }
 
 function init() {
-  banners = lerCacheComFallback(STORAGE_KEYS.banners, ['lf_banners_v1', 'banners_lf'], []);
-  fotosCategoria = lerCacheComFallback(STORAGE_KEYS.catFotos, ['lf_cat_fotos_v1'], {});
-  cupons = lerCacheComFallback(STORAGE_KEYS.cupons, ['lf_cupons_v1'], []);
-  revendedoras = lerCacheComFallback(STORAGE_KEYS.revendedoras, ['lf_revendedoras_v1'], []);
-  carrinho = lerCacheComFallback(STORAGE_KEYS.carrinho, ['lf_carrinho_v1'], []);
-  fotoMaleta = lerCacheComFallback(STORAGE_KEYS.maletaFoto, ['lf_maleta_foto_v1'], '');
-  instaUrl = lerCacheComFallback(STORAGE_KEYS.insta, ['lf_insta_v1'], '');
+  banners = lerCacheComFallback(STORAGE_KEYS.banners, ['lf_xmas_banners_v1', 'lf_banners_v1', 'banners_lf'], []);
+  fotosCategoria = lerCacheComFallback(STORAGE_KEYS.catFotos, ['lf_xmas_cat_fotos_v1', 'lf_cat_fotos_v1'], {});
+  cupons = lerCacheComFallback(STORAGE_KEYS.cupons, ['lf_xmas_cupons_v1', 'lf_cupons_v1'], []);
+  revendedoras = lerCacheComFallback(STORAGE_KEYS.revendedoras, ['lf_xmas_revendedoras_v1', 'lf_revendedoras_v1'], []);
+  carrinho = lerCacheComFallback(STORAGE_KEYS.carrinho, ['lf_xmas_carrinho_v1', 'lf_carrinho_v1'], []);
+  fotoMaleta = lerCacheComFallback(STORAGE_KEYS.maletaFoto, ['lf_xmas_maleta_foto_v1', 'lf_maleta_foto_v1'], '');
+  instaUrl = lerCacheComFallback(STORAGE_KEYS.insta, ['lf_xmas_insta_v1', 'lf_insta_v1'], '');
 
   atualizarSubcategoriasSelect('prodSubcat', 'Brinco');
   atualizarFormCadastro();
