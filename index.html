@@ -7,9 +7,9 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>LF Joias — Edição de Natal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&display=swap](https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;700&display=swap)" rel="stylesheet">
   <style>
     :root {
       --bg-ivory: #FDF9F4;
@@ -327,12 +327,7 @@
     .feed-post-card { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-soft); }
     .feed-post-card.pinned { border-color: var(--xmas-red); background: linear-gradient(180deg, rgba(143,29,36,0.04), #FFFFFF 45%); }
   </style>
-</head>Segue a **Parte 2 de 4** do `index.html`. Quando terminar de colar, é só me responder **"próxima"** que eu envio a Parte 3/4.
-
-### PARTE 2 de 4
-
-```html
-<body>
+</head><body>
   <div id="loader">
     <div class="spinner"></div>
     <div id="loaderText">Sincronizando catálogo...</div>
@@ -692,14 +687,7 @@
       <strong class="mono" style="font-size:1.15rem; color:var(--xmas-red);" id="cartTotal">R$ 0,00</strong>
       <button class="btn btn-gold btn-sm" onclick="event.stopPropagation(); abrirCarrinho()">Abrir Sacola</button>
     </div>
-  </div>
-
-```Segue a **Parte 3 de 4** do `index.html`. Quando terminar de colar, é só me responder **"próxima"** que eu envio a Parte 4/4 (final).
-
-### PARTE 3 de 4
-
-```html
-  <!-- MODAIS -->
+  </div><!-- MODAIS -->
   <div class="modal-backdrop" id="modalDetalhe">
     <div class="modal" style="max-width:680px;">
       <div class="modal-header">
@@ -817,7 +805,7 @@
     // =========================================================================
     // CONFIGURAÇÃO DA API (Apps Script)
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwkf7fP6P34J8p7M5r3wN0e1Q2vX9yZ8aB7cD6eF5gH4iJ3kL2mN1oP0qR/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
     const WHATSAPP_LOJA = '5519999999999';
     const ITENS_POR_PAGINA = 28;
     const CATEGORIAS_PADRAO = [
@@ -1151,12 +1139,21 @@
       renderBanners();
     }
     function irParaBanner(i) { bannerIndex = i; renderBanners(); }
-  </script>
-
-```<script>
+  </script><script>
     // =========================================================================
     // HELPERS DE PRODUTO, BANHO, FOTOS E ANÉIS
     // =========================================================================
+    const API_URL_REAL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
+    if (typeof API_URL !== 'undefined') {
+      window.API_URL_ATUAL = API_URL_REAL;
+    }
+    const _chamarApiOriginal = typeof chamarApi === 'function' ? chamarApi : null;
+    if (_chamarApiOriginal) {
+      chamarApi = function(acao, dados = {}, opcoes = {}) {
+        return _chamarApiOriginal(acao, dados, { ...opcoes, url: opcoes.url || API_URL_REAL });
+      };
+    }
+
     function getMetalAtivo(p) {
       if (selecaoMetalCard[p.id]) return selecaoMetalCard[p.id];
       if (p.temOuro) return 'OURO';
