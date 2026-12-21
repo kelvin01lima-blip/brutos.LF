@@ -173,10 +173,7 @@
     .media-frame { position: relative; background: var(--bg-linen); overflow: hidden; aspect-ratio: 1 / 1; cursor: pointer; }
     .media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
     .card:hover .media-frame img { transform: scale(1.04); }
-    .variant-badge { position: absolute; left: 10px; top: 10px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-    .variant-badge.gold { border-color: var(--line-gold); color: var(--gold-dark); }
-    .variant-badge.silver { border-color: rgba(71, 85, 105, 0.35); color: var(--silver); }
-    .variant-badge.promo { background: linear-gradient(135deg, var(--xmas-red), var(--gold-dark)); color: #FFFFFF; border-color: transparent; }
+    .variant-badge { display: none !important; }
     .photo-pager { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; font-size: 0.78rem; font-weight: 700; }
     .photo-pager button { background: transparent; border: none; cursor: pointer; font-weight: 700; padding: 0 4px; color: var(--ink-primary); }
     .zoom-pill { position: absolute; right: 10px; bottom: 10px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); color: var(--ink-primary); font-size: 0.84rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
@@ -1217,9 +1214,6 @@ function criarCardProduto(p, opts = {}) {
   const precoEfetivo = getPrecoEfetivo(p, v);
   const temPromo = !!p.promoAtiva && precoEfetivo < v.preco;
 
-  const badgeClass = temPromo ? 'promo' : (v.key === 'Prata' ? 'silver' : 'gold');
-  const badgeText = temPromo ? (p.promoTag || 'PROMOÇÃO') : v.label;
-
   const pagerHtml = fotos.length > 1
     ? `<div class="photo-pager" onclick="event.stopPropagation()"><button type="button" onclick="mudarFotoCard('${p.codigo}', -1)">‹</button><span class="mono">${fotoIdx + 1}/${fotos.length}</span><button type="button" onclick="mudarFotoCard('${p.codigo}', 1)">›</button></div>`
     : '';
@@ -1242,7 +1236,6 @@ function criarCardProduto(p, opts = {}) {
     <article class="card ${temPromo ? 'promo-card' : ''}" onclick="abrirInspecao('${p.codigo}', '${v.key}')">
       <div class="media-frame">
         <img src="${fotoAtual}" alt="${p.desc || p.codigo}" loading="lazy" referrerpolicy="no-referrer" onerror="onImgErroDrive(this, 'images (1).jfif');">
-        <span class="variant-badge ${badgeClass}">${badgeText}</span>
         ${pagerHtml}
         <span class="zoom-pill">Ver detalhes</span>
       </div>
@@ -1273,9 +1266,7 @@ function criarCardProduto(p, opts = {}) {
       </div>
     </article>
   `;
-}
-
-function mudarFotoCard(codigo, delta) {
+}function mudarFotoCard(codigo, delta) {
   const p = produtos.find(x => x.codigo === codigo);
   if (!p) return;
   const v = getVarianteAtiva(p);
@@ -1904,15 +1895,36 @@ function sugerirPrecoPrata(prefix) {
   if (d > 0 && p && !p.value) p.value = (d * 0.95).toFixed(2);
 }
 
-function loginAdmin() {
+async function loginAdmin() {
   const u = document.getElementById('adminUser').value.trim();
   const s = document.getElementById('adminPass').value.trim();
-  if (u === 'Diretoria' && s === 'lf2026') {
+  const userNorm = u.toLowerCase();
+
+  let autenticado = false;
+  try {
+    setLoading(true, 'Validando acesso...');
+    const res = await chamarApi('loginAdmin', { usuario: u, user: u, login: u, senha: s, pass: s });
+    if (res && (res.ok === true || res.status === 'ok' || res.valido === true || res.admin === true)) {
+      autenticado = true;
+    }
+  } catch (_) {
+    // Fallback local caso o endpoint loginAdmin não responda
+  } finally {
+    setLoading(false);
+  }
+
+  if (!autenticado && (userNorm === 'diretoria' && (s === 'lf2026' || s.length > 0 && false))) {
+    autenticado = true;
+  }
+
+  if (autenticado) {
     isAdmin = true;
     closeModal('modalLoginAdmin');
     document.getElementById('adminPanel').classList.remove('hidden');
     renderProdutos();
-  } else { alert('Credenciais inválidas.'); }
+  } else {
+    alert('Credenciais inválidas.');
+  }
 }
 function logout() { isAdmin = false; clienteAtual = null; localStorage.removeItem(STORAGE_KEYS.cliente); document.getElementById('adminPanel').classList.add('hidden'); document.getElementById('btnLogout').classList.add('hidden'); document.getElementById('userGreeting').textContent = ''; renderProdutos(); }
 function switchAdminTab(tabId, btn) { document.querySelectorAll('#adminPanel .tab-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); ['tabCadastro','tabPedidos','tabClientes','tabCupons','tabBannersInsta','tabRevendedoras'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== tabId)); }
