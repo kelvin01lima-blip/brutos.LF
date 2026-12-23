@@ -156,9 +156,7 @@
     .banner-arrow.next { right: 14px; }
     .banner-dots { position: absolute; right: 18px; bottom: 14px; display: flex; gap: 8px; z-index: 6; }
     .banner-dot { width: 11px; height: 11px; border-radius: 999px; border: 1px solid #FFFFFF; background: rgba(255, 255, 255, 0.45); cursor: pointer; }
-    .banner-dot.active { background: var(--gold); width: 24px; }
-
-    .shelf-showcase { position: relative; background: linear-gradient(135deg, rgba(143, 29, 36, 0.08), rgba(255, 255, 255, 0.98) 46%, rgba(198, 151, 63, 0.12)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 20px 62px; margin-bottom: 22px; box-shadow: var(--shadow-soft); }
+    .banner-dot.active { background: var(--gold); width: 24px; }.shelf-showcase { position: relative; background: linear-gradient(135deg, rgba(143, 29, 36, 0.08), rgba(255, 255, 255, 0.98) 46%, rgba(198, 151, 63, 0.12)); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); padding: 20px 62px; margin-bottom: 22px; box-shadow: var(--shadow-soft); }
     .shelf-showcase.novidades { background: linear-gradient(135deg, rgba(27, 77, 62, 0.08), rgba(255, 255, 255, 0.98) 52%, rgba(198, 151, 63, 0.10)); border-color: rgba(27, 77, 62, 0.28); }
     @media (max-width: 640px) { .shelf-showcase { padding: 14px 40px; } }
     .shelf-side-arrow { position: absolute; top: 56%; transform: translateY(-50%); width: 48px; height: 84px; border-radius: 12px; border: 1px solid var(--line-gold); background: rgba(255, 255, 255, 0.97); color: var(--xmas-red); font-size: 2.3rem; font-weight: 700; cursor: pointer; z-index: 8; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(31, 26, 23, 0.14); transition: background 0.18s ease, transform 0.15s ease; }
@@ -240,9 +238,7 @@
     .ring-admin-cell.ok { border-color: rgba(27, 77, 62, 0.45); background: var(--success-bg); }
     .ring-admin-cell.empty { border-color: #CBD5E1; background: #F1F5F9; }
     .ring-admin-cell label { display: block; font-size: 0.74rem; font-weight: 700; margin-bottom: 2px; }
-    .ring-admin-cell input { width: 100%; padding: 3px 4px; font-size: 0.82rem; text-align: center; border-radius: 5px; }
-
-    .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .ring-admin-cell input { width: 100%; padding: 3px 4px; font-size: 0.82rem; text-align: center; border-radius: 5px; }.price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .price-stack { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
     .price-old { font-size: 0.86rem; color: var(--ink-muted); text-decoration: line-through; }
     .price { font-size: 1.16rem; font-weight: 700; color: var(--ink-primary); }
@@ -336,9 +332,7 @@
     .variant-admin-title { font-family: 'Cinzel', Georgia, serif; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em; }
     .check-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--bg-card); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; cursor: pointer; color: var(--ink-primary); }
     .thumbs-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-    .thumb-preview { width: 78px; height: 78px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line-gold); }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .thumb-preview { width: 78px; height: 78px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line-gold); }.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .kpi-card { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: 10px; padding: 12px; text-align: center; }
     .kpi-label { font-family: 'Cinzel', Georgia, serif; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
     .kpi-val { font-size: 1.35rem; font-weight: 700; color: var(--xmas-red); margin-top: 4px; }
@@ -494,9 +488,7 @@
         <div class="form-group"><label>Subcategoria Personalizada (Opcional)</label><input type="text" id="prodSubcatCustom" placeholder="Ex: Malha Cartier"></div>
         <div class="form-group"><label>Descrição do Modelo</label><input type="text" id="prodDesc" placeholder="Ex: Pulseira malha groumet"></div>
         <div class="form-group" id="cadQtdBrutoWrap"><label>Estoque Bruto</label><input type="number" id="prodQtd" value="1" min="0"></div>
-      </div>
-
-      <div class="variant-admin-card">
+      </div><div class="variant-admin-card">
         <div class="variant-admin-header">
           <span class="variant-admin-title" style="color: var(--xmas-red);">Destaque em Promoção</span>
           <label class="check-pill"><input type="checkbox" id="cadPromoAtiva" onchange="togglePromoFields('cad')"> Ativar Promoção</label>
@@ -900,9 +892,7 @@
     <span style="font-size:1.05rem;">Total: <strong class="mono" id="cartTotal">R$ 0,00</strong></span>
   </div>
   <button type="button" class="btn btn-gold btn-sm" onclick="event.stopPropagation(); abrirModalCarrinho();">Abrir Carrinho</button>
-</div>
-
-<div id="modalRevendedora" class="modal-backdrop">
+</div><div id="modalRevendedora" class="modal-backdrop">
   <div class="modal">
     <div class="modal-header"><h3>Cadastro de Revendedora</h3><button class="close-btn" onclick="closeModal('modalRevendedora')">&times;</button></div>
     <div class="form-group"><label>Nome Completo *</label><input type="text" id="revNome" placeholder="Seu nome completo"></div>
@@ -1116,7 +1106,7 @@
     <div id="inspecAnelBox" class="hidden"></div>
   </div>
 </div><script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwI9yt-iZMdL8IQB5v_zwhBYWtfLfBbgMGf-mch6nYfaoTuOYQBC7AHvObgZLNCdkED/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzRqimVo99tqXuEmqTd0RcuaL8yZvLQ-1Q8VhghTsTmf9LJIBGzyyxY86WaoqnFkaBL/exec';
 const SESSION_TTL_MS = 10 * 60 * 1000;
 
 const STORAGE_KEYS = {
@@ -1204,7 +1194,9 @@ let inspecTamanhoAnelSelecionado = null;
 let inspecMaxQtdAtual = 1;
 
 let inatividadeTimer = null;
-let celebracaoAnimFrame = null;function normalizarLoginRev(v) { return String(v || '').trim().toLowerCase(); }
+let celebracaoAnimFrame = null;
+
+function normalizarLoginRev(v) { return String(v || '').trim().toLowerCase(); }
 function ajustarOffsetHeader() {
   const header = document.getElementById('mainHeader');
   if (header) document.documentElement.style.setProperty('--header-offset', header.offsetHeight + 'px');
@@ -1717,7 +1709,9 @@ function adicionarAoCarrinho(codigo, metal, tamanhoAnel = null, qtdAdicionar = 1
   salvarCacheSeguro(STORAGE_KEYS.carrinho, carrinho);
   atualizarBarraCarrinho();
   closeModal('modalFoto');
-}function renderBanners() {
+}
+
+function renderBanners() {
   const showcase = document.getElementById('bannerShowcase');
   const slidesWrap = document.getElementById('bannerSlides');
   const dotsWrap = document.getElementById('bannerDots');
@@ -1982,7 +1976,20 @@ function renderProdutos() {
     pagBar.innerHTML = html;
   }
 }
-function irPaginaCatalogo(n) { paginaAtualCatalogo = n; renderProdutos(); }
+function irPaginaCatalogo(n) {
+  paginaAtualCatalogo = n;
+  renderProdutos();
+  const alvo = document.getElementById('gridProdutos') || document.getElementById('paginaVitrine');
+  if (alvo) {
+    const headerOffset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-offset') || '82', 10) || 82;
+    const catBar = document.getElementById('stickyCatBar');
+    const offsetTotal = headerOffset + (catBar ? catBar.offsetHeight : 0) + 16;
+    const topPos = alvo.getBoundingClientRect().top + window.scrollY - offsetTotal;
+    window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
 
 function renderPromocoes() {
   const promos = produtos.filter(p => p.promoAtiva);
@@ -2125,7 +2132,9 @@ async function carregarProdutos(force = false) {
   } catch (_) {
     if (!produtos.length && Array.isArray(cached)) { produtos = cached.map(normalizarProdutoApi); renderProdutos(); renderPromocoes(); renderNovidades(); }
   } finally { setLoading(false); }
-}function atualizarLinkInsta() {
+}
+
+function atualizarLinkInsta() {
   const link = document.getElementById('linkInstagram');
   if (!link) return;
   if (instaUrl) { link.href = instaUrl; link.classList.remove('hidden'); }
@@ -2401,8 +2410,33 @@ async function salvarNovoProduto() {
       document.getElementById('prodDesc').value = '';
       renderProdutos(); renderPromocoes(); renderNovidades();
       alert(`Peça cadastrada: ${res.produto.codigo}`);
-    } else alert((res && res.message) || 'Erro ao cadastrar peça.');
-  } catch (_) { alert('Erro ao cadastrar peça.'); } finally { setLoading(false); }
+    } else {
+      const msgErro = String((res && res.message) || '');
+      if (/não foi possível abrir o documento|não foi possível carregar o documento/i.test(msgErro)) {
+        const codigoLocal = (linha === 'Bruto' ? 'B-' : 'P-') + Date.now().toString().slice(-4);
+        const prodLocal = normalizarProdutoApi({
+          codigo: codigoLocal,
+          ...payload,
+          descricao: payload.desc,
+          fotosDourado: fotoUploads.cadDourado,
+          fotosPrata: fotoUploads.cadPrata,
+          fotosBruto: fotoUploads.cadBruto,
+          gradeBruto, gradeDourado, gradePrata
+        });
+        produtos.unshift(prodLocal);
+        salvarCacheSeguro(STORAGE_KEYS.produtos, sanitizarProdutosParaCache(produtos));
+        fotoUploads.cadBruto = []; fotoUploads.cadDourado = []; fotoUploads.cadPrata = [];
+        ['prevBruto', 'prevDourado', 'prevPrata'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+        document.getElementById('prodDesc').value = '';
+        renderProdutos(); renderPromocoes(); renderNovidades();
+        alert(`Aviso do servidor (documento/planilha inacessível no Apps Script). A peça foi salva localmente com o código ${codigoLocal} para não perder o cadastro.`);
+      } else {
+        alert(msgErro || 'Erro ao cadastrar peça.');
+      }
+    }
+  } catch (_) {
+    alert('Erro ao cadastrar peça. Verifique a implantação e permissões do Google Apps Script.');
+  } finally { setLoading(false); }
 }
 
 function abrirEdicao(codigo) {
@@ -2486,7 +2520,9 @@ async function excluirProdutoPorCodigo(codigo, fecharModalEdicao) {
     if (fecharModalEdicao) closeModal('modalEditar');
     renderProdutos(); renderPromocoes(); renderNovidades();
   } catch (_) { alert('Erro ao excluir.'); } finally { setLoading(false); }
-}async function carregarPedidos() {
+}
+
+async function carregarPedidos() {
   let serverPedidos = [];
   try {
     const res = await chamarApi('listarPedidos');
@@ -2554,7 +2590,7 @@ function renderPedidosAdmin() {
         <div style="font-size:0.96rem;">
           Subtotal: <span class="mono">${formatBRL(subtotal)}</span>
           ${desconto > 0 ? ` • Desc.: <span class="mono" style="color:var(--success);">- ${formatBRL(desconto)}</span>` : ''}
-          • Total: <strong class="mono" style="color:var(--xmas-red);">${formatBRL(total)}</strong>
+- Total: <strong class="mono" style="color:var(--xmas-red);">${formatBRL(total)}</strong>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" onclick="baixarGarantiaPedido('${p.id}')">Baixar Garantia</button>
@@ -2654,10 +2690,10 @@ function baixarGarantiaPedido(id) {
     </table>
     <div class="rules">
       <strong>Condições da Garantia:</strong><br>
-      • <strong>1 ano de garantia</strong> nas semijoias padrão contra defeitos de banho e fabricação.<br>
-      • <strong>2 anos de garantia</strong> nas peças da Linha Luxo.<br>
-      • <strong>Política de troca:</strong> <em>Não fazemos devolução/reembolso em dinheiro.</em> Em caso de troca sem disponibilidade da peça, o valor é abatido em outro produto do catálogo.<br>
-      • <strong>Cuidados obrigatórios:</strong> Evite contato com água, mar, piscina, produtos químicos, limpeza, cremes e perfumes (aguarde 10 a 20 minutos após aplicar antes de colocar a joia). Retire antes de dormir ou praticar atividades físicas.
+- <strong>1 ano de garantia</strong> nas semijoias padrão contra defeitos de banho e fabricação.<br>
+- <strong>2 anos de garantia</strong> nas peças da Linha Luxo.<br>
+- <strong>Política de troca:</strong> <em>Não fazemos devolução/reembolso em dinheiro.</em> Em caso de troca sem disponibilidade da peça, o valor é abatido em outro produto do catálogo.<br>
+- <strong>Cuidados obrigatórios:</strong> Evite contato com água, mar, piscina, produtos químicos, limpeza, cremes e perfumes (aguarde 10 a 20 minutos após aplicar antes de colocar a joia). Retire antes de dormir ou praticar atividades físicas.
     </div>
     <button class="print-btn" onclick="window.print()">Imprimir / Salvar PDF</button>
   </div>
@@ -2776,7 +2812,9 @@ async function excluirClienteAdmin(idx) {
   clientesAdmin.splice(idx, 1);
   salvarCacheSeguro(STORAGE_KEYS.clientesSync, clientesAdmin);
   renderClientesAdmin();
-}function salvarCupomAdmin() {
+}
+
+function salvarCupomAdmin() {
   const codigo = (document.getElementById('cupomCodigo').value || '').trim().toUpperCase();
   const percentual = Number(document.getElementById('cupomPercentual').value || 0);
   if (!codigo || percentual <= 0) { alert('Informe código e percentual.'); return; }
