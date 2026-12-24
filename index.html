@@ -143,9 +143,7 @@
     .btn-sm { padding: 6px 12px; font-size: 0.88rem; border-radius: 7px; }
 
     .container { max-width: 1220px; margin: 22px auto; padding: 0 18px; position: relative; z-index: 1; }
-    .sync-banner { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-soft); }
-
-    .banner-showcase { position: relative; background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow-card); }
+    .sync-banner { background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-soft); }.banner-showcase { position: relative; background: var(--bg-card); border: 1px solid var(--line-gold); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow-card); }
     .banner-slide { display: none; width: 100%; position: relative; }
     .banner-slide.active { display: block; }
     .banner-slide img { width: 100%; height: 340px; object-fit: cover; display: block; }
@@ -267,9 +265,7 @@
     .step-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: #FFFFFF; font-weight: 700; margin-bottom: 10px; }
     .shipping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .shipping-box { background: #FFFFFF; border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 16px 18px; color: var(--ink-primary); }
-    .shipping-box .promo-kicker { color: var(--gold-dark); }
-
-    .reseller-section {
+    .shipping-box .promo-kicker { color: var(--gold-dark); }.reseller-section {
       margin-top: 28px;
       background: linear-gradient(135deg, #F6F0E6 0%, #EFE5D5 58%, #E7DCCB 100%);
       color: var(--ink-primary);
@@ -381,9 +377,7 @@
   </div>
 </div>
 
-<div class="xmas-ribbon">✦ Coleção Especial de Natal • Brilhe nas Festas com LF Joias ✦</div>
-
-<header id="mainHeader">
+<div class="xmas-ribbon">✦ Coleção Especial de Natal • Brilhe nas Festas com LF Joias ✦</div><header id="mainHeader">
   <div class="brand" onclick="navegarPagina('vitrine')" title="Ir para a Vitrine">
     <div class="brand-logo-wrap" title="Lima Fracaroli Joias">
       <img id="brandLogoImg" src="logo-lf.jpg.jfif" alt="Logo LF Joias" class="brand-logo-img" onerror="this.classList.add('hidden'); document.getElementById('brandLogoFallback').classList.remove('hidden');">
@@ -553,9 +547,7 @@
       </div>
 
       <button class="btn btn-gold" onclick="salvarNovoProduto()">Salvar e Gerar Código Automático</button>
-    </div>
-
-    <div id="tabPedidos" class="hidden">
+    </div><div id="tabPedidos" class="hidden">
       <div class="form-grid" style="margin-bottom: 14px;">
         <div class="form-group"><label>Filtrar por Status</label><select id="filtroStatusPedido" onchange="renderPedidosAdmin()"><option value="">Todos</option><option value="Em Aberto">Em Aberto</option><option value="Finalizado">Finalizados (Pago)</option><option value="Cancelado">Cancelados</option></select></div>
         <div class="form-group"><label>Filtrar por Cliente</label><select id="filtroClientePedido" onchange="renderPedidosAdmin()"><option value="">Todos os Clientes</option></select></div>
@@ -807,9 +799,7 @@
 
     <div id="gridProdutos" class="grid"></div>
     <div id="paginacaoProdutos" class="pagination-bar hidden" aria-label="Paginação do catálogo"></div>
-  </div>
-
-  <section id="paginaPromocoes" class="hidden">
+  </div><section id="paginaPromocoes" class="hidden">
     <div class="promocoes-page-header">
       <div>
         <div class="promo-kicker">Condições Especiais de Natal</div>
@@ -1390,9 +1380,7 @@ function onImgErroDrive(img, fallback = 'images (1).jfif') {
   }
   img.onerror = null;
   img.src = fallback;
-}
-
-function normalizarProdutoApi(raw) {
+}function normalizarProdutoApi(raw) {
   const cfg = raw && raw.config && typeof raw.config === 'object' ? raw.config : {};
   const linha = String(raw.linha || 'Banhada').trim() || 'Banhada';
   const tipo = String(raw.tipo || 'Outros').trim() || 'Outros';
@@ -1747,8 +1735,9 @@ async function salvarFotoMaletaAdmin() {
       fotoMaleta = uploadTemp.maleta;
     }
     aplicarFotoMaleta();
+    setLoading(false);
     alert('Foto da maleta atualizada!');
-  } catch (_) { alert('Erro ao salvar foto da maleta.'); } finally { setLoading(false); }
+  } catch (_) { setLoading(false); alert('Erro ao salvar foto da maleta.'); }
 }
 
 async function adicionarBannerAdmin() {
@@ -1764,16 +1753,18 @@ async function adicionarBannerAdmin() {
       const res = await chamarApi('addBannerTreinamento', { id: novo.id, titulo: novo.titulo, imagemBase64: novo.imagem, imagemMobileBase64: novo.imagemMobile });
       bannersTreinamento = (res && res.bannersTreinamento) ? res.bannersTreinamento : bannersTreinamento.concat(novo);
       salvarCacheSeguro(STORAGE_KEYS.bannersTreino, bannersTreinamento);
+      setLoading(false);
       alert('Banner publicado no Treinamento da Revendedora!');
     } else if (destino === 'revendedora') {
       const res = await chamarApi('addBannerRevendedora', { id: novo.id, titulo: novo.titulo, imagemBase64: novo.imagem, imagemMobileBase64: novo.imagemMobile });
       bannersRevendedora = (res && res.bannersRevendedora) ? res.bannersRevendedora : bannersRevendedora.concat(novo);
       salvarCacheSeguro(STORAGE_KEYS.bannersRev, bannersRevendedora);
+      setLoading(false);
       alert('Banner publicado na Área da Revendedora!');
     } else {
-      if (banners.length >= 3) { alert('Limite de 3 banners atingido.'); return; }
+      if (banners.length >= 3) { setLoading(false); alert('Limite de 3 banners atingido.'); return; }
       const res = await chamarApi('addBanner', { id: novo.id, titulo: novo.titulo, imagemBase64: novo.imagem, imagemMobileBase64: novo.imagemMobile });
-      if (res && res.ok === false) { alert(res.message || 'Erro ao publicar banner.'); return; }
+      if (res && res.ok === false) { setLoading(false); alert(res.message || 'Erro ao publicar banner.'); return; }
       banners = (res && res.banners) ? res.banners : banners.concat(novo);
       salvarCacheSeguro(STORAGE_KEYS.banners, banners);
       renderBanners();
@@ -1786,7 +1777,7 @@ async function adicionarBannerAdmin() {
     document.getElementById('prevBannerMobile').classList.add('hidden');
     renderBannersAdmin();
     if (revAtual) renderPainelRevendedora();
-  } catch (_) { alert('Erro ao publicar banner.'); } finally { setLoading(false); }
+  } catch (_) { setLoading(false); alert('Erro ao publicar banner.'); } finally { setLoading(false); }
 }
 
 function renderBannersAdmin() {
@@ -2316,8 +2307,8 @@ async function authCliente() {
       atualizarVisibilidadeHeader();
       closeModal('modalCliente');
       renderProdutos();
-    } else alert((res && res.message) || 'Dados inválidos.');
-  } catch (_) { alert('Erro ao autenticar cliente.'); } finally { setLoading(false); }
+    } else { setLoading(false); alert((res && res.message) || 'Dados inválidos.'); }
+  } catch (_) { setLoading(false); alert('Erro ao autenticar cliente.'); } finally { setLoading(false); }
 }
 
 async function loginAdmin() {
@@ -2332,8 +2323,8 @@ async function loginAdmin() {
       closeModal('modalLoginAdmin');
       atualizarVisibilidadeHeader();
       renderProdutos();
-    } else alert('Login ou senha inválidos.');
-  } catch (_) { alert('Erro ao autenticar.'); } finally { setLoading(false); }
+    } else { setLoading(false); alert('Login ou senha inválidos.'); }
+  } catch (_) { setLoading(false); alert('Erro ao autenticar.'); } finally { setLoading(false); }
 }
 
 function logout() {
@@ -2409,6 +2400,7 @@ async function salvarNovoProduto() {
       ['prevBruto', 'prevDourado', 'prevPrata'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
       document.getElementById('prodDesc').value = '';
       renderProdutos(); renderPromocoes(); renderNovidades();
+      setLoading(false);
       alert(`Peça cadastrada: ${res.produto.codigo}`);
     } else {
       const msgErro = String((res && res.message) || '');
@@ -2429,12 +2421,15 @@ async function salvarNovoProduto() {
         ['prevBruto', 'prevDourado', 'prevPrata'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
         document.getElementById('prodDesc').value = '';
         renderProdutos(); renderPromocoes(); renderNovidades();
+        setLoading(false);
         alert(`Aviso do servidor (documento/planilha inacessível no Apps Script). A peça foi salva localmente com o código ${codigoLocal} para não perder o cadastro.`);
       } else {
+        setLoading(false);
         alert(msgErro || 'Erro ao cadastrar peça.');
       }
     }
   } catch (_) {
+    setLoading(false);
     alert('Erro ao cadastrar peça. Verifique a implantação e permissões do Google Apps Script.');
   } finally { setLoading(false); }
 }
@@ -2507,7 +2502,7 @@ async function salvarEdicao() {
     salvarCacheSeguro(STORAGE_KEYS.produtos, sanitizarProdutosParaCache(produtos));
     closeModal('modalEditar');
     renderProdutos(); renderPromocoes(); renderNovidades();
-  } catch (_) { alert('Erro ao salvar edição.'); } finally { setLoading(false); }
+  } catch (_) { setLoading(false); alert('Erro ao salvar edição.'); } finally { setLoading(false); }
 }
 
 async function excluirProdutoPorCodigo(codigo, fecharModalEdicao) {
@@ -2519,266 +2514,189 @@ async function excluirProdutoPorCodigo(codigo, fecharModalEdicao) {
     salvarCacheSeguro(STORAGE_KEYS.produtos, sanitizarProdutosParaCache(produtos));
     if (fecharModalEdicao) closeModal('modalEditar');
     renderProdutos(); renderPromocoes(); renderNovidades();
-  } catch (_) { alert('Erro ao excluir.'); } finally { setLoading(false); }
+  } catch (_) { setLoading(false); alert('Erro ao excluir.'); } finally { setLoading(false); }
 }
 
 async function carregarPedidos() {
-  let serverPedidos = [];
   try {
+    setLoading(true, 'Carregando pedidos...');
     const res = await chamarApi('listarPedidos');
-    if (res && res.ok && Array.isArray(res.pedidos)) {
-      serverPedidos = res.pedidos;
-    }
-  } catch (_) {}
+    const apiPedidos = (res && res.ok && Array.isArray(res.pedidos)) ? res.pedidos : [];
+    const mapa = new Map();
+    (pedidosAdmin || []).forEach(p => { if (p && p.id) mapa.set(String(p.id), p); });
+    apiPedidos.forEach(p => {
+      if (!p || !p.id) return;
+      const anterior = mapa.get(String(p.id));
+      mapa.set(String(p.id), {
+        ...anterior,
+        ...p,
+        itens: (Array.isArray(p.itens) && p.itens.length) ? normalizarItensPedido(p.itens) : ((anterior && anterior.itens) || [])
+      });
+    });
+    pedidosAdmin = Array.from(mapa.values());
+    popularFiltroClientesPedidos();
+    renderPedidosAdmin();
+  } catch (_) {
+    popularFiltroClientesPedidos();
+    renderPedidosAdmin();
+  } finally { setLoading(false); }
+}
 
-  const localKeys = Object.keys(localStorage).filter(k => k.startsWith(STORAGE_KEYS.pedidosLocal + '_'));
-  let localPedidos = [];
-  localKeys.forEach(k => {
-    const arr = lerCacheComFallback(k, [], []);
-    if (Array.isArray(arr)) localPedidos = localPedidos.concat(arr);
-  });
-
-  const mapa = new Map();
-  serverPedidos.forEach(p => { if (p && p.id) mapa.set(String(p.id), p); });
-  localPedidos.forEach(lp => {
-    if (!lp || !lp.id) return;
-    const idStr = String(lp.id);
-    if (!mapa.has(idStr)) {
-      mapa.set(idStr, lp);
-    } else {
-      const sp = mapa.get(idStr);
-      const spItens = Array.isArray(sp.itens) && sp.itens.length ? sp.itens : (Array.isArray(lp.itens) ? lp.itens : []);
-      mapa.set(idStr, { ...lp, ...sp, itens: spItens });
-    }
-  });
-
-  pedidosAdmin = Array.from(mapa.values());
-
+function popularFiltroClientesPedidos() {
   const sel = document.getElementById('filtroClientePedido');
-  const clientesUnicos = [...new Set(pedidosAdmin.map(p => (p.cliente && p.cliente.nome) || p.clienteNome || '').filter(Boolean))];
-  if (sel) {
-    sel.innerHTML = `<option value="">Todos os Clientes</option>` + clientesUnicos.map(n => `<option value="${n}">${n}</option>`).join('');
-  }
-  renderPedidosAdmin();
+  if (!sel) return;
+  const atual = sel.value;
+  const nomes = Array.from(new Set(pedidosAdmin.map(p => (p.cliente && p.cliente.nome) || '').filter(Boolean)));
+  sel.innerHTML = `<option value="">Todos os Clientes</option>` + nomes.map(n => `<option value="${n}">${n}</option>`).join('');
+  sel.value = atual;
 }
 
 function renderPedidosAdmin() {
-  const st = document.getElementById('filtroStatusPedido')?.value || '';
-  const cl = document.getElementById('filtroClientePedido')?.value || '';
+  const statusFiltro = document.getElementById('filtroStatusPedido').value;
+  const cliFiltro = document.getElementById('filtroClientePedido').value;
   const wrap = document.getElementById('listaPedidos');
-  if (!wrap) return;
-
-  const list = pedidosAdmin.filter(p => (!st || (p.status || 'Em Aberto') === st) && (!cl || ((p.cliente && p.cliente.nome) || p.clienteNome || '') === cl));
-  wrap.innerHTML = list.length ? list.map(p => {
-    const nome = (p.cliente && p.cliente.nome) || p.clienteNome || 'Cliente';
-    const whats = (p.cliente && (p.cliente.whatsapp || p.cliente.telefone)) || '';
-    const status = p.status || 'Em Aberto';
-    const itensHtml = renderTabelaItensPedido(p.itens);
-    const total = Number(p.total || 0);
-    const subtotal = Number(p.subtotal || total);
-    const desconto = Number(p.desconto || 0);
+  const lista = pedidosAdmin.filter(p => {
+    const st = p.status || 'Em Aberto';
+    if (statusFiltro && st !== statusFiltro) return false;
+    if (cliFiltro && (!p.cliente || p.cliente.nome !== cliFiltro)) return false;
+    return true;
+  });
+  wrap.innerHTML = lista.length ? lista.map(p => {
+    const st = p.status || 'Em Aberto';
+    const cli = p.cliente || {};
+    const itens = normalizarItensPedido(p.itens);
+    const totalQtd = itens.reduce((s, i) => s + i.qtd, 0);
     return `<div class="pedido-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div>
-          <strong class="mono">${p.id}</strong> — <strong>${nome}</strong> ${whats ? `<span style="color:var(--ink-secondary);font-size:0.9rem;">(${whats})</span>` : ''}
-          <div style="font-size:0.84rem;color:var(--ink-muted);">${p.data || ''}${p.cupom ? ` • Cupom: <strong>${p.cupom}</strong>` : ''}</div>
-        </div>
-        <span class="status-badge status-${status}">${status}</span>
+        <div><strong class="mono">${p.id}</strong> — <span>${p.data || ''}</span> <span class="status-badge status-${st.replace(/\s+/g, '\\ ')}">${st}</span></div>
+        <strong class="mono" style="color:var(--xmas-red);">${formatBRL(p.total)}</strong>
       </div>
-      ${itensHtml}
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;">
-        <div style="font-size:0.96rem;">
-          Subtotal: <span class="mono">${formatBRL(subtotal)}</span>
-          ${desconto > 0 ? ` • Desc.: <span class="mono" style="color:var(--success);">- ${formatBRL(desconto)}</span>` : ''}
-- Total: <strong class="mono" style="color:var(--xmas-red);">${formatBRL(total)}</strong>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold btn-sm" onclick="baixarGarantiaPedido('${p.id}')">Baixar Garantia</button>
-          <button type="button" class="btn btn-success btn-sm" onclick="atualizarStatusPedido('${p.id}', 'Finalizado')">Finalizar / Pago</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="atualizarStatusPedido('${p.id}', 'Cancelado')">Cancelar</button>
-        </div>
+      <div style="font-size:0.94rem;color:var(--ink-secondary);margin-top:6px;">
+        <strong>Cliente:</strong> ${cli.nome || '-'} • ${cli.whatsapp || '-'} • ${cli.rua || ''}, ${cli.cidade || ''}/${cli.estado || ''} • <strong>${totalQtd} un.</strong>
+        ${p.cupom ? ` • <strong>Cupom:</strong> ${p.cupom}` : ''}
+      </div>
+      ${renderTabelaItensPedido(itens)}
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        ${st !== 'Finalizado' ? `<button class="btn btn-success btn-sm" onclick="atualizarStatusPedido('${p.id}', 'Finalizado')">Marcar como Pago / Finalizado</button>` : ''}
+        ${st !== 'Cancelado' ? `<button class="btn btn-danger btn-sm" onclick="atualizarStatusPedido('${p.id}', 'Cancelado')">Cancelar &amp; Estornar Estoque</button>` : ''}
+        <button class="btn btn-ghost btn-sm" onclick="emitirGarantiaWhatsApp('${p.id}')">Enviar Garantia WhatsApp</button>
       </div>
     </div>`;
   }).join('') : '<p style="color:var(--ink-muted);">Nenhum pedido encontrado.</p>';
 }
 
-async function atualizarStatusPedido(id, status) {
+async function atualizarStatusPedido(id, novoStatus) {
   const pedido = pedidosAdmin.find(p => String(p.id) === String(id));
-  const statusAnterior = pedido ? (pedido.status || 'Em Aberto') : 'Em Aberto';
-
-  if (pedido && status === 'Cancelado' && statusAnterior !== 'Cancelado') {
-    if (!confirm(`Cancelar o pedido ${id} e estornar as peças para o estoque?`)) return;
-  }
-
+  const statusAnterior = (pedido && pedido.status) || 'Em Aberto';
   try {
-    await chamarApi('atualizarStatusPedido', { id, status });
-  } catch (_) {}
-
-  if (pedido) {
-    if (status === 'Cancelado' && statusAnterior !== 'Cancelado' && pedido.estoqueBaixado !== false) {
-      ajustarEstoqueLocalPedido(pedido.itens, 'estornar');
-      pedido.estoqueBaixado = false;
-    } else if (statusAnterior === 'Cancelado' && status !== 'Cancelado' && pedido.estoqueBaixado === false) {
-      ajustarEstoqueLocalPedido(pedido.itens, 'baixar');
-      pedido.estoqueBaixado = true;
+    setLoading(true, 'Atualizando pedido...');
+    await chamarApi('atualizarStatusPedido', { id, status: novoStatus });
+    if (pedido) {
+      pedido.status = novoStatus;
+      if (novoStatus === 'Cancelado' && statusAnterior !== 'Cancelado' && pedido.estoqueBaixado) {
+        ajustarEstoqueLocalPedido(pedido.itens, 'estornar');
+        pedido.estoqueBaixado = false;
+      } else if (novoStatus !== 'Cancelado' && statusAnterior === 'Cancelado' && !pedido.estoqueBaixado) {
+        ajustarEstoqueLocalPedido(pedido.itens, 'baixar');
+        pedido.estoqueBaixado = true;
+      }
+      salvarPedidoLocalHistorico(pedido);
     }
-    pedido.status = status;
-    salvarPedidoLocalHistorico(pedido);
-  }
-  carregarPedidos();
+    renderPedidosAdmin();
+  } catch (_) { alert('Erro ao atualizar pedido.'); } finally { setLoading(false); }
 }
 
-function baixarGarantiaPedido(id) {
+function emitirGarantiaWhatsApp(id) {
   const p = pedidosAdmin.find(x => String(x.id) === String(id));
-  if (!p) { alert('Pedido não encontrado.'); return; }
+  if (!p) return;
   const cli = p.cliente || {};
-  const nome = cli.nome || p.clienteNome || 'Cliente';
-  const tel = cli.whatsapp || cli.telefone || '';
   const itens = normalizarItensPedido(p.itens);
-  const dataVenda = p.data || new Date().toLocaleDateString('pt-BR');
+  const linhasItens = itens.map(i => `- ${i.codigo} (${i.desc}, ${i.metal}${i.tamanhoAnel ? ' Nº ' + i.tamanhoAnel : ''}) x${i.qtd}`).join('\n');
+  const msg = `Olá ${cli.nome || ''}! Segue o certificado de garantia da sua compra na *LF Joias*.\n\nCódigo da Venda: *${p.id}*\nData: ${p.data || ''}\nTotal: *${formatBRL(p.total)}*\n\nPeças:\n${linhasItens}\n\nGarantia: 1 ano padrão, 2 anos selecionadas e até 5 anos na linha Luxo. Não há reembolso em dinheiro; trocas sem disponibilidade são abatidas em outra peça.`;
+  const fone = String(cli.whatsapp || '').replace(/\D/g, '');
+  const url = fone ? `https://wa.me/55${fone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
 
-  const linhasItens = itens.map(it => {
-    const isLuxo = /luxo/i.test(String(it.desc || ''));
-    const prazo = isLuxo ? '2 anos (Linha Luxo)' : '1 ano (Semijoia padrão)';
-    return `<tr>
-      <td style="padding:8px;border:1px solid #E2D6C5;font-family:monospace;">${it.codigo || '-'}</td>
-      <td style="padding:8px;border:1px solid #E2D6C5;">${it.desc || '-'}</td>
-      <td style="padding:8px;border:1px solid #E2D6C5;">${it.metal || '-'}${it.tamanhoAnel ? ' • Nº ' + it.tamanhoAnel : ''}</td>
-      <td style="padding:8px;border:1px solid #E2D6C5;text-align:center;">${it.qtd}</td>
-      <td style="padding:8px;border:1px solid #E2D6C5;">${prazo}</td>
-    </tr>`;
-  }).join('');
-
-  const html = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<title>Certificado de Garantia - Pedido ${p.id}</title>
-<style>
-  body { font-family: Georgia, serif; background: #FDF9F4; color: #1F1A17; padding: 30px; }
-  .box { max-width: 780px; margin: 0 auto; background: #FFFFFF; border: 2px solid #C6973F; border-radius: 14px; padding: 30px; }
-  h1 { font-size: 24px; color: #8F1D24; margin: 0 0 6px; text-align: center; text-transform: uppercase; letter-spacing: 2px; }
-  .sub { text-align: center; color: #7C5C24; font-size: 13px; margin-bottom: 22px; }
-  .meta { background: #F6F0E6; border: 1px solid #E2D6C5; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 14px; line-height: 1.6; }
-  table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
-  th { background: #F6F0E6; color: #4A3D36; padding: 8px; border: 1px solid #E2D6C5; text-align: left; }
-  .rules { font-size: 13px; line-height: 1.55; color: #4A3D36; border-top: 1px solid #E2D6C5; padding-top: 14px; }
-  .print-btn { display: block; margin: 20px auto 0; padding: 10px 22px; background: #C6973F; color: #FFFFFF; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
-  @media print { .print-btn { display: none; } body { background: #FFFFFF; padding: 0; } }
-</style>
-</head>
-<body>
-  <div class="box">
-    <h1>Certificado de Garantia</h1>
-    <div class="sub">Lima Fracaroli Joias (brutos.LF) • Código da Venda: <strong>${p.id}</strong></div>
-    <div class="meta">
-      <strong>Cliente:</strong> ${nome} ${tel ? `• <strong>Contato:</strong> ${tel}` : ''}<br>
-      <strong>Data do Pedido:</strong> ${dataVenda}<br>
-      <strong>Valor Total:</strong> ${formatBRL(p.total || 0)}
-    </div>
-    <table>
-      <thead>
-        <tr>
-          <th>Código</th>
-          <th>Peça</th>
-          <th>Variante / Tam.</th>
-          <th style="text-align:center;">Qtd</th>
-          <th>Prazo de Garantia</th>
-        </tr>
-      </thead>
-      <tbody>${linhasItens || '<tr><td colspan="5" style="padding:10px;border:1px solid #E2D6C5;">Itens conforme registro do pedido.</td></tr>'}</tbody>
-    </table>
-    <div class="rules">
-      <strong>Condições da Garantia:</strong><br>
-- <strong>1 ano de garantia</strong> nas semijoias padrão contra defeitos de banho e fabricação.<br>
-- <strong>2 anos de garantia</strong> nas peças da Linha Luxo.<br>
-- <strong>Política de troca:</strong> <em>Não fazemos devolução/reembolso em dinheiro.</em> Em caso de troca sem disponibilidade da peça, o valor é abatido em outro produto do catálogo.<br>
-- <strong>Cuidados obrigatórios:</strong> Evite contato com água, mar, piscina, produtos químicos, limpeza, cremes e perfumes (aguarde 10 a 20 minutos após aplicar antes de colocar a joia). Retire antes de dormir ou praticar atividades físicas.
-    </div>
-    <button class="print-btn" onclick="window.print()">Imprimir / Salvar PDF</button>
-  </div>
-</body>
-</html>`;
-
-  const w = window.open('', '_blank');
-  if (w) {
-    w.document.open();
-    w.document.write(html);
-    w.document.close();
-  } else {
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Garantia-${p.id}.html`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
+function mesclarClientesAdmin(apiClientes) {
+  const syncLocal = lerCacheComFallback(STORAGE_KEYS.clientesSync, [], []);
+  const mapa = new Map();
+  (Array.isArray(apiClientes) ? apiClientes : []).forEach(c => {
+    const k = String(c.whatsapp || c.nome || c.id || '').trim().toLowerCase();
+    if (k) mapa.set(k, { ...c });
+  });
+  (Array.isArray(syncLocal) ? syncLocal : []).forEach(c => {
+    const k = String(c.whatsapp || c.nome || c.id || '').trim().toLowerCase();
+    if (!k) return;
+    const atual = mapa.get(k);
+    mapa.set(k, atual ? { ...c, ...atual } : { ...c });
+  });
+  return Array.from(mapa.values());
 }
 
 async function carregarClientesAdmin() {
-  const localSync = lerCacheComFallback(STORAGE_KEYS.clientesSync, [], []);
-  let apiList = [];
+  clientesAdmin = mesclarClientesAdmin([]);
+  renderClientesAdmin();
   try {
     const res = await chamarApi('listarClientes');
-    if (res && res.ok && Array.isArray(res.clientes)) apiList = res.clientes;
+    if (res && res.ok && Array.isArray(res.clientes)) {
+      clientesAdmin = mesclarClientesAdmin(res.clientes);
+      salvarCacheSeguro(STORAGE_KEYS.clientesSync, clientesAdmin);
+      renderClientesAdmin();
+    }
   } catch (_) {}
-
-  const map = new Map();
-  [...localSync, ...apiList].forEach(c => {
-    const key = String(c.id || c.whatsapp || c.nome || '').trim().toLowerCase();
-    if (!key) return;
-    map.set(key, { ...(map.get(key) || {}), ...c });
-  });
-  clientesAdmin = Array.from(map.values());
-  salvarCacheSeguro(STORAGE_KEYS.clientesSync, clientesAdmin);
-  renderClientesAdmin();
 }
 
 function renderClientesAdmin() {
   const wrap = document.getElementById('listaClientesAdmin');
   if (!wrap) return;
-  wrap.innerHTML = clientesAdmin.length ? clientesAdmin.map((c, idx) => `
-    <div class="cliente-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+  wrap.innerHTML = clientesAdmin.length ? clientesAdmin.map(c => {
+    const liberado = Boolean(c.brutosLiberado || c.liberarBrutos);
+    return `<div class="cliente-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
       <div>
-        <strong>${c.nome}</strong> • ${c.whatsapp || ''}<br>
-        <small>${c.rua || ''} ${c.cidade ? '— ' + c.cidade : ''}${c.estado ? '/' + c.estado : ''}</small><br>
-        <span style="font-size:0.86rem;font-weight:700;color:${(c.liberarBrutos || c.brutosLiberado) ? 'var(--success)' : 'var(--ink-muted)'};">
-          ${(c.liberarBrutos || c.brutosLiberado) ? 'Brutos Liberado' : 'Somente Banhadas'}
-        </span>
+        <strong>${c.nome || '-'}</strong> • <span>${c.whatsapp || '-'}</span>
+        <div style="font-size:0.9rem;color:var(--ink-secondary);">${c.rua || ''}, ${c.cep || ''} — ${c.cidade || ''}/${c.estado || ''}</div>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn btn-ghost btn-sm" onclick="editarClienteAdmin(${idx})">Editar</button>
-        <button class="btn btn-surface btn-sm" onclick="toggleBrutosCliente(${idx})">${(c.liberarBrutos || c.brutosLiberado) ? 'Bloquear Brutos' : 'Liberar Brutos'}</button>
-        <button class="btn btn-danger btn-sm" onclick="excluirClienteAdmin(${idx})">Excluir</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="status-badge ${liberado ? 'status-Ativa' : 'status-Pendente'}">${liberado ? 'Brutos Liberado' : 'Brutos Travado'}</span>
+        <button class="btn btn-ghost btn-sm" onclick="editarClienteAdmin('${c.id || ''}')">Editar</button>
+        <button class="btn btn-surface btn-sm" onclick="alternarBrutosCliente('${c.id || ''}', ${!liberado})">${liberado ? 'Travar Brutos' : 'Liberar Brutos'}</button>
       </div>
-    </div>
-  `).join('') : '<p style="color:var(--ink-muted);">Nenhum cliente cadastrado.</p>';
+    </div>`;
+  }).join('') : '<p style="color:var(--ink-muted);">Nenhum cliente cadastrado ainda.</p>';
 }
 
-function editarClienteAdmin(idx) {
-  const c = clientesAdmin[idx];
+function editarClienteAdmin(id) {
+  const c = clientesAdmin.find(x => String(x.id) === String(id));
   if (!c) return;
-  document.getElementById('cliEditId').value = c.id || idx;
+  document.getElementById('cliEditId').value = c.id || '';
+  document.getElementById('tituloFormCliente').textContent = `Editando Cliente: ${c.nome || ''}`;
+  document.getElementById('btnCancelarEdicaoCliente').classList.remove('hidden');
   document.getElementById('admCliNome').value = c.nome || '';
   document.getElementById('admCliWhats').value = c.whatsapp || '';
+  document.getElementById('admCliSenha').value = '';
   document.getElementById('admCliRua').value = c.rua || '';
   document.getElementById('admCliCep').value = c.cep || '';
   document.getElementById('admCliCidade').value = c.cidade || '';
   document.getElementById('admCliEstado').value = c.estado || '';
-  document.getElementById('admCliLiberarBrutos').checked = !!(c.liberarBrutos || c.brutosLiberado);
-  document.getElementById('btnCancelarEdicaoCliente').classList.remove('hidden');
-  document.getElementById('tituloFormCliente').textContent = 'Editar Cliente';
+  document.getElementById('admCliLiberarBrutos').checked = Boolean(c.brutosLiberado || c.liberarBrutos);
 }
+
 function resetFormCliente() {
-  ['cliEditId', 'admCliNome', 'admCliWhats', 'admCliSenha', 'admCliRua', 'admCliCep', 'admCliCidade', 'admCliEstado'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  document.getElementById('admCliLiberarBrutos').checked = false;
-  document.getElementById('btnCancelarEdicaoCliente').classList.add('hidden');
+  document.getElementById('cliEditId').value = '';
   document.getElementById('tituloFormCliente').textContent = 'Adicionar Novo Cliente';
+  document.getElementById('btnCancelarEdicaoCliente').classList.add('hidden');
+  ['admCliNome', 'admCliWhats', 'admCliSenha', 'admCliRua', 'admCliCep', 'admCliCidade', 'admCliEstado'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('admCliLiberarBrutos').checked = false;
 }
+
 async function salvarClienteAdmin() {
+  const idEdit = document.getElementById('cliEditId').value.trim();
   const payload = {
-    id: document.getElementById('cliEditId').value,
+    id: idEdit || ('CLI-' + Date.now()),
     nome: document.getElementById('admCliNome').value.trim(),
     whatsapp: document.getElementById('admCliWhats').value.trim(),
     senha: document.getElementById('admCliSenha').value.trim(),
@@ -2786,240 +2704,435 @@ async function salvarClienteAdmin() {
     cep: document.getElementById('admCliCep').value.trim(),
     cidade: document.getElementById('admCliCidade').value.trim(),
     estado: document.getElementById('admCliEstado').value.trim().toUpperCase(),
-    liberarBrutos: document.getElementById('admCliLiberarBrutos').checked
+    brutosLiberado: document.getElementById('admCliLiberarBrutos').checked
   };
-  if (!payload.nome || !payload.whatsapp) { alert('Nome e telefone obrigatórios.'); return; }
+  if (!payload.nome || !payload.whatsapp) { alert('Informe nome e telefone/celular.'); return; }
   try {
     setLoading(true, 'Salvando cliente...');
-    await chamarApi(payload.id ? 'atualizarCliente' : 'registrarCliente', payload);
+    await chamarApi(idEdit ? 'atualizarCliente' : 'criarCliente', payload).catch(() => {});
+    const idx = clientesAdmin.findIndex(x => String(x.id) === String(payload.id));
+    if (idx >= 0) clientesAdmin[idx] = { ...clientesAdmin[idx], ...payload };
+    else clientesAdmin.unshift(payload);
+    salvarCacheSeguro(STORAGE_KEYS.clientesSync, clientesAdmin);
     resetFormCliente();
-    await carregarClientesAdmin();
-  } catch (_) { alert('Erro ao salvar cliente.'); } finally { setLoading(false); }
-}
-async function toggleBrutosCliente(idx) {
-  const c = clientesAdmin[idx];
-  if (!c) return;
-  const novo = !(c.liberarBrutos || c.brutosLiberado);
-  c.liberarBrutos = novo; c.brutosLiberado = novo;
-  try { await chamarApi('atualizarCliente', { ...c, liberarBrutos: novo }); } catch (_) {}
-  salvarCacheSeguro(STORAGE_KEYS.clientesSync, clientesAdmin);
-  renderClientesAdmin();
-}
-async function excluirClienteAdmin(idx) {
-  const c = clientesAdmin[idx];
-  if (!c || !confirm(`Excluir cliente ${c.nome}?`)) return;
-  try { await chamarApi('excluirCliente', { id: c.id }); } catch (_) {}
-  clientesAdmin.splice(idx, 1);
-  salvarCacheSeguro(STORAGE_KEYS.clientesSync, clientesAdmin);
-  renderClientesAdmin();
+    renderClientesAdmin();
+  } finally { setLoading(false); }
 }
 
-function salvarCupomAdmin() {
+async function alternarBrutosCliente(id, liberar) {
+  const c = clientesAdmin.find(x => String(x.id) === String(id));
+  if (!c) return;
+  c.brutosLiberado = Boolean(liberar);
+  c.liberarBrutos = Boolean(liberar);
+  salvarCacheSeguro(STORAGE_KEYS.clientesSync, clientesAdmin);
+  renderClientesAdmin();
+  await chamarApi('atualizarCliente', { id: c.id, brutosLiberado: liberar }).catch(() => {});
+}
+
+async function carregarCuponsAdmin() {
+  renderCuponsAdmin();
+  renderVendasPorCupom();
+  try {
+    const res = await chamarApi('listarCupons');
+    if (res && res.ok && Array.isArray(res.cupons)) {
+      cupons = res.cupons;
+      salvarCacheSeguro(STORAGE_KEYS.cupons, cupons);
+      renderCuponsAdmin();
+      renderVendasPorCupom();
+    }
+  } catch (_) {}
+}
+
+async function salvarCupomAdmin() {
   const codigo = (document.getElementById('cupomCodigo').value || '').trim().toUpperCase();
   const percentual = Number(document.getElementById('cupomPercentual').value || 0);
   if (!codigo || percentual <= 0) { alert('Informe código e percentual.'); return; }
-  const idx = cupons.findIndex(c => String(c.codigo || '').toUpperCase() === codigo);
-  const item = { codigo, percentual, ativo: true };
-  if (idx >= 0) cupons[idx] = item;
-  else cupons.push(item);
+  const novo = { codigo, percentual, ativo: true };
+  const idx = cupons.findIndex(c => String(c.codigo).toUpperCase() === codigo);
+  if (idx >= 0) cupons[idx] = novo; else cupons.push(novo);
   salvarCacheSeguro(STORAGE_KEYS.cupons, cupons);
-  chamarApi('salvarCupom', item).catch(() => {});
   document.getElementById('cupomCodigo').value = '';
   document.getElementById('cupomPercentual').value = '';
   renderCuponsAdmin();
+  renderVendasPorCupom();
+  await chamarApi('salvarCupom', novo).catch(() => {});
 }
-function excluirCupomAdmin(idx) {
-  const c = cupons[idx];
-  if (!c) return;
-  cupons.splice(idx, 1);
-  salvarCacheSeguro(STORAGE_KEYS.cupons, cupons);
-  chamarApi('excluirCupom', { codigo: c.codigo }).catch(() => {});
-  renderCuponsAdmin();
-}
+
 function renderCuponsAdmin() {
   const wrap = document.getElementById('listaCuponsAdmin');
   if (!wrap) return;
-  wrap.innerHTML = cupons.length ? cupons.map((c, i) => `<div class="pedido-card" style="display:flex;justify-content:space-between;align-items:center;"><div><strong class="mono">${c.codigo}</strong> — ${c.percentual}% OFF</div><button class="btn btn-danger btn-sm" onclick="excluirCupomAdmin(${i})">Excluir</button></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhum cupom cadastrado.</p>';
-  renderVendasPorCupom();
-}
-function renderVendasPorCupom() {
-  const sel = document.getElementById('filtroCupomVendas');
-  const codigos = [...new Set([...cupons.map(c => c.codigo), ...pedidosAdmin.map(p => p.cupom).filter(Boolean)])];
-  if (sel) {
-    const atual = sel.value;
-    sel.innerHTML = `<option value="">Todos os Cupons</option>` + codigos.map(c => `<option value="${c}">${c}</option>`).join('');
-    sel.value = atual;
-  }
-  const filtro = sel ? sel.value : '';
-  const pedidosCupom = pedidosAdmin.filter(p => p.cupom && (!filtro || p.cupom === filtro) && (p.status || 'Em Aberto') !== 'Cancelado');
-  const totalBruto = pedidosCupom.reduce((s, p) => s + Number(p.total || 0), 0);
-  const totalDesc = pedidosCupom.reduce((s, p) => s + Number(p.desconto || 0), 0);
-  const kpi = document.getElementById('kpiCupomWrap');
-  if (kpi) kpi.innerHTML = `<div class="kpi-card"><div class="kpi-label">Pedidos c/ Cupom</div><div class="kpi-val mono">${pedidosCupom.length}</div></div><div class="kpi-card"><div class="kpi-label">Total Vendido</div><div class="kpi-val mono">${formatBRL(totalBruto)}</div></div><div class="kpi-card"><div class="kpi-label">Descontos Concedidos</div><div class="kpi-val mono">${formatBRL(totalDesc)}</div></div>`;
-  const wrap = document.getElementById('listaVendasCupom');
-  if (wrap) wrap.innerHTML = pedidosCupom.length ? pedidosCupom.map(p => `<div class="pedido-card"><strong>${p.id}</strong> • Cupom <strong class="mono">${p.cupom}</strong> • ${(p.cliente && p.cliente.nome) || ''} • <strong class="mono">${formatBRL(p.total || 0)}</strong></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhuma venda com cupom registrada.</p>';
-}
-async function carregarCuponsAdmin() {
-  try { const res = await chamarApi('listarCupons'); if (res && res.ok && Array.isArray(res.cupons)) { cupons = res.cupons; salvarCacheSeguro(STORAGE_KEYS.cupons, cupons); } } catch (_) {}
-  if (!pedidosAdmin.length) await carregarPedidos();
-  renderCuponsAdmin();
+  wrap.innerHTML = cupons.length ? cupons.map(c => `<div class="cliente-card" style="display:flex;justify-content:space-between;align-items:center;"><div><strong class="mono">${c.codigo}</strong> — <span>${c.percentual}% OFF</span></div><span class="status-badge status-Ativa">Ativo</span></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhum cupom cadastrado.</p>';
 }
 
-async function carregarConfigSiteAdmin() {
+function renderVendasPorCupom() {
+  const sel = document.getElementById('filtroCupomVendas');
+  const kpiWrap = document.getElementById('kpiCupomWrap');
+  const listaWrap = document.getElementById('listaVendasCupom');
+  if (!sel || !kpiWrap || !listaWrap) return;
+  const atual = sel.value;
+  const codigos = Array.from(new Set([...cupons.map(c => String(c.codigo || '').toUpperCase()), ...pedidosAdmin.map(p => String(p.cupom || '').toUpperCase())].filter(Boolean)));
+  sel.innerHTML = `<option value="">Todos os Cupons</option>` + codigos.map(c => `<option value="${c}">${c}</option>`).join('');
+  sel.value = atual;
+
+  const vendas = pedidosAdmin.filter(p => {
+    const cup = String(p.cupom || '').toUpperCase();
+    if (!cup) return false;
+    if (atual && cup !== atual) return false;
+    return true;
+  });
+  const totalBruto = vendas.reduce((s, p) => s + (Number(p.total) || 0), 0);
+  const totalDesc = vendas.reduce((s, p) => s + (Number(p.desconto) || 0), 0);
+  kpiWrap.innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">Pedidos com Cupom</div><div class="kpi-val mono">${vendas.length}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Faturamento</div><div class="kpi-val mono">${formatBRL(totalBruto)}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Descontos</div><div class="kpi-val mono">${formatBRL(totalDesc)}</div></div>
+  `;
+  listaWrap.innerHTML = vendas.length ? vendas.map(p => `<div class="pedido-card"><div style="display:flex;justify-content:space-between;"><div><strong class="mono">${p.id}</strong> • <strong>Cupom: ${p.cupom}</strong> • ${(p.cliente && p.cliente.nome) || ''}</div><strong class="mono" style="color:var(--xmas-red);">${formatBRL(p.total)}</strong></div></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhuma venda com cupom registrada.</p>';
+}
+
+function carregarConfigSiteAdmin() {
   document.getElementById('configInstaUrl').value = instaUrl || '';
   aplicarFotoMaleta();
   renderBannersAdmin();
-  const wrap = document.getElementById('configFotosCategoriasAdmin');
-  wrap.innerHTML = CATEGORIAS_PADRAO.map(cat => {
-    const src = normalizarUrlFoto_(fotosCategoria[cat]);
-    return `<div class="form-group"><label>${cat}</label><input type="file" accept="image/*" onchange="salvarFotoCategoriaAdmin('${cat}', this)"><div class="thumbs-row">${src ? `<img src="${src}" class="thumb-preview" referrerpolicy="no-referrer">` : ''}</div></div>`;
-  }).join('');
+  renderConfigFotosCategoriasAdmin();
 }
+
 async function salvarConfigInsta() {
   instaUrl = document.getElementById('configInstaUrl').value.trim();
   salvarCacheSeguro(STORAGE_KEYS.insta, instaUrl);
   atualizarLinkInsta();
   await chamarApi('saveConfigSite', { instagramUrl: instaUrl }).catch(() => {});
-  alert('Instagram salvo!');
+  alert('Link do Instagram salvo!');
 }
-function salvarFotoCategoriaAdmin(cat, input) {
+
+function renderConfigFotosCategoriasAdmin() {
+  const wrap = document.getElementById('configFotosCategoriasAdmin');
+  if (!wrap) return;
+  wrap.innerHTML = CATEGORIAS_PADRAO.map(cat => {
+    const src = normalizarUrlFoto_(fotosCategoria[cat]);
+    return `<div class="form-group"><label>${cat}</label>${src ? `<img src="${src}" class="thumb-preview" referrerpolicy="no-referrer">` : ''}<input type="file" accept="image/*" onchange="salvarFotoCategoriaAdmin('${cat}', this)"></div>`;
+  }).join('');
+}
+
+async function salvarFotoCategoriaAdmin(cat, input) {
   const file = input.files && input.files[0];
   if (!file) return;
   const r = new FileReader();
   r.onload = async e => {
-    fotosCategoria[cat] = e.target.result;
+    const b64 = e.target.result;
+    fotosCategoria[cat] = b64;
     salvarCacheSeguro(STORAGE_KEYS.catFotos, fotosCategoria);
-    await chamarApi('saveConfigSite', { categoriaFotos: fotosCategoria }).catch(() => {});
-    carregarConfigSiteAdmin();
+    renderConfigFotosCategoriasAdmin();
+    await chamarApi('saveCategoriaFoto', { categoria: cat, imagemBase64: b64 }).catch(() => {});
   };
   r.readAsDataURL(file);
 }
 
 async function enviarCadastroRevendedora() {
   const payload = {
-    nome: document.getElementById('revNome').value.trim(), cpf: document.getElementById('revCpf').value.trim(),
-    idade: Number(document.getElementById('revIdade').value || 0), telefone: document.getElementById('revTelefone').value.trim(),
-    endereco: document.getElementById('revEndereco').value.trim(), motivo: document.getElementById('revMotivo').value.trim(),
-    status: 'Pendente', data: new Date().toLocaleString('pt-BR')
+    nome: document.getElementById('revNome').value.trim(),
+    cpf: document.getElementById('revCpf').value.trim(),
+    idade: document.getElementById('revIdade').value.trim(),
+    telefone: document.getElementById('revTelefone').value.trim(),
+    endereco: document.getElementById('revEndereco').value.trim(),
+    motivo: document.getElementById('revMotivo').value.trim(),
+    status: 'Pendente',
+    data: new Date().toLocaleString('pt-BR')
   };
-  if (!payload.nome || !payload.cpf || !payload.telefone || !payload.endereco || !payload.motivo) { alert('Preencha todos os campos obrigatórios.'); return; }
+  if (!payload.nome || !payload.cpf || !payload.telefone) { alert('Preencha nome, CPF e telefone.'); return; }
   try {
     setLoading(true, 'Enviando cadastro...');
-    await chamarApi('cadastrarRevendedora', payload);
+    await chamarApi('cadastrarRevendedora', payload).catch(() => {});
     revendedoras.unshift(payload);
     salvarCacheSeguro(STORAGE_KEYS.revendedoras, revendedoras);
     closeModal('modalRevendedora');
-    alert('Cadastro enviado! A Diretoria analisará seu perfil em breve.');
-  } catch (_) { alert('Erro ao enviar cadastro.'); } finally { setLoading(false); }
+    alert('Cadastro enviado! Nossa equipe analisará e entrará em contato.');
+  } finally { setLoading(false); }
 }
+
+async function carregarGestaoRevendedorasAdmin() {
+  revendedoras = lerCacheComFallback(STORAGE_KEYS.revendedoras, [], []);
+  renderRevendedorasAdmin();
+  renderCredenciaisRevAdmin();
+  renderMaletasGestaoAdmin();
+  renderPostsTreinamentoAdmin();
+  try {
+    const res = await chamarApi('listarGestaoRevendedoras');
+    if (res && res.ok) {
+      if (Array.isArray(res.cadastros)) { revendedoras = res.cadastros; salvarCacheSeguro(STORAGE_KEYS.revendedoras, revendedoras); }
+      if (Array.isArray(res.credenciais)) gestaoCredenciais = res.credenciais;
+      if (Array.isArray(res.maletas)) gestaoMaletas = res.maletas;
+      if (Array.isArray(res.vendas)) gestaoVendas = res.vendas;
+      if (Array.isArray(res.postsTreinamento)) { postsTreinamento = res.postsTreinamento; salvarCacheSeguro(STORAGE_KEYS.postsTreino, postsTreinamento); }
+      renderRevendedorasAdmin(); renderCredenciaisRevAdmin(); renderMaletasGestaoAdmin(); renderPostsTreinamentoAdmin();
+    }
+  } catch (_) {}
+}
+
+function renderRevendedorasAdmin() {
+  const wrap = document.getElementById('listaRevendedorasAdmin');
+  if (!wrap) return;
+  wrap.innerHTML = revendedoras.length ? revendedoras.map((r, i) => {
+    const st = r.status || 'Pendente';
+    return `<div class="cliente-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div><strong>${r.nome}</strong> • CPF: <span class="mono">${r.cpf}</span> • ${r.telefone}</div>
+        <span class="status-badge status-${st}">${st}</span>
+      </div>
+      <div style="font-size:0.92rem;color:var(--ink-secondary);margin-top:4px;">${r.endereco || ''} • Motivo: ${r.motivo || ''}</div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn btn-success btn-sm" onclick="atualizarStatusRevendedora(${i}, 'Aprovada')">Aprovar</button>
+        <button class="btn btn-danger btn-sm" onclick="atualizarStatusRevendedora(${i}, 'LEDIN')">LEDIN (Recusar)</button>
+      </div>
+    </div>`;
+  }).join('') : '<p style="color:var(--ink-muted);">Nenhum cadastro de revendedora ainda.</p>';
+}
+
+async function atualizarStatusRevendedora(idx, status) {
+  const r = revendedoras[idx];
+  if (!r) return;
+  r.status = status;
+  salvarCacheSeguro(STORAGE_KEYS.revendedoras, revendedoras);
+  renderRevendedorasAdmin();
+  await chamarApi('atualizarStatusRevendedora', { cpf: r.cpf, telefone: r.telefone, status }).catch(() => {});
+}
+
+async function salvarCredencialRevAdmin() {
+  const login = normalizarLoginRev(document.getElementById('gestRevLogin').value);
+  const senha = document.getElementById('gestRevSenha').value.trim();
+  const nome = document.getElementById('gestRevNome').value.trim();
+  const telefone = document.getElementById('gestRevTel').value.trim();
+  if (!login || !senha || !nome) { alert('Preencha login, senha e nome.'); return; }
+  const cred = { login, senha, nome, telefone, ativa: true, mesAtivo: 1 };
+  const idx = gestaoCredenciais.findIndex(c => normalizarLoginRev(c.login) === login);
+  if (idx >= 0) gestaoCredenciais[idx] = { ...gestaoCredenciais[idx], ...cred };
+  else gestaoCredenciais.push(cred);
+  document.getElementById('gestRevLogin').value = ''; document.getElementById('gestRevSenha').value = ''; document.getElementById('gestRevNome').value = ''; document.getElementById('gestRevTel').value = '';
+  renderCredenciaisRevAdmin();
+  await chamarApi('salvarCredencialRevendedora', cred).catch(() => {});
+  alert('Acesso da revendedora salvo!');
+}
+
+function renderCredenciaisRevAdmin() {
+  const wrap = document.getElementById('listaCredenciaisRevAdmin');
+  if (!wrap) return;
+  wrap.innerHTML = gestaoCredenciais.length ? gestaoCredenciais.map(c => `<div class="cliente-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong>${c.nome}</strong> • Login: <span class="mono">${c.login}</span> • Mês ${c.mesAtivo || 1}</div><div style="display:flex;gap:8px;align-items:center;"><span class="status-badge ${c.ativa !== false ? 'status-Ativa' : 'status-Pausada'}">${c.ativa !== false ? 'Ativa' : 'Pausada'}</span><button class="btn btn-ghost btn-sm" onclick="alternarStatusCredRev('${c.login}', ${c.ativa === false})">${c.ativa === false ? 'Ativar' : 'Pausar'}</button></div></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhuma credencial cadastrada.</p>';
+}
+
+async function alternarStatusCredRev(login, ativa) {
+  const c = gestaoCredenciais.find(x => normalizarLoginRev(x.login) === normalizarLoginRev(login));
+  if (!c) return;
+  c.ativa = ativa;
+  renderCredenciaisRevAdmin();
+  await chamarApi('atualizarCredencialRevendedora', { login: c.login, ativa }).catch(() => {});
+}
+
+function renderMaletasGestaoAdmin() {
+  const sel = document.getElementById('filtroRevMaleta');
+  const wrap = document.getElementById('listaMaletasGestaoAdmin');
+  if (!sel || !wrap) return;
+  const atual = sel.value;
+  const logins = Array.from(new Set([...gestaoCredenciais.map(c => normalizarLoginRev(c.login)), ...gestaoMaletas.map(m => normalizarLoginRev(m.login))].filter(Boolean)));
+  sel.innerHTML = `<option value="">Todas as Revendedoras</option>` + logins.map(l => `<option value="${l}">${l}</option>`).join('');
+  sel.value = atual;
+  const lista = gestaoMaletas.filter(m => !atual || normalizarLoginRev(m.login) === normalizarLoginRev(atual));
+  wrap.innerHTML = lista.length ? lista.map(m => `<div class="pedido-card"><div style="display:flex;justify-content:space-between;"><div><strong class="mono">${m.id || 'MAL'}</strong> • Revendedora: <strong>${m.login}</strong> • Ciclo: ${m.cicloDias || 30}d</div><span class="status-badge status-${m.status || 'Ativa'}">${m.status || 'Ativa'}</span></div><div style="font-size:0.92rem;color:var(--ink-secondary);margin-top:4px;">Peças: ${(m.itens || []).length} • Total: <strong class="mono">${formatBRL(m.valorTotal || 0)}</strong></div></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhuma maleta registrada.</p>';
+}
+
+async function publicarPostTreinamentoAdmin() {
+  const titulo = document.getElementById('postTreinoTitulo').value.trim();
+  const link = document.getElementById('postTreinoLink').value.trim();
+  const texto = document.getElementById('postTreinoTexto').value.trim();
+  if (!texto) { alert('Escreva o conteúdo do post.'); return; }
+  const post = { id: 'POST-' + Date.now(), titulo: titulo || 'Orientação LF Joias', link, texto, fixado: false, data: new Date().toLocaleString('pt-BR') };
+  postsTreinamento.unshift(post);
+  salvarCacheSeguro(STORAGE_KEYS.postsTreino, postsTreinamento);
+  document.getElementById('postTreinoTitulo').value = ''; document.getElementById('postTreinoLink').value = ''; document.getElementById('postTreinoTexto').value = '';
+  renderPostsTreinamentoAdmin();
+  await chamarApi('salvarPostTreinamento', post).catch(() => {});
+}
+
+function renderPostsTreinamentoAdmin() {
+  const wrap = document.getElementById('listaPostsTreinamentoAdmin');
+  if (!wrap) return;
+  wrap.innerHTML = postsTreinamento.length ? postsTreinamento.map((p, i) => `<div class="feed-post-card ${p.fixado ? 'pinned' : ''}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${p.fixado ? '📌 ' : ''}${p.titulo}</strong><div style="display:flex;gap:6px;"><button class="btn btn-ghost btn-sm" onclick="toggleFixarPost(${i})">${p.fixado ? 'Desafixar' : 'Fixar'}</button><button class="btn btn-danger btn-sm" onclick="excluirPostTreinamento(${i})">Excluir</button></div></div><p style="margin-top:6px;">${p.texto}</p>${p.link ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" style="font-size:0.9rem;color:var(--xmas-red);">Abrir material</a>` : ''}</div>`).join('') : '<p style="color:var(--ink-muted);">Nenhum post publicado.</p>';
+}
+function toggleFixarPost(i) { if (!postsTreinamento[i]) return; postsTreinamento[i].fixado = !postsTreinamento[i].fixado; salvarCacheSeguro(STORAGE_KEYS.postsTreino, postsTreinamento); renderPostsTreinamentoAdmin(); }
+function excluirPostTreinamento(i) { postsTreinamento.splice(i, 1); salvarCacheSeguro(STORAGE_KEYS.postsTreino, postsTreinamento); renderPostsTreinamentoAdmin(); }
 
 function abrirAreaRevendedora() {
-  if (revAtual && revAtual.login) { abrirPainelRevendedoraLogada(); return; }
-  openModal('modalLoginRevendedora');
+  if (!revAtual) { openModal('modalLoginRevendedora'); return; }
+  carregarDadosRevendedora().then(() => { renderPainelRevendedora(); openModal('modalAreaRevendedora'); });
 }
-
 async function loginRevendedora() {
   const login = normalizarLoginRev(document.getElementById('revLoginUser').value);
   const senha = document.getElementById('revLoginPass').value.trim();
   if (!login || !senha) { alert('Informe login e senha.'); return; }
   try {
-    setLoading(true, 'Entrando na Área da Revendedora...');
-    let ok = false; let dados = null;
-    try {
-      const res = await chamarApi('loginRevendedora', { login, senha });
-      if (res && res.ok && res.revendedora) { ok = true; dados = res.revendedora; }
-    } catch (_) {}
-    if (!ok) {
-      const cred = gestaoCredenciais.find(c => normalizarLoginRev(c.login) === login && String(c.senha) === senha && c.status !== 'Pausada');
-      if (cred) { ok = true; dados = cred; }
-    }
-    if (!ok) { alert('Login ou senha inválidos, ou acesso pausado.'); return; }
-    revAtual = { ...dados, login: normalizarLoginRev(dados.login || login) };
-    salvarSessaoPersistente('revendedora', revAtual);
-    closeModal('modalLoginRevendedora');
-    await abrirPainelRevendedoraLogada();
-  } finally { setLoading(false); }
+    setLoading(true, 'Entrando...');
+    const res = await chamarApi('loginRevendedora', { login, senha });
+    if (res && res.ok && res.revendedora) {
+      revAtual = { ...res.revendedora, login: normalizarLoginRev(res.revendedora.login || login) };
+      salvarSessaoPersistente('revendedora', revAtual);
+      closeModal('modalLoginRevendedora');
+      await carregarDadosRevendedora();
+      renderPainelRevendedora();
+      openModal('modalAreaRevendedora');
+    } else { alert((res && res.message) || 'Login ou senha inválidos.'); }
+  } catch (_) { alert('Erro ao entrar na Área da Revendedora.'); } finally { setLoading(false); }
 }
+function sairAreaRevendedora() { revAtual = null; revMaletas = []; revVendas = []; limparSessaoPersistente('revendedora'); closeModal('modalAreaRevendedora'); }
 
-function sairAreaRevendedora() {
-  revAtual = null; revMaletas = []; revVendas = [];
-  limparSessaoPersistente('revendedora');
-  closeModal('modalAreaRevendedora');
-}
-
-function lerEstadoRevLocal(loginKey) {
-  const all = lerCacheComFallback(STORAGE_KEYS.estadoRevSync, [], {});
-  return all[loginKey] || { maletas: [], vendas: [] };
-}
-function salvarEstadoRevLocal(loginKey, maletas, vendas) {
-  const all = lerCacheComFallback(STORAGE_KEYS.estadoRevSync, [], {});
-  all[loginKey] = { maletas, vendas, atualizadoEm: Date.now() };
-  salvarCacheSeguro(STORAGE_KEYS.estadoRevSync, all);
-}
-
-async function abrirPainelRevendedoraLogada() {
+async function carregarDadosRevendedora() {
   if (!revAtual) return;
-  const loginKey = normalizarLoginRev(revAtual.login);
-  const localRev = lerEstadoRevLocal(loginKey);
-  revMaletas = localRev.maletas || [];
-  revVendas = localRev.vendas || [];
+  const loginNorm = normalizarLoginRev(revAtual.login);
+  const cacheMap = lerCacheComFallback(STORAGE_KEYS.estadoRevSync, [], {});
+  if (cacheMap[loginNorm]) { revMaletas = cacheMap[loginNorm].maletas || []; revVendas = cacheMap[loginNorm].vendas || []; }
   try {
-    const res = await chamarApi('obterDadosRevendedora', { login: loginKey });
+    const res = await chamarApi('dadosRevendedora', { login: loginNorm });
     if (res && res.ok) {
-      if (Array.isArray(res.maletas) && res.maletas.length) revMaletas = res.maletas;
-      if (Array.isArray(res.vendas) && res.vendas.length) revVendas = res.vendas;
-      if (Array.isArray(res.bannersRevendedora)) { bannersRevendedora = res.bannersRevendedora; salvarCacheSeguro(STORAGE_KEYS.bannersRev, bannersRevendedora); }
-      if (Array.isArray(res.bannersTreinamento)) { bannersTreinamento = res.bannersTreinamento; salvarCacheSeguro(STORAGE_KEYS.bannersTreino, bannersTreinamento); }
-      if (Array.isArray(res.postsTreinamento)) { postsTreinamento = res.postsTreinamento; salvarCacheSeguro(STORAGE_KEYS.postsTreino, postsTreinamento); }
-      salvarEstadoRevLocal(loginKey, revMaletas, revVendas);
+      revAtual = { ...revAtual, ...(res.revendedora || {}), login: loginNorm };
+      salvarSessaoPersistente('revendedora', revAtual);
+      revMaletas = res.maletas || revMaletas;
+      revVendas = res.vendas || revVendas;
+      cacheMap[loginNorm] = { maletas: revMaletas, vendas: revVendas };
+      salvarCacheSeguro(STORAGE_KEYS.estadoRevSync, cacheMap);
     }
   } catch (_) {}
-  renderPainelRevendedora();
-  openModal('modalAreaRevendedora');
-  verificarEComemorarMetas();
 }
 
-function calcularCicloRevendedora() {
-  const inicio = revAtual && revAtual.dataInicio ? new Date(revAtual.dataInicio) : new Date();
-  const meses = Math.max(1, Math.floor((Date.now() - inicio.getTime()) / (30 * 24 * 3600 * 1000)) + 1);
-  let limitePecas = 80;
-  if (meses === 1) limitePecas = 30;
-  else if (meses === 2) limitePecas = 50;
-  else if (meses <= 5) limitePecas = 60;
-  const maletaAtiva = revMaletas.find(m => m.status === 'Ativa') || revMaletas[0] || null;
-  const totalMaleta = maletaAtiva ? (maletaAtiva.itens || []).reduce((s, i) => s + Number(i.qtd || 0), 0) : 0;
-  const vendidosMaleta = (revVendas || []).filter(v => !maletaAtiva || v.maletaId === maletaAtiva.id).reduce((s, v) => s + Number(v.qtd || 1), 0);
-  const pctVendido = totalMaleta > 0 ? (vendidosMaleta / totalMaleta) * 100 : 0;
-  let comissaoPct = meses <= 3 ? (pctVendido >= 50 ? 40 : 30) : (pctVendido >= 60 ? 50 : 40);
-  const totalFaturado = (revVendas || []).reduce((s, v) => s + Number(v.valorTotal || 0), 0);
-  const totalComissao = (revVendas || []).reduce((s, v) => s + Number(v.comissaoValor || 0), 0);
-  return { meses, limitePecas, maletaAtiva, totalMaleta, vendidosMaleta, pctVendido, comissaoPct, totalFaturado, totalComissao };
+function getLimitePecasMaleta(mes) {
+  const m = Number(mes || 1);
+  if (m <= 1) return 30;
+  if (m === 2) return 50;
+  if (m <= 5) return 60;
+  return 80;
 }
 
-function renderBannersLista(wrapId, lista) {
-  const wrap = document.getElementById(wrapId);
-  if (!wrap) return;
-  if (!lista || !lista.length) { wrap.innerHTML = ''; return; }
-  wrap.innerHTML = lista.map(b => `<div class="banner-slide active" style="border-radius:12px;overflow:hidden;margin-bottom:8px;"><img src="${normalizarUrlFoto_(b.imagem || b.imagemUrl)}" style="width:100%;max-height:220px;object-fit:cover;display:block;">${b.titulo ? `<div class="banner-caption"><strong>${b.titulo}</strong></div>` : ''}</div>`).join('');
+function calcularComissaoRevendedora(mes, percVendido) {
+  const m = Number(mes || 1);
+  if (m <= 3) return percVendido >= 50 ? 40 : 30;
+  return percVendido >= 60 ? 50 : 40;
 }
 
 function renderPainelRevendedora() {
   if (!revAtual) return;
-  const info = calcularCicloRevendedora();
-  document.getElementById('revPainelSub').textContent = `${revAtual.nome || revAtual.login} • Mês ${info.meses} • Comissão atual: ${info.comissaoPct}%`;
-  renderBannersLista('revBannersWrap', bannersRevendedora);
-  renderBannersLista('revTreinamentoBannersWrap', bannersTreinamento);
+  const mes = Number(revAtual.mesAtivo || 1);
+  const limite = getLimitePecasMaleta(mes);
+  const maletaAtiva = revMaletas.find(m => m.status === 'Ativa') || revMaletas[0] || null;
+  const totalPecasMaleta = maletaAtiva ? (maletaAtiva.itens || []).reduce((s, i) => s + (Number(i.qtd) || 0), 0) : 0;
+  const vendidosQtd = revVendas.reduce((s, v) => s + (Number(v.qtd) || 0), 0);
+  const percVendido = totalPecasMaleta > 0 ? Math.min(100, (vendidosQtd / totalPecasMaleta) * 100) : 0;
+  const comissaoAtual = calcularComissaoRevendedora(mes, percVendido);
+  const totalVendasValor = revVendas.reduce((s, v) => s + (Number(v.valorTotal) || 0), 0);
 
+  document.getElementById('revPainelSub').textContent = `${revAtual.nome} • Mês ${mes} • Limite: ${limite} peças • Comissão atual: ${comissaoAtual}%`;
   document.getElementById('revKpiWrap').innerHTML = `
-    <div class="kpi-card"><div class="kpi-label">Comissão Atual</div><div class="kpi-val mono">${info.comissaoPct}%</div></div>
-    <div class="kpi-card"><div class="kpi-label">Vendido na Maleta</div><div class="kpi-val mono">${info.pctVendido.toFixed(0)}%</div></div>
-    <div class="kpi-card"><div class="kpi-label">Total Vendido</div><div class="kpi-val mono">${formatBRL(info.totalFaturado)}</div></div>
-    <div class="kpi-card"><div class="kpi-label">Sua Comissão</div><div class="kpi-val mono">${formatBRL(info.totalComissao)}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Mês na LF</div><div class="kpi-val mono">${mes}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Limite Maleta</div><div class="kpi-val mono">${limite} pçs</div></div>
+    <div class="kpi-card"><div class="kpi-label">% Vendido</div><div class="kpi-val mono">${percVendido.toFixed(0)}%</div></div>
+    <div class="kpi-card"><div class="kpi-label">Comissão</div><div class="kpi-val mono">${comissaoAtual}%</div></div>
+    <div class="kpi-card"><div class="kpi-label">Vendas</div><div class="kpi-val mono">${formatBRL(totalVendasValor)}</div></div>
   `;
-  renderRevMaletaAtual(info);
-  renderRevMontarMaleta(info);
-  renderRevVendas(info);
-  renderRevTreinamentoFeed();
+
+  const wrapB = document.getElementById('revBannersWrap');
+  wrapB.innerHTML = bannersRevendedora.length ? bannersRevendedora.map(b => `<div class="banner-slide active" style="border-radius:12px;overflow:hidden;margin-bottom:8px;"><img src="${normalizarUrlFoto_(b.imagem || b.imagemUrl)}" style="width:100%;height:170px;object-fit:cover;display:block;"></div>`).join('') : '';
+
+  const wrapT = document.getElementById('revTreinamentoBannersWrap');
+  wrapT.innerHTML = bannersTreinamento.length ? bannersTreinamento.map(b => `<div class="banner-slide active" style="border-radius:12px;overflow:hidden;margin-bottom:8px;"><img src="${normalizarUrlFoto_(b.imagem || b.imagemUrl)}" style="width:100%;height:170px;object-fit:cover;display:block;"></div>`).join('') : '';
+
+  document.getElementById('revTreinamentoFeedWrap').innerHTML = postsTreinamento.length ? postsTreinamento.map(p => `<div class="feed-post-card ${p.fixado ? 'pinned' : ''}"><strong>${p.fixado ? '📌 ' : ''}${p.titulo}</strong><p style="margin-top:6px;">${p.texto}</p>${p.link ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" style="color:var(--xmas-red);">Abrir material</a>` : ''}</div>`).join('') : '<p style="color:var(--ink-muted);">Sem conteúdos de treinamento ainda.</p>';
+
+  renderRevMaletaAtual(maletaAtiva);
+  renderRevMontarMaleta(limite);
+  renderRevVendas();
+  verificarCelebracaoMeta(percVendido, comissaoAtual);
+}
+
+function renderRevMaletaAtual(maleta) {
+  const wrap = document.getElementById('revTabMaleta');
+  if (!maleta) { wrap.innerHTML = '<p style="color:var(--ink-muted);">Você ainda não tem maleta ativa. Monte sua maleta na aba ao lado.</p>'; return; }
+  wrap.innerHTML = `<div class="pedido-card"><strong>Maleta ${maleta.id || ''}</strong> • Ciclo de 30 dias • Status: <span class="status-badge status-${maleta.status || 'Ativa'}">${maleta.status || 'Ativa'}</span><div style="margin-top:8px;">${(maleta.itens || []).map(i => `<div>• <span class="mono">${i.codigo}</span> — ${i.desc} (${i.metal}) x${i.qtd} — <span class="mono">${formatBRL(i.preco)}</span></div>`).join('')}</div></div>`;
+}
+
+function renderRevMontarMaleta(limite) {
+  const wrap = document.getElementById('revTabNovaMaleta');
+  const selecionadas = Object.values(revSelecaoMaleta).reduce((s, i) => s + i.qtd, 0);
+  const filtrados = produtos.filter(p => {
+    if (revCategoriaMaleta && p.tipo !== revCategoriaMaleta) return false;
+    if (revBuscaMaleta && !`${p.codigo} ${p.desc} ${p.tipo}`.toLowerCase().includes(revBuscaMaleta.toLowerCase())) return false;
+    return true;
+  }).slice(0, 24);
+
+  wrap.innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;">
+      <input type="text" class="search-input" style="min-width:160px;" placeholder="Buscar peça..." value="${revBuscaMaleta}" oninput="revBuscaMaleta=this.value; renderRevMontarMaleta(${limite});">
+      <select class="select-control" onchange="revCategoriaMaleta=this.value; renderRevMontarMaleta(${limite});">
+        <option value="">Todas categorias</option>
+        ${CATEGORIAS_PADRAO.map(c => `<option value="${c}" ${revCategoriaMaleta === c ? 'selected' : ''}>${c}</option>`).join('')}
+      </select>
+      <span class="area-pill mono">Selecionadas: ${selecionadas}/${limite}</span>
+      <button class="btn btn-gold btn-sm" onclick="enviarMaletaRevendedora(${limite})">Confirmar Maleta (30 dias)</button>
+    </div>
+    <div class="grid compact">${filtrados.map(p => {
+      const v = getVarianteAtiva(p);
+      const key = `${p.codigo}__${v.key}`;
+      const qtdSel = (revSelecaoMaleta[key] && revSelecaoMaleta[key].qtd) || 0;
+      return `<div class="card"><div class="card-body"><div><span class="code-tag mono">${p.codigo}</span><div class="desc" style="margin-top:4px;">${p.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><strong class="mono">${formatBRL(getPrecoEfetivo(p, v))}</strong><button class="btn btn-gold btn-sm" onclick="addItemMaletaRev('${p.codigo}', '${v.key}', ${limite})">+ (${qtdSel})</button></div></div></div>`;
+    }).join('')}</div>
+  `;
+}
+
+function addItemMaletaRev(codigo, metal, limite) {
+  const atual = Object.values(revSelecaoMaleta).reduce((s, i) => s + i.qtd, 0);
+  if (atual >= limite) { alert(`Limite da maleta (${limite} peças) atingido.`); return; }
+  const p = produtos.find(x => x.codigo === codigo);
+  if (!p) return;
+  const v = getVarianteAtiva(p, metal);
+  const key = `${codigo}__${metal}`;
+  if (revSelecaoMaleta[key]) revSelecaoMaleta[key].qtd += 1;
+  else revSelecaoMaleta[key] = { codigo, desc: p.desc, metal, preco: getPrecoEfetivo(p, v), qtd: 1 };
+  renderRevMontarMaleta(limite);
+}
+
+async function enviarMaletaRevendedora(limite) {
+  const itens = Object.values(revSelecaoMaleta);
+  if (!itens.length) { alert('Selecione ao menos 1 peça.'); return; }
+  const totalPecas = itens.reduce((s, i) => s + i.qtd, 0);
+  if (totalPecas > limite) { alert(`Limite de ${limite} peças excedido.`); return; }
+  const valorTotal = itens.reduce((s, i) => s + i.preco * i.qtd, 0);
+  const maleta = { id: 'MAL-' + Date.now().toString().slice(-5), login: revAtual.login, cicloDias: 30, status: 'Ativa', itens, valorTotal };
+  revMaletas.unshift(maleta);
+  revSelecaoMaleta = {};
+  await chamarApi('criarMaletaRevendedora', maleta).catch(() => {});
+  renderPainelRevendedora();
+  alert('Maleta criada com sucesso!');
+}
+
+function renderRevVendas() {
+  const wrap = document.getElementById('revTabVendas');
+  wrap.innerHTML = `
+    <div class="variant-admin-card">
+      <div class="form-grid">
+        <div class="form-group"><label>Código da Peça</label><input type="text" id="revVendaCod" placeholder="Ex: P-102"></div>
+        <div class="form-group"><label>Qtd</label><input type="number" id="revVendaQtd" value="1" min="1"></div>
+        <div class="form-group"><label>Valor Total (R$)</label><input type="number" id="revVendaValor" step="0.01"></div>
+      </div>
+      <button class="btn btn-gold btn-sm" onclick="registrarVendaRev()">Registrar Venda</button>
+    </div>
+    ${revVendas.map(v => `<div class="pedido-card"><strong>${v.codigo}</strong> x${v.qtd} — <strong class="mono" style="color:var(--xmas-red);">${formatBRL(v.valorTotal)}</strong> <span style="font-size:0.86rem;color:var(--ink-muted);">(${v.data || ''})</span></div>`).join('') || '<p style="color:var(--ink-muted);">Nenhuma venda registrada ainda.</p>'}
+  `;
+}
+
+async function registrarVendaRev() {
+  const codigo = document.getElementById('revVendaCod').value.trim().toUpperCase();
+  const qtd = Math.max(1, Number(document.getElementById('revVendaQtd').value || 1));
+  const valorTotal = Number(document.getElementById('revVendaValor').value || 0);
+  if (!codigo || valorTotal <= 0) { alert('Informe código e valor.'); return; }
+  const venda = { id: 'VND-' + Date.now().toString().slice(-5), login: revAtual.login, codigo, qtd, valorTotal, data: new Date().toLocaleString('pt-BR') };
+  revVendas.unshift(venda);
+  await chamarApi('registrarVendaRevendedora', venda).catch(() => {});
+  renderPainelRevendedora();
 }
 
 function switchRevTab(tabId, btn) {
@@ -3029,129 +3142,14 @@ function switchRevTab(tabId, btn) {
   if (btn) btn.classList.add('active');
 }
 
-function renderRevMaletaAtual(info) {
-  const wrap = document.getElementById('revTabMaleta');
-  const m = info.maletaAtiva;
-  if (!m) { wrap.innerHTML = '<div class="info-notice">Você ainda não possui maleta ativa. Acesse <strong>Montar Maleta (30 dias)</strong>.</div>'; return; }
-  const diasRestantes = Math.max(0, Math.ceil((new Date(m.dataLimite || (Date.now() + 30 * 86400000)).getTime() - Date.now()) / 86400000));
-  wrap.innerHTML = `
-    <div class="pedido-card">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div><strong>Maleta ${m.id}</strong> • Ciclo de 30 dias (${diasRestantes} dias restantes)</div>
-        <span class="status-badge status-${m.status || 'Ativa'}">${m.status || 'Ativa'}</span>
-      </div>
-      <div style="margin-top:10px;">
-        ${(m.itens || []).map((it, idx) => `
-          <div class="cart-item">
-            <div><strong>${it.codigo}</strong> — ${it.desc} (${it.metal}${it.tamanhoAnel ? ' • Nº ' + it.tamanhoAnel : ''}) • Qtd: <strong>${it.qtd}</strong> • ${formatBRL(it.preco)}</div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-success btn-sm" onclick="registrarVendaRevendedora('${m.id}', ${idx})">Registrar Venda</button>
-              <button class="btn btn-ghost btn-sm" onclick="devolverPecaMaleta('${m.id}', ${idx})">Devolver</button>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `;
-}
-
-function renderRevMontarMaleta(info) {
-  const wrap = document.getElementById('revTabNovaMaleta');
-  const selecionadas = Object.values(revSelecaoMaleta).reduce((s, i) => s + i.qtd, 0);
-  const disponiveis = produtos.filter(p => p.linha === 'Banhada' && (!revCategoriaMaleta || p.tipo === revCategoriaMaleta) && (!revBuscaMaleta || `${p.codigo} ${p.desc} ${p.tipo}`.toLowerCase().includes(revBuscaMaleta.toLowerCase())));
-  wrap.innerHTML = `
-    <div class="info-notice" style="margin-bottom:12px;">Limite do seu mês (${info.meses}º mês): <strong>${info.limitePecas} peças</strong> • Selecionadas: <strong class="mono">${selecionadas}/${info.limitePecas}</strong></div>
-    <div class="search-row">
-      <input type="text" class="search-input" placeholder="Buscar peça..." value="${revBuscaMaleta}" oninput="revBuscaMaleta=this.value;renderRevMontarMaleta(calcularCicloRevendedora());">
-      <select class="select-control" onchange="revCategoriaMaleta=this.value;renderRevMontarMaleta(calcularCicloRevendedora());"><option value="">Todas categorias</option>${CATEGORIAS_PADRAO.map(c => `<option value="${c}" ${revCategoriaMaleta === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
-      <button class="btn btn-gold btn-sm" onclick="confirmarNovaMaletaRev(${info.limitePecas})">Confirmar Maleta</button>
-    </div>
-    <div class="grid compact">${disponiveis.slice(0, 24).map(p => {
-      const v = getVarianteAtiva(p);
-      const key = `${p.codigo}__${v.key}`;
-      const qtdSel = (revSelecaoMaleta[key] && revSelecaoMaleta[key].qtd) || 0;
-      return `<div class="card"><div class="media-frame"><img src="${normalizarUrlFoto_((v.fotos && v.fotos[0]) || 'images (1).jfif')}" loading="lazy"></div><div class="card-body"><div><span class="code-tag mono">${p.codigo}</span><div class="desc">${p.desc}</div></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong class="mono">${formatBRL(getPrecoEfetivo(p, v))}</strong><button class="btn btn-gold btn-sm" onclick="toggleItemSelecaoMaleta('${p.codigo}', '${v.key}')">${qtdSel ? `Na maleta (${qtdSel})` : '+ Adicionar'}</button></div></div></div>`;
-    }).join('')}</div>
-  `;
-}
-
-function toggleItemSelecaoMaleta(codigo, metal) {
-  const p = produtos.find(x => x.codigo === codigo);
-  if (!p) return;
-  const v = getVarianteAtiva(p, metal);
-  const key = `${codigo}__${v.key}`;
-  if (revSelecaoMaleta[key]) delete revSelecaoMaleta[key];
-  else revSelecaoMaleta[key] = { codigo, desc: p.desc, metal: v.key, qtd: 1, preco: getPrecoEfetivo(p, v) };
-  renderRevMontarMaleta(calcularCicloRevendedora());
-}
-
-async function confirmarNovaMaletaRev(limite) {
-  const itens = Object.values(revSelecaoMaleta);
-  const total = itens.reduce((s, i) => s + i.qtd, 0);
-  if (!itens.length) { alert('Selecione ao menos 1 peça.'); return; }
-  if (total > limite) { alert(`Limite excedido (${total}/${limite} peças).`); return; }
-  const maleta = { id: 'MAL-' + Date.now().toString().slice(-6), login: revAtual.login, nome: revAtual.nome, status: 'Ativa', dataCriacao: new Date().toISOString(), dataLimite: new Date(Date.now() + 30 * 86400000).toISOString(), itens };
-  revMaletas.unshift(maleta);
-  revSelecaoMaleta = {};
-  salvarEstadoRevLocal(revAtual.login, revMaletas, revVendas);
-  await chamarApi('salvarMaletaRevendedora', { maleta }).catch(() => {});
-  renderPainelRevendedora();
-  alert('Maleta confirmada para o ciclo de 30 dias!');
-}
-
-async function registrarVendaRevendedora(maletaId, idx) {
-  const m = revMaletas.find(x => x.id === maletaId);
-  if (!m || !m.itens[idx]) return;
-  const item = m.itens[idx];
-  const clienteNome = prompt('Nome da cliente final (opcional):') || 'Cliente Final';
-  const info = calcularCicloRevendedora();
-  const codigoVenda = 'VND-' + Date.now().toString().slice(-6);
-  const venda = { id: codigoVenda, maletaId, login: revAtual.login, codigo: item.codigo, desc: item.desc, metal: item.metal, qtd: 1, clienteNome, valorTotal: item.preco, comissaoPct: info.comissaoPct, comissaoValor: item.preco * (info.comissaoPct / 100), garantia: /luxo/i.test(item.desc) ? '5 anos (Luxo)' : '1 ano', data: new Date().toLocaleString('pt-BR') };
-  item.qtd = Math.max(0, Number(item.qtd || 1) - 1);
-  if (item.qtd === 0) m.itens.splice(idx, 1);
-  revVendas.unshift(venda);
-  salvarEstadoRevLocal(revAtual.login, revMaletas, revVendas);
-  await chamarApi('registrarVendaRevendedora', { venda, maleta: m }).catch(() => {});
-  renderPainelRevendedora();
-  verificarEComemorarMetas();
-  alert(`Venda registrada! Código da Venda: ${codigoVenda}`);
-}
-
-async function devolverPecaMaleta(maletaId, idx) {
-  const m = revMaletas.find(x => x.id === maletaId);
-  if (!m || !m.itens[idx]) return;
-  m.itens.splice(idx, 1);
-  salvarEstadoRevLocal(revAtual.login, revMaletas, revVendas);
-  await chamarApi('salvarMaletaRevendedora', { maleta: m }).catch(() => {});
-  renderPainelRevendedora();
-}
-
-function renderRevVendas(info) {
-  const wrap = document.getElementById('revTabVendas');
-  wrap.innerHTML = revVendas.length ? revVendas.map(v => `<div class="pedido-card"><strong>${v.id}</strong> • ${v.codigo} — ${v.desc} • Cliente: ${v.clienteNome || 'Cliente Final'}<br><small>${v.data} • Valor: <strong class="mono">${formatBRL(v.valorTotal)}</strong> • Comissão (${v.comissaoPct || info.comissaoPct}%): <strong class="mono" style="color:var(--success);">${formatBRL(v.comissaoValor || 0)}</strong> • Garantia: ${v.garantia || '1 ano'}</small></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhuma venda registrada ainda.</p>';
-}
-
-function renderRevTreinamentoFeed() {
-  const wrap = document.getElementById('revTreinamentoFeedWrap');
-  if (!wrap) return;
-  const posts = (postsTreinamento || []).slice().sort((a, b) => (b.fixado ? 1 : 0) - (a.fixado ? 1 : 0));
-  wrap.innerHTML = posts.length ? posts.map(p => `<div class="feed-post-card ${p.fixado ? 'pinned' : ''}"><div style="display:flex;justify-content:space-between;gap:8px;"><strong>${p.fixado ? '📌 ' : ''}${p.titulo || 'Comunicado'}</strong><small style="color:var(--ink-muted);">${p.data || ''}</small></div><p style="margin-top:8px;white-space:pre-line;">${p.texto || ''}</p>${p.link ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" style="margin-top:8px;">Abrir material</a>` : ''}</div>`).join('') : '<p style="color:var(--ink-muted);">Nenhum post de treinamento publicado ainda.</p>';
-}
-
-function verificarEComemorarMetas() {
-  if (!revAtual) return;
-  const info = calcularCicloRevendedora();
-  const celebradas = lerCacheComFallback(STORAGE_KEYS.metasCelebradas, [], {});
-  const key = normalizarLoginRev(revAtual.login);
-  const setUser = new Set(celebradas[key] || []);
-  let msg = '';
-  if (info.pctVendido >= 100 && !setUser.has('100')) { setUser.add('100'); msg = 'Você vendeu 100% da sua maleta! Desempenho lendário na LF Joias!'; }
-  else if (info.pctVendido >= 60 && !setUser.has('60')) { setUser.add('60'); msg = 'Você atingiu 60%+ da maleta e garantiu o patamar máximo de comissão!'; }
-  else if (info.pctVendido >= 50 && !setUser.has('50')) { setUser.add('50'); msg = 'Você atingiu 50%+ da maleta e desbloqueou comissão turbinada!'; }
-  if (!msg) return;
-  celebradas[key] = Array.from(setUser);
-  salvarCacheSeguro(STORAGE_KEYS.metasCelebradas, celebradas);
-  document.getElementById('celebracaoMetaMsg').textContent = msg;
+function verificarCelebracaoMeta(percVendido, comissao) {
+  if (!revAtual || percVendido < 50) return;
+  const chave = `${normalizarLoginRev(revAtual.login)}_${comissao}`;
+  const ja = lerCacheComFallback(STORAGE_KEYS.metasCelebradas, [], []);
+  if (Array.isArray(ja) && ja.includes(chave)) return;
+  ja.push(chave);
+  salvarCacheSeguro(STORAGE_KEYS.metasCelebradas, ja);
+  document.getElementById('celebracaoMetaMsg').textContent = `Parabéns, ${revAtual.nome}! Você atingiu ${percVendido.toFixed(0)}% da maleta e desbloqueou ${comissao}% de comissão!`;
   document.getElementById('celebracaoMetaOverlay').classList.add('show');
   iniciarConfetesCelebracao();
 }
@@ -3166,8 +3164,8 @@ function iniciarConfetesCelebracao() {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-  const cores = ['#C6973F', '#8F1D24', '#1B4D3E', '#F4D06F', '#FFF8EC'];
-  const partes = Array.from({ length: 120 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * -canvas.height, r: 4 + Math.random() * 6, vy: 2 + Math.random() * 4, vx: (Math.random() - 0.5) * 2.5, cor: cores[Math.floor(Math.random() * cores.length)] }));
+  const cores = ['#C6973F', '#8F1D24', '#1B4D3E', '#FFF8EC'];
+  const partes = Array.from({ length: 90 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * -canvas.height, r: 4 + Math.random() * 5, vy: 2 + Math.random() * 3.5, vx: -1.5 + Math.random() * 3, cor: cores[Math.floor(Math.random() * cores.length)] }));
   const draw = () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     partes.forEach(p => { p.y += p.vy; p.x += p.vx; if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; } ctx.fillStyle = p.cor; ctx.fillRect(p.x, p.y, p.r, p.r * 0.65); });
@@ -3176,119 +3174,34 @@ function iniciarConfetesCelebracao() {
   draw();
 }
 
-async function carregarGestaoRevendedorasAdmin() {
-  try {
-    const res = await chamarApi('listarGestaoRevendedoras');
-    if (res && res.ok) {
-      gestaoCredenciais = res.credenciais || [];
-      gestaoMaletas = res.maletas || [];
-      gestaoVendas = res.vendas || [];
-      if (Array.isArray(res.cadastros)) revendedoras = res.cadastros;
-      if (Array.isArray(res.postsTreinamento)) { postsTreinamento = res.postsTreinamento; salvarCacheSeguro(STORAGE_KEYS.postsTreino, postsTreinamento); }
-    }
-  } catch (_) {}
-  renderGestaoRevendedorasAdmin();
-}
-
-async function salvarCredencialRevAdmin() {
-  const login = normalizarLoginRev(document.getElementById('gestRevLogin').value);
-  const senha = document.getElementById('gestRevSenha').value.trim();
-  const nome = document.getElementById('gestRevNome').value.trim();
-  const telefone = document.getElementById('gestRevTel').value.trim();
-  if (!login || !senha || !nome) { alert('Preencha login, senha e nome.'); return; }
-  const cred = { login, senha, nome, telefone, status: 'Ativa', dataInicio: new Date().toISOString() };
-  const idx = gestaoCredenciais.findIndex(c => normalizarLoginRev(c.login) === login);
-  if (idx >= 0) gestaoCredenciais[idx] = { ...gestaoCredenciais[idx], ...cred };
-  else gestaoCredenciais.unshift(cred);
-  await chamarApi('salvarCredencialRevendedora', cred).catch(() => {});
-  renderGestaoRevendedorasAdmin();
-  alert('Acesso da revendedora salvo!');
-}
-async function alternarStatusCredencialRev(idx) {
-  const c = gestaoCredenciais[idx];
-  if (!c) return;
-  c.status = c.status === 'Pausada' ? 'Ativa' : 'Pausada';
-  await chamarApi('salvarCredencialRevendedora', c).catch(() => {});
-  renderGestaoRevendedorasAdmin();
-}
-async function publicarPostTreinamentoAdmin() {
-  const titulo = document.getElementById('postTreinoTitulo').value.trim();
-  const link = document.getElementById('postTreinoLink').value.trim();
-  const texto = document.getElementById('postTreinoTexto').value.trim();
-  if (!texto) { alert('Escreva o conteúdo do post.'); return; }
-  const post = { id: 'POST-' + Date.now(), titulo, link, texto, fixado: false, data: new Date().toLocaleString('pt-BR') };
-  postsTreinamento.unshift(post);
-  salvarCacheSeguro(STORAGE_KEYS.postsTreino, postsTreinamento);
-  await chamarApi('salvarPostTreinamento', post).catch(() => {});
-  document.getElementById('postTreinoTitulo').value = ''; document.getElementById('postTreinoLink').value = ''; document.getElementById('postTreinoTexto').value = '';
-  renderGestaoRevendedorasAdmin();
-}
-async function alternarFixarPost(idx) {
-  const p = postsTreinamento[idx];
-  if (!p) return;
-  p.fixado = !p.fixado;
-  salvarCacheSeguro(STORAGE_KEYS.postsTreino, postsTreinamento);
-  await chamarApi('salvarPostTreinamento', p).catch(() => {});
-  renderGestaoRevendedorasAdmin();
-}
-async function excluirPostTreinamento(idx) {
-  const p = postsTreinamento[idx];
-  if (!p) return;
-  postsTreinamento.splice(idx, 1);
-  salvarCacheSeguro(STORAGE_KEYS.postsTreino, postsTreinamento);
-  await chamarApi('excluirPostTreinamento', { id: p.id }).catch(() => {});
-  renderGestaoRevendedorasAdmin();
-}
-
-function renderGestaoRevendedorasAdmin() {
-  document.getElementById('listaCredenciaisRevAdmin').innerHTML = gestaoCredenciais.length ? gestaoCredenciais.map((c, i) => `<div class="pedido-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><div><strong>${c.nome}</strong> (<span class="mono">${c.login}</span>) • ${c.telefone || ''}</div><div style="display:flex;gap:8px;align-items:center;"><span class="status-badge status-${c.status || 'Ativa'}">${c.status || 'Ativa'}</span><button class="btn btn-ghost btn-sm" onclick="alternarStatusCredencialRev(${i})">${c.status === 'Pausada' ? 'Ativar' : 'Pausar'}</button></div></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhuma credencial cadastrada.</p>';
-
-  const sel = document.getElementById('filtroRevMaleta');
-  const logins = [...new Set([...gestaoCredenciais.map(c => c.login), ...gestaoMaletas.map(m => m.login)].filter(Boolean))];
-  if (sel) { const val = sel.value; sel.innerHTML = `<option value="">Todas as Revendedoras</option>` + logins.map(l => `<option value="${l}">${l}</option>`).join(''); sel.value = val; }
-  const f = sel ? sel.value : '';
-  const maletasFiltradas = gestaoMaletas.filter(m => !f || m.login === f);
-  document.getElementById('listaMaletasGestaoAdmin').innerHTML = maletasFiltradas.length ? maletasFiltradas.map(m => `<div class="pedido-card"><strong>${m.id}</strong> • <span class="mono">${m.login}</span> • ${(m.itens || []).reduce((s, i) => s + Number(i.qtd || 0), 0)} peças • <span class="status-badge status-${m.status || 'Ativa'}">${m.status || 'Ativa'}</span></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhuma maleta registrada.</p>';
-
-  document.getElementById('listaPostsTreinamentoAdmin').innerHTML = postsTreinamento.length ? postsTreinamento.map((p, i) => `<div class="feed-post-card ${p.fixado ? 'pinned' : ''}"><strong>${p.fixado ? '📌 ' : ''}${p.titulo || 'Post'}</strong><p style="margin-top:6px;">${p.texto}</p><div style="display:flex;gap:8px;margin-top:8px;"><button class="btn btn-ghost btn-sm" onclick="alternarFixarPost(${i})">${p.fixado ? 'Desafixar' : 'Fixar'}</button><button class="btn btn-danger btn-sm" onclick="excluirPostTreinamento(${i})">Excluir</button></div></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhum post publicado.</p>';
-
-  document.getElementById('listaRevendedorasAdmin').innerHTML = revendedoras.length ? revendedoras.map((r, i) => `<div class="pedido-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><div><strong>${r.nome}</strong> • ${r.telefone} • CPF: ${r.cpf}<br><small>${r.endereco}</small></div><div style="display:flex;gap:6px;align-items:center;"><span class="status-badge status-${r.status || 'Pendente'}">${r.status || 'Pendente'}</span><button class="btn btn-success btn-sm" onclick="atualizarStatusRevendedora(${i}, 'Confirmado')">Aprovar</button><button class="btn btn-danger btn-sm" onclick="atualizarStatusRevendedora(${i}, 'LEDIN')">Recusar (LEDIN)</button></div></div>`).join('') : '<p style="color:var(--ink-muted);">Nenhum cadastro pendente.</p>';
-}
-
-async function atualizarStatusRevendedora(idx, status) {
-  const r = revendedoras[idx];
-  if (!r) return;
-  r.status = status;
-  salvarCacheSeguro(STORAGE_KEYS.revendedoras, revendedoras);
-  await chamarApi('atualizarStatusRevendedora', { cpf: r.cpf, telefone: r.telefone, status }).catch(() => {});
-  renderGestaoRevendedorasAdmin();
-}
-
-(function init() {
+function init() {
   ajustarOffsetHeader();
   atualizarSubcategoriasSelect('prodSubcat', 'Brinco');
+  atualizarSubcategoriasSelect('editSubcat', 'Brinco');
+  atualizarFormCadastro();
   atualizarFaixaVisualPreco();
-  alternarGradeAnelAdmin('cad');
-  restaurarSessoesPersistentes();
-  iniciarMonitorInatividade();
 
-  banners = lerCacheComFallback(STORAGE_KEYS.banners, ['lf_xmas_banners_v1'], []);
+  banners = lerCacheComFallback(STORAGE_KEYS.banners, [], []);
   bannersRevendedora = lerCacheComFallback(STORAGE_KEYS.bannersRev, [], []);
   bannersTreinamento = lerCacheComFallback(STORAGE_KEYS.bannersTreino, [], []);
   postsTreinamento = lerCacheComFallback(STORAGE_KEYS.postsTreino, [], []);
-  fotosCategoria = lerCacheComFallback(STORAGE_KEYS.catFotos, ['lf_xmas_cat_fotos_v1'], {});
+  fotosCategoria = lerCacheComFallback(STORAGE_KEYS.catFotos, [], {}) || {};
   fotoMaleta = localStorage.getItem(STORAGE_KEYS.maletaFoto) || '';
   instaUrl = localStorage.getItem(STORAGE_KEYS.insta) || '';
   cupons = lerCacheComFallback(STORAGE_KEYS.cupons, [], []);
   revendedoras = lerCacheComFallback(STORAGE_KEYS.revendedoras, [], []);
-  clientesAdmin = lerCacheComFallback(STORAGE_KEYS.clientesSync, [], []);
   carrinho = lerCacheComFallback(STORAGE_KEYS.carrinho, [], []);
 
+  restaurarSessoesPersistentes();
+  iniciarMonitorInatividade();
   atualizarLinkInsta();
   aplicarFotoMaleta();
   renderBanners();
   atualizarBarraCarrinho();
   carregarProdutos(false);
-})();
+}
+
+window.addEventListener('DOMContentLoaded', init);
 </script>
-</body></html>
+</body>
+</html>
